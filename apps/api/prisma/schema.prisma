@@ -1,0 +1,1250 @@
+// LevelUp OS — logical schema in docs/DATABASE.md.
+// Every owner-scoped table carries ownerId directly or through its parent.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/**
+ * ───────────────────────── enums ─────────────────────────
+ */
+enum RoadmapKind {
+  EXAM
+  DSA
+  SYSTEM_DESIGN
+  AI
+  CUSTOM
+}
+
+enum RoadmapStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
+enum TopicStatus {
+  NOT_STARTED
+  LEARNING
+  COMPLETED
+  MASTERED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum Section {
+  TECHNICAL
+  GENERAL
+}
+
+enum PlanDayStatus {
+  PENDING
+  DONE
+  SKIPPED
+}
+
+enum ReviewStatus {
+  DRAFT
+  REVIEWED
+  REJECTED
+}
+
+enum QuestionProvenance {
+  MANUAL
+  IMPORTED
+  STARTER
+  SAMPLE
+  AI_DRAFT
+}
+
+enum TestType {
+  FULL_MOCK
+  SUBJECT
+  TOPIC
+  CUSTOM
+  DIAGNOSTIC
+  CUMULATIVE
+}
+
+/**
+ * Derived from real test answers + study status + revisions (never from checkboxes alone).
+ */
+enum MasteryState {
+  NOT_STARTED
+  LEARNING
+  PRACTICE_PENDING
+  REVISION_REQUIRED
+  MASTERED
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum DsaStatus {
+  NOT_STARTED
+  ATTEMPTED
+  SOLVED
+  MASTERED
+}
+
+enum DsaAttemptResult {
+  SOLVED
+  PARTIAL
+  FAILED
+}
+
+enum JobStatus {
+  SAVED
+  APPLIED
+  SCREENING
+  INTERVIEW
+  OFFER
+  REJECTED
+  WITHDRAWN
+}
+
+enum InterviewOutcome {
+  PENDING
+  PASSED
+  FAILED
+  CANCELLED
+}
+
+enum TaskStatus {
+  BACKLOG
+  TODO
+  IN_PROGRESS
+  DONE
+  CANCELLED
+}
+
+enum TaskCategory {
+  STUDY
+  PRACTICE
+  CAREER
+  PROJECT
+  PERSONAL
+  HEALTH
+}
+
+enum GoalStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ABANDONED
+}
+
+enum ProjectStatus {
+  IDEA
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
+enum MilestoneStatus {
+  OPEN
+  DONE
+}
+
+enum HabitCategory {
+  GYM
+  READING
+  CODING
+  LEARNING
+  HEALTH
+  MINDFULNESS
+  OTHER
+}
+
+enum HabitLogStatus {
+  DONE
+  SKIPPED
+  REST
+}
+
+enum SessionKind {
+  FOCUS
+  POMODORO
+  MANUAL
+}
+
+enum SessionStatus {
+  ACTIVE
+  PAUSED
+  FINISHED
+}
+
+enum NoteKind {
+  NOTE
+  SNIPPET
+  BOOKMARK
+}
+
+enum ResourceType {
+  ARTICLE
+  VIDEO
+  COURSE
+  BOOK
+  DOCS
+  PRACTICE
+  OFFICIAL
+  TOOL
+  OTHER
+}
+
+enum ReviewRating {
+  AGAIN
+  HARD
+  GOOD
+  EASY
+}
+
+/**
+ * ───────────────────────── auth ─────────────────────────
+ */
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  name         String   @default("Aman")
+  passwordHash String
+  timezone     String   @default("Asia/Kolkata")
+  theme        String   @default("dark")
+  dailyMinutes Int      @default(210)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions         Session[]
+  settings         Settings?
+  roadmaps         Roadmap[]
+  resources        Resource[]
+  revisions        Revision[]
+  tasks            Task[]
+  recurring        RecurringTemplate[]
+  goals            Goal[]
+  studySessions    StudySession[]
+  questions        Question[]
+  tests            Test[]
+  attempts         TestAttempt[]
+  mistakes         Mistake[]
+  dsaProblems      DsaProblem[]
+  jobs             JobApplication[]
+  projects         Project[]
+  habits           Habit[]
+  notes            Note[]
+  dailyReviews     DailyReview[]
+  weeklyReviews    WeeklyReview[]
+  checklists       Checklist[]
+  aiUsage          AiUsage[]
+  playlists        Playlist[]
+  dayPlans         DayPlan[]
+  distractions     Distraction[]
+  tutorSessions    ExamTutorSession[]
+  englishQuestions EnglishQuestion[]
+  speakingAttempts SpeakingAttempt[]
+  englishPhrases   EnglishPhrase[]
+}
+
+model Session {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  tokenHash  String    @unique
+  csrfToken  String
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  lastSeenAt DateTime  @default(now())
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Settings {
+  id           String   @id @default(uuid()) @db.Uuid
+  ownerId      String   @unique @db.Uuid
+  preferences  Json     @default("{}")
+  scoreWeights Json     @default("{\"task\":30,\"learning\":25,\"practice\":20,\"habits\":15,\"career\":10}")
+  updatedAt    DateTime @updatedAt
+  owner        User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+}
+
+/**
+ * ───────────────────────── learning engine ─────────────────────────
+ */
+model Roadmap {
+  id          String        @id @default(uuid()) @db.Uuid
+  ownerId     String        @db.Uuid
+  seedKey     String?
+  title       String
+  description String?
+  kind        RoadmapKind   @default(CUSTOM)
+  status      RoadmapStatus @default(ACTIVE)
+  startDate   DateTime?     @db.Date
+  targetDate  DateTime?     @db.Date
+  color       String?
+  meta        Json          @default("{}")
+  customized  Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  owner       User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  subjects    Subject[]
+  planDays    PlanDay[]
+  resources   Resource[]
+  goals       Goal[]
+  playlists   Playlist[]
+
+  @@unique([ownerId, seedKey])
+  @@index([ownerId, status])
+}
+
+model Subject {
+  id          String     @id @default(uuid()) @db.Uuid
+  roadmapId   String     @db.Uuid
+  seedKey     String?
+  title       String
+  description String?
+  order       Int        @default(0)
+  priority    Priority?
+  section     Section?
+  targetDate  DateTime?  @db.Date
+  meta        Json       @default("{}")
+  customized  Boolean    @default(false)
+  archivedAt  DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  roadmap     Roadmap    @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  topics      Topic[]
+  questions   Question[]
+
+  @@unique([roadmapId, seedKey])
+  @@index([roadmapId, order])
+}
+
+model Topic {
+  id                 String              @id @default(uuid()) @db.Uuid
+  subjectId          String              @db.Uuid
+  parentId           String?             @db.Uuid
+  seedKey            String?
+  title              String
+  details            String?
+  notes              String?
+  provenance         String?
+  order              Int                 @default(0)
+  status             TopicStatus         @default(NOT_STARTED)
+  confidence         Int?
+  priority           Priority?
+  targetDate         DateTime?           @db.Date
+  estimatedMinutes   Int?
+  difficulty         Difficulty?
+  /**
+   * Expected exam depth, e.g. "Deep — numericals".
+   */
+  depth              String?
+  /**
+   * Set only by the owner after checking the official syllabus.
+   */
+  officiallyVerified Boolean             @default(false)
+  mastery            MasteryState        @default(NOT_STARTED)
+  masteryAccuracy    Float?
+  masteryAnswered    Int                 @default(0)
+  masteryUpdatedAt   DateTime?
+  startedAt          DateTime?
+  completedAt        DateTime?
+  customized         Boolean             @default(false)
+  archivedAt         DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  subject            Subject             @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  parent             Topic?              @relation("Subtopics", fields: [parentId], references: [id], onDelete: Cascade)
+  children           Topic[]             @relation("Subtopics")
+  prerequisites      TopicPrerequisite[] @relation("TopicPrereqs")
+  dependents         TopicPrerequisite[] @relation("PrereqOf")
+  planDays           PlanDayTopic[]
+  resources          Resource[]
+  revisions          Revision[]
+  tasks              Task[]
+  studySessions      StudySession[]
+  questions          Question[]
+  dsaProblems        DsaProblem[]
+  notesLinked        Note[]
+  mistakes           Mistake[]
+  recurring          RecurringTemplate[]
+
+  @@unique([subjectId, seedKey])
+  @@index([subjectId, order])
+  @@index([status])
+}
+
+model TopicPrerequisite {
+  topicId        String @db.Uuid
+  prerequisiteId String @db.Uuid
+  topic          Topic  @relation("TopicPrereqs", fields: [topicId], references: [id], onDelete: Cascade)
+  prerequisite   Topic  @relation("PrereqOf", fields: [prerequisiteId], references: [id], onDelete: Cascade)
+
+  @@id([topicId, prerequisiteId])
+}
+
+model PlanDay {
+  id              String             @id @default(uuid()) @db.Uuid
+  roadmapId       String             @db.Uuid
+  seedKey         String?
+  dayNumber       Int
+  date            DateTime           @db.Date
+  title           String
+  subjectLabel    String?
+  kind            String             @default("study")
+  /**
+   * learning | checkpoint | final
+   */
+  phase           String?
+  objective       String?
+  checkpoint      Int?
+  /**
+   * True once the owner edits title/objective/notes — seed upgrades then leave the content alone.
+   */
+  customized      Boolean            @default(false)
+  scheduleHistory Json               @default("[]")
+  practiceTarget  Int                @default(0)
+  generalFocus    String?
+  generalMinutes  Int?
+  dailyMinutes    Int?
+  notes           String?
+  status          PlanDayStatus      @default(PENDING)
+  completedAt     DateTime?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  roadmap         Roadmap            @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  topics          PlanDayTopic[]
+  tutorSessions   ExamTutorSession[]
+
+  @@unique([roadmapId, seedKey])
+  @@index([roadmapId, date])
+}
+
+model ExamTutorSession {
+  id         String    @id @default(uuid()) @db.Uuid
+  ownerId    String    @db.Uuid
+  planDayId  String    @db.Uuid
+  mode       String
+  unitIds    String[]
+  report     Json?
+  createdAt  DateTime  @default(now())
+  importedAt DateTime?
+  owner      User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  day        PlanDay   @relation(fields: [planDayId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, importedAt])
+}
+
+model PlanDayTopic {
+  planDayId      String  @db.Uuid
+  topicId        String  @db.Uuid
+  /**
+   * core | general | revision | backlog
+   */
+  role           String  @default("core")
+  /**
+   * Set when the topic was carried over from a missed day.
+   */
+  carriedFromDay Int?
+  planDay        PlanDay @relation(fields: [planDayId], references: [id], onDelete: Cascade)
+  topic          Topic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([planDayId, topicId])
+}
+
+model Resource {
+  id         String       @id @default(uuid()) @db.Uuid
+  ownerId    String       @db.Uuid
+  seedKey    String?
+  title      String
+  url        String?
+  type       ResourceType @default(OTHER)
+  category   String?
+  tags       String[]     @default([])
+  notes      String?
+  completed  Boolean      @default(false)
+  topicId    String?      @db.Uuid
+  roadmapId  String?      @db.Uuid
+  archivedAt DateTime?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  owner      User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  topic      Topic?       @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  roadmap    Roadmap?     @relation(fields: [roadmapId], references: [id], onDelete: SetNull)
+
+  @@unique([ownerId, seedKey])
+  @@index([ownerId, category])
+}
+
+model Revision {
+  id            String        @id @default(uuid()) @db.Uuid
+  ownerId       String        @db.Uuid
+  topicId       String?       @db.Uuid
+  dsaProblemId  String?       @db.Uuid
+  dueDate       DateTime      @db.Date
+  intervalIndex Int
+  completedAt   DateTime?
+  rating        ReviewRating?
+  createdAt     DateTime      @default(now())
+  owner         User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  topic         Topic?        @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  dsaProblem    DsaProblem?   @relation(fields: [dsaProblemId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, completedAt, dueDate])
+  @@index([topicId])
+  @@index([dsaProblemId])
+}
+
+/**
+ * ───────────────────────── planner ─────────────────────────
+ */
+model Task {
+  id                  String             @id @default(uuid()) @db.Uuid
+  ownerId             String             @db.Uuid
+  title               String
+  description         String?
+  status              TaskStatus         @default(TODO)
+  priority            Priority           @default(MEDIUM)
+  category            TaskCategory       @default(PERSONAL)
+  dueDate             DateTime?          @db.Date
+  plannedStart        DateTime?
+  estimatedMinutes    Int?
+  tags                String[]           @default([])
+  order               Int                @default(0)
+  topicId             String?            @db.Uuid
+  projectId           String?            @db.Uuid
+  jobId               String?            @db.Uuid
+  goalId              String?            @db.Uuid
+  recurringTemplateId String?            @db.Uuid
+  recurrenceDate      DateTime?          @db.Date
+  /**
+   * Set when the block was generated by the daily planner for this local date.
+   */
+  autoPlanDate        DateTime?          @db.Date
+  autoKind            String?
+  completedAt         DateTime?
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  owner               User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  topic               Topic?             @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  project             Project?           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  job                 JobApplication?    @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  goal                Goal?              @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  recurringTemplate   RecurringTemplate? @relation(fields: [recurringTemplateId], references: [id], onDelete: SetNull)
+  studySessions       StudySession[]
+
+  @@unique([recurringTemplateId, recurrenceDate])
+  @@index([ownerId, status, dueDate])
+  @@index([ownerId, projectId])
+  @@index([ownerId, autoPlanDate])
+}
+
+model RecurringTemplate {
+  id               String       @id @default(uuid()) @db.Uuid
+  ownerId          String       @db.Uuid
+  title            String
+  priority         Priority     @default(MEDIUM)
+  category         TaskCategory @default(PERSONAL)
+  estimatedMinutes Int?
+  plannedTime      String?
+  rule             Json
+  startDate        DateTime     @db.Date
+  endDate          DateTime?    @db.Date
+  active           Boolean      @default(true)
+  topicId          String?      @db.Uuid
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  owner            User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  topic            Topic?       @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  tasks            Task[]
+
+  @@index([ownerId, active])
+}
+
+model Goal {
+  id           String     @id @default(uuid()) @db.Uuid
+  ownerId      String     @db.Uuid
+  title        String
+  description  String?
+  targetDate   DateTime?  @db.Date
+  status       GoalStatus @default(ACTIVE)
+  horizon      String     @default("QUARTER")
+  metricLabel  String?
+  targetValue  Float?
+  currentValue Float?
+  roadmapId    String?    @db.Uuid
+  completedAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  owner        User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  roadmap      Roadmap?   @relation(fields: [roadmapId], references: [id], onDelete: SetNull)
+  tasks        Task[]
+
+  @@index([ownerId, status])
+}
+
+model StudySession {
+  id             String        @id @default(uuid()) @db.Uuid
+  ownerId        String        @db.Uuid
+  kind           SessionKind   @default(FOCUS)
+  status         SessionStatus @default(ACTIVE)
+  category       TaskCategory  @default(STUDY)
+  label          String?
+  topicId        String?       @db.Uuid
+  taskId         String?       @db.Uuid
+  dsaProblemId   String?       @db.Uuid
+  startedAt      DateTime
+  lastResumedAt  DateTime?
+  endedAt        DateTime?
+  activeSeconds  Int           @default(0)
+  plannedSeconds Int?
+  notes          String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  owner          User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  topic          Topic?        @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  task           Task?         @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  dsaProblem     DsaProblem?   @relation(fields: [dsaProblemId], references: [id], onDelete: SetNull)
+  distractions   Distraction[]
+
+  @@index([ownerId, startedAt])
+  @@index([ownerId, status])
+}
+
+/**
+ * ───────────────────────── assessments ─────────────────────────
+ */
+model Question {
+  id           String             @id @default(uuid()) @db.Uuid
+  ownerId      String             @db.Uuid
+  seedKey      String?
+  section      Section
+  stem         String
+  explanation  String?
+  sourceLabel  String             @default("Manual entry")
+  provenance   QuestionProvenance @default(MANUAL)
+  reviewStatus ReviewStatus       @default(DRAFT)
+  difficulty   Difficulty?
+  topicId      String?            @db.Uuid
+  subjectId    String?            @db.Uuid
+  archivedAt   DateTime?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  owner        User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  topic        Topic?             @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  subject      Subject?           @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  options      QuestionOption[]
+  testLinks    TestQuestion[]
+
+  @@unique([ownerId, seedKey])
+  @@index([ownerId, section, reviewStatus])
+}
+
+model QuestionOption {
+  id         String   @id @default(uuid()) @db.Uuid
+  questionId String   @db.Uuid
+  text       String
+  order      Int
+  isCorrect  Boolean  @default(false)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, order])
+}
+
+model Test {
+  id              String         @id @default(uuid()) @db.Uuid
+  ownerId         String         @db.Uuid
+  title           String
+  type            TestType
+  durationSeconds Int
+  scoringRules    Json
+  config          Json           @default("{}")
+  archivedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  owner           User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  questions       TestQuestion[]
+  attempts        TestAttempt[]
+
+  @@index([ownerId, createdAt])
+}
+
+model TestQuestion {
+  testId     String   @db.Uuid
+  questionId String   @db.Uuid
+  order      Int
+  test       Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([testId, questionId])
+  @@unique([testId, order])
+}
+
+model TestAttempt {
+  id            String        @id @default(uuid()) @db.Uuid
+  testId        String        @db.Uuid
+  ownerId       String        @db.Uuid
+  status        AttemptStatus @default(IN_PROGRESS)
+  startedAt     DateTime      @default(now())
+  deadlineAt    DateTime
+  submittedAt   DateTime?
+  scoreQuarters Int?
+  correctCount  Int?
+  wrongCount    Int?
+  skippedCount  Int?
+  maxScore      Int
+  /// Immutable snapshot incl. answer keys — never returned before submission.
+  snapshot      Json
+  test          Test          @relation(fields: [testId], references: [id], onDelete: Cascade)
+  owner         User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  answers       TestAnswer[]
+  mistakes      Mistake[]
+
+  @@index([ownerId, status])
+  @@index([ownerId, submittedAt])
+}
+
+model TestAnswer {
+  id                String      @id @default(uuid()) @db.Uuid
+  attemptId         String      @db.Uuid
+  questionKey       String
+  selectedOptionKey String?
+  flagged           Boolean     @default(false)
+  updatedAt         DateTime    @updatedAt
+  attempt           TestAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionKey])
+}
+
+model Mistake {
+  id             String       @id @default(uuid()) @db.Uuid
+  ownerId        String       @db.Uuid
+  source         String       @default("EXAM")
+  attemptId      String?      @db.Uuid
+  questionKey    String?
+  questionId     String?      @db.Uuid
+  topicId        String?      @db.Uuid
+  dsaProblemId   String?      @db.Uuid
+  title          String
+  yourAnswer     String?
+  correctAnswer  String?
+  explanation    String?
+  note           String?
+  resolvedAt     DateTime?
+  /**
+   * Spaced review of the mistake (1 · 3 · 7 · 15 · 30 days). Null = due once it is a day old.
+   */
+  reviewIndex    Int          @default(0)
+  nextReviewDate DateTime?    @db.Date
+  reviewCount    Int          @default(0)
+  lastReviewedAt DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  owner          User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  attempt        TestAttempt? @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  topic          Topic?       @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  dsaProblem     DsaProblem?  @relation(fields: [dsaProblemId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionKey])
+  @@index([ownerId, resolvedAt])
+}
+
+model Checklist {
+  id        String          @id @default(uuid()) @db.Uuid
+  ownerId   String          @db.Uuid
+  seedKey   String?
+  scope     String
+  title     String
+  createdAt DateTime        @default(now())
+  owner     User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  items     ChecklistItem[]
+
+  @@unique([ownerId, seedKey])
+  @@index([ownerId, scope])
+}
+
+model ChecklistItem {
+  id          String    @id @default(uuid()) @db.Uuid
+  checklistId String    @db.Uuid
+  seedKey     String?
+  title       String
+  details     String?
+  order       Int       @default(0)
+  done        Boolean   @default(false)
+  doneAt      DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  checklist   Checklist @relation(fields: [checklistId], references: [id], onDelete: Cascade)
+
+  @@unique([checklistId, seedKey])
+}
+
+/**
+ * ───────────────────────── DSA ─────────────────────────
+ */
+model DsaProblem {
+  id              String         @id @default(uuid()) @db.Uuid
+  ownerId         String         @db.Uuid
+  seedKey         String?
+  topicId         String?        @db.Uuid
+  title           String
+  url             String?
+  /**
+   * Extra practice links (e.g. Link 2 / Link 3 columns of an imported sheet).
+   */
+  links           String[]       @default([])
+  platform        String?
+  difficulty      Difficulty
+  patterns        String[]       @default([])
+  /**
+   * Section heading from the imported sheet, e.g. "Two Pointers".
+   */
+  sheetSection    String?
+  /**
+   * Position in the imported sheet — keeps the sheet's order.
+   */
+  sheetOrder      Int?
+  importedAt      DateTime?
+  status          DsaStatus      @default(NOT_STARTED)
+  intuition       String?
+  bruteForce      String?
+  optimal         String?
+  code            String?
+  language        String?
+  timeComplexity  String?
+  spaceComplexity String?
+  mistakes        String?
+  notes           String?
+  solvedAt        DateTime?
+  archivedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  owner           User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  topic           Topic?         @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  attempts        DsaAttempt[]
+  revisions       Revision[]
+  studySessions   StudySession[]
+  notesLinked     Note[]
+  mistakeEntries  Mistake[]
+
+  @@unique([ownerId, seedKey])
+  @@index([ownerId, status])
+  @@index([ownerId, difficulty])
+  @@index([ownerId, sheetOrder])
+}
+
+model DsaAttempt {
+  id              String           @id @default(uuid()) @db.Uuid
+  problemId       String           @db.Uuid
+  attemptedAt     DateTime         @default(now())
+  result          DsaAttemptResult
+  durationSeconds Int?
+  usedHint        Boolean          @default(false)
+  notes           String?
+  problem         DsaProblem       @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@index([problemId, attemptedAt])
+}
+
+/**
+ * ───────────────────────── career ─────────────────────────
+ */
+model JobApplication {
+  id              String           @id @default(uuid()) @db.Uuid
+  ownerId         String           @db.Uuid
+  company         String
+  role            String
+  location        String?
+  workMode        String?
+  url             String?
+  description     String?
+  salaryText      String?
+  salaryMin       Float?
+  salaryMax       Float?
+  status          JobStatus        @default(SAVED)
+  appliedDate     DateTime?        @db.Date
+  followUpDate    DateTime?        @db.Date
+  resumeRef       String?
+  source          String?
+  recruiterName   String?
+  recruiterEmail  String?
+  recruiterPhone  String?
+  rejectionReason String?
+  offerAmount     String?
+  offerDeadline   DateTime?        @db.Date
+  offerDecision   String?
+  priority        Priority?
+  tags            String[]         @default([])
+  notes           String?
+  order           Int              @default(0)
+  archivedAt      DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  owner           User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  events          JobStatusEvent[]
+  interviews      InterviewRound[]
+  tasks           Task[]
+
+  @@index([ownerId, status])
+  @@index([ownerId, followUpDate])
+}
+
+model JobStatusEvent {
+  id         String         @id @default(uuid()) @db.Uuid
+  jobId      String         @db.Uuid
+  fromStatus JobStatus?
+  toStatus   JobStatus
+  note       String?
+  changedAt  DateTime       @default(now())
+  job        JobApplication @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, changedAt])
+}
+
+model InterviewRound {
+  id          String           @id @default(uuid()) @db.Uuid
+  jobId       String           @db.Uuid
+  name        String
+  type        String?
+  scheduledAt DateTime?
+  outcome     InterviewOutcome @default(PENDING)
+  interviewer String?
+  feedback    String?
+  notes       String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  job         JobApplication   @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+}
+
+/**
+ * ───────────────────────── projects, habits, notes ─────────────────────────
+ */
+model Project {
+  id            String        @id @default(uuid()) @db.Uuid
+  ownerId       String        @db.Uuid
+  title         String
+  description   String?
+  status        ProjectStatus @default(ACTIVE)
+  repoUrl       String?
+  deploymentUrl String?
+  notes         String?
+  techStack     String[]      @default([])
+  startDate     DateTime?     @db.Date
+  targetDate    DateTime?     @db.Date
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  owner         User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  milestones    Milestone[]
+  tasks         Task[]
+  notesLinked   Note[]
+
+  @@index([ownerId, status])
+}
+
+model Milestone {
+  id          String          @id @default(uuid()) @db.Uuid
+  projectId   String          @db.Uuid
+  title       String
+  description String?
+  dueDate     DateTime?       @db.Date
+  status      MilestoneStatus @default(OPEN)
+  order       Int             @default(0)
+  completedAt DateTime?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  project     Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, order])
+}
+
+model Habit {
+  id                String        @id @default(uuid()) @db.Uuid
+  ownerId           String        @db.Uuid
+  title             String
+  description       String?
+  category          HabitCategory @default(OTHER)
+  scheduledWeekdays Int[]         @default([0, 1, 2, 3, 4, 5, 6])
+  targetValue       Float?
+  unit              String?
+  color             String?
+  active            Boolean       @default(true)
+  order             Int           @default(0)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  owner             User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  logs              HabitLog[]
+
+  @@index([ownerId, active])
+}
+
+model HabitLog {
+  id      String         @id @default(uuid()) @db.Uuid
+  habitId String         @db.Uuid
+  date    DateTime       @db.Date
+  status  HabitLogStatus
+  value   Float?
+  note    String?
+  habit   Habit          @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
+}
+
+model Note {
+  id           String      @id @default(uuid()) @db.Uuid
+  ownerId      String      @db.Uuid
+  title        String
+  markdown     String      @default("")
+  kind         NoteKind    @default(NOTE)
+  language     String?
+  url          String?
+  category     String?
+  tags         String[]    @default([])
+  pinned       Boolean     @default(false)
+  topicId      String?     @db.Uuid
+  projectId    String?     @db.Uuid
+  dsaProblemId String?     @db.Uuid
+  archivedAt   DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  owner        User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  topic        Topic?      @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  project      Project?    @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  dsaProblem   DsaProblem? @relation(fields: [dsaProblemId], references: [id], onDelete: SetNull)
+
+  @@index([ownerId, updatedAt])
+}
+
+model DailyReview {
+  id         String   @id @default(uuid()) @db.Uuid
+  ownerId    String   @db.Uuid
+  date       DateTime @db.Date
+  mood       Int?
+  energy     Int?
+  highlights String?
+  obstacles  String?
+  nextSteps  String?
+  gratitude  String?
+  journal    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  owner      User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerId, date])
+}
+
+model WeeklyReview {
+  id            String   @id @default(uuid()) @db.Uuid
+  ownerId       String   @db.Uuid
+  weekStart     DateTime @db.Date
+  rating        Int?
+  wins          String?
+  challenges    String?
+  lessons       String?
+  nextWeekFocus String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  owner         User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerId, weekStart])
+}
+
+model AiUsage {
+  id          String   @id @default(uuid()) @db.Uuid
+  ownerId     String   @db.Uuid
+  feature     String
+  provider    String
+  model       String
+  inputChars  Int
+  outputChars Int
+  ok          Boolean
+  createdAt   DateTime @default(now())
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, createdAt])
+}
+
+/**
+ * ───────────────────────── YouTube playlists ─────────────────────────
+ */
+model Playlist {
+  id           String          @id @default(uuid()) @db.Uuid
+  ownerId      String          @db.Uuid
+  youtubeId    String
+  title        String
+  channelTitle String?
+  url          String
+  thumbnailUrl String?
+  category     String?
+  notes        String?
+  roadmapId    String?         @db.Uuid
+  logStudyTime Boolean         @default(false)
+  lastSyncedAt DateTime        @default(now())
+  archivedAt   DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  owner        User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  roadmap      Roadmap?        @relation(fields: [roadmapId], references: [id], onDelete: SetNull)
+  videos       PlaylistVideo[]
+
+  @@unique([ownerId, youtubeId])
+  @@index([ownerId, updatedAt])
+}
+
+model PlaylistVideo {
+  id              String    @id @default(uuid()) @db.Uuid
+  playlistId      String    @db.Uuid
+  videoId         String
+  position        Int
+  title           String
+  durationSeconds Int?
+  thumbnailUrl    String?
+  watched         Boolean   @default(false)
+  watchedAt       DateTime?
+  removed         Boolean   @default(false)
+  notes           String?
+  studySessionId  String?   @db.Uuid
+  playlist        Playlist  @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+
+  @@unique([playlistId, videoId])
+  @@index([playlistId, position])
+}
+
+/**
+ * ───────────────────────── Daily productivity ─────────────────────────
+ */
+/**
+ * Snapshot of an applied daily plan (used by the time audit for planned-vs-actual).
+ */
+model DayPlan {
+  id             String    @id @default(uuid()) @db.Uuid
+  ownerId        String    @db.Uuid
+  date           DateTime  @db.Date
+  plannedMinutes Int
+  blocks         Json
+  replans        Int       @default(0)
+  appliedAt      DateTime  @default(now())
+  shutdownAt     DateTime?
+  owner          User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerId, date])
+}
+
+model Distraction {
+  id        String        @id @default(uuid()) @db.Uuid
+  ownerId   String        @db.Uuid
+  sessionId String?       @db.Uuid
+  kind      String
+  note      String?
+  createdAt DateTime      @default(now())
+  owner     User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  session   StudySession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@index([ownerId, createdAt])
+}
+
+/**
+ * ───────────────────── English & confidence ─────────────────────
+ */
+model EnglishQuestion {
+  id         String            @id @default(uuid()) @db.Uuid
+  ownerId    String            @db.Uuid
+  seedKey    String?
+  category   String            @default("custom")
+  /**
+   * STAR | PREP | PPF | FREE
+   */
+  framework  String            @default("PREP")
+  question   String
+  tips       String?
+  /**
+   * Your prepared answer (Markdown).
+   */
+  answer     String?
+  ready      Boolean           @default(false)
+  favorite   Boolean           @default(false)
+  customized Boolean           @default(false)
+  archivedAt DateTime?
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+  owner      User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  attempts   SpeakingAttempt[]
+
+  @@unique([ownerId, seedKey])
+  @@index([ownerId, category])
+}
+
+model SpeakingAttempt {
+  id               String           @id @default(uuid()) @db.Uuid
+  ownerId          String           @db.Uuid
+  questionId       String?          @db.Uuid
+  /**
+   * practice | mock | free
+   */
+  mode             String           @default("practice")
+  mockId           String?
+  durationSeconds  Int
+  transcript       String           @default("")
+  words            Int              @default(0)
+  wpm              Int              @default(0)
+  fillerCount      Int              @default(0)
+  fillersPerMinute Float            @default(0)
+  hedgeCount       Int              @default(0)
+  metrics          Json             @default("{}")
+  /**
+   * { fluency, clarity, confidence, structure } 1–5
+   */
+  rating           Json?
+  score            Int              @default(0)
+  notes            String?
+  createdAt        DateTime         @default(now())
+  owner            User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  question         EnglishQuestion? @relation(fields: [questionId], references: [id], onDelete: SetNull)
+
+  @@index([ownerId, createdAt])
+  @@index([questionId])
+}
+
+model EnglishPhrase {
+  id             String    @id @default(uuid()) @db.Uuid
+  ownerId        String    @db.Uuid
+  seedKey        String?
+  /**
+   * phrase | word | correction
+   */
+  kind           String    @default("phrase")
+  text           String
+  meaning        String?
+  example        String?
+  intervalIndex  Int       @default(0)
+  dueDate        DateTime  @db.Date
+  reviewCount    Int       @default(0)
+  lastReviewedAt DateTime?
+  archivedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  owner          User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerId, seedKey])
+  @@index([ownerId, dueDate])
+}

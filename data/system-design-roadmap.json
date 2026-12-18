@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "key": "system-design",
+  "kind": "SYSTEM_DESIGN",
+  "title": "System Design Learning",
+  "subjects": [
+    {
+      "key": "system-design-1",
+      "title": "Fundamentals",
+      "topics": [
+        {
+          "key": "system-design-1-1",
+          "title": "Client-server and HTTP",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-1-2",
+          "title": "Latency, throughput and availability",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-1-3",
+          "title": "Measurement and estimation",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-1-4",
+          "title": "Vertical and horizontal scaling",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-1-5",
+          "title": "Stateless and stateful systems",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "key": "system-design-2",
+      "title": "Data architecture",
+      "topics": [
+        {
+          "key": "system-design-2-1",
+          "title": "Database bottlenecks",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-2-2",
+          "title": "Indexes and query optimization",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-2-3",
+          "title": "Replication",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-2-4",
+          "title": "Sharding and partitioning",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-2-5",
+          "title": "SQL vs NoSQL",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "key": "system-design-3",
+      "title": "Distributed systems",
+      "topics": [
+        {
+          "key": "system-design-3-1",
+          "title": "CAP theorem",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-3-2",
+          "title": "Consistency models",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-3-3",
+          "title": "Load balancing",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-3-4",
+          "title": "Caching and CDN",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-3-5",
+          "title": "Reverse proxy",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "key": "system-design-4",
+      "title": "Advanced architecture",
+      "topics": [
+        {
+          "key": "system-design-4-1",
+          "title": "Message queues and pub/sub",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-4-2",
+          "title": "Rate limiting",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-4-3",
+          "title": "API gateway",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-4-4",
+          "title": "Microservices and monoliths",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-4-5",
+          "title": "Observability and reliability",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "key": "system-design-5",
+      "title": "LLD",
+      "topics": [
+        {
+          "key": "system-design-5-1",
+          "title": "OOP and SOLID",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-5-2",
+          "title": "Design patterns",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-5-3",
+          "title": "UML and object modeling",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "key": "system-design-6",
+      "title": "Case studies",
+      "topics": [
+        {
+          "key": "system-design-6-1",
+          "title": "URL shortener",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-6-2",
+          "title": "Chat service",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-6-3",
+          "title": "Video streaming",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-6-4",
+          "title": "Ride sharing",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "system-design-6-5",
+          "title": "News feed",
+          "status": "NOT_STARTED"
+        }
+      ]
+    }
+  ]
+}

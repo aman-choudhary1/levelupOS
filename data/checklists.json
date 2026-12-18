@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "note": "Starter checklists added by LevelUp OS. Editable suggestions, not official requirements — verify every item against the official notice at https://cspc.co.in/.",
+  "checklists": [
+    {
+      "key": "exam-verification",
+      "scope": "exam-verification",
+      "title": "Official verification (do these first)",
+      "items": [
+        { "key": "v1", "title": "Confirm eligibility in writing", "details": "Notice requires a four-year engineering degree in CS/IT or MCA. If you entered via lateral entry, get written confirmation from CSPDCL before relying on eligibility." },
+        { "key": "v2", "title": "Check the official syllabus", "details": "The detailed topic list in LevelUp is user-prepared plus recommended additions. Re-check https://cspc.co.in/ for any officially published syllabus and update topics." },
+        { "key": "v3", "title": "Find the official exam date", "details": "The supplied notice does not confirm the CBT date. When announced, set it in Settings → Exam date so the countdown is accurate." },
+        { "key": "v4", "title": "Note application deadlines and fee", "details": "Record the last date, fee and any correction window from the official notice." },
+        { "key": "v5", "title": "Download the admit card when released", "details": "Check the reporting time, centre address and permitted items." },
+        { "key": "v6", "title": "Check the qualifying marks for your category", "details": "Notice: minimum 40% for UR/OBC and 30% for SC/ST in the CBT." }
+      ]
+    },
+    {
+      "key": "exam-documents",
+      "scope": "exam-documents",
+      "title": "Recruitment documents",
+      "items": [
+        { "key": "d1", "title": "Degree certificate and all semester marksheets", "details": "B.E./B.Tech (CS/IT) or MCA. Keep originals plus two self-attested photocopies." },
+        { "key": "d2", "title": "Class 10 certificate (date of birth proof)" },
+        { "key": "d3", "title": "Class 12 / diploma certificate" },
+        { "key": "d4", "title": "Chhattisgarh domicile / residence certificate", "details": "Only if required by the notice for your category or reservation claim." },
+        { "key": "d5", "title": "Caste / category certificate", "details": "If claiming reservation — check validity format required by the notice." },
+        { "key": "d6", "title": "Government photo ID (Aadhaar / PAN / passport)" },
+        { "key": "d7", "title": "Recent passport photographs and signature scans", "details": "Match the size and format specified in the notice." },
+        { "key": "d8", "title": "Application form printout and fee receipt" },
+        { "key": "d9", "title": "Experience / NOC certificates (if employed)" },
+        { "key": "d10", "title": "Scan everything to a private, backed-up folder" }
+      ]
+    },
+    {
+      "key": "exam-interview",
+      "scope": "exam-interview",
+      "title": "Interview preparation (10 marks)",
+      "items": [
+        { "key": "i1", "title": "Two-minute introduction", "details": "Education, projects, why software in the power sector. Practise aloud and time it." },
+        { "key": "i2", "title": "Why CSPDCL? Why a public-sector programmer role?", "details": "Connect your skills to reliable power distribution, citizen services and long-term impact." },
+        { "key": "i3", "title": "Explain your best project end to end", "details": "Problem, design, your role, database schema, challenges, what you would improve." },
+        { "key": "i4", "title": "Rapid-fire core CS revision", "details": "DBMS normalisation and SQL, OS scheduling and deadlocks, networking layers, OOP pillars, SDLC models." },
+        { "key": "i5", "title": "Power-distribution IT awareness", "details": "Typical systems in a DISCOM: billing and collection, metering data, consumer portals, outage management, GIS. Read about smart metering and the RDSS scheme from official sources." },
+        { "key": "i6", "title": "Chhattisgarh and current affairs refresh", "details": "State basics, recent government initiatives, power sector news." },
+        { "key": "i7", "title": "Situational questions", "details": "Handling a production bug, data security, working with non-technical staff, prioritising under deadlines." },
+        { "key": "i8", "title": "Do at least two mock interviews", "details": "Ask a friend or mentor; record and review body language and clarity." },
+        { "key": "i9", "title": "Document folder ready the night before", "details": "Use the Recruitment documents checklist." }
+      ]
+    },
+    {
+      "key": "sd-interview",
+      "scope": "system-design-interview",
+      "title": "System design interview framework",
+      "items": [
+        { "key": "s1", "title": "Clarify functional requirements", "details": "Core use cases, users, out-of-scope items. Confirm before designing." },
+        { "key": "s2", "title": "Non-functional requirements", "details": "Scale, latency, availability, consistency, durability, security." },
+        { "key": "s3", "title": "Back-of-envelope estimation", "details": "QPS (peak vs average), storage per day/year, bandwidth, cache size." },
+        { "key": "s4", "title": "API design", "details": "Endpoints, request/response, pagination, idempotency keys." },
+        { "key": "s5", "title": "Data model and storage choice", "details": "Entities, access patterns, SQL vs NoSQL, indexes, partition key." },
+        { "key": "s6", "title": "High-level architecture diagram", "details": "Clients, load balancer, services, caches, queues, databases, CDN." },
+        { "key": "s7", "title": "Deep dive into 1–2 components", "details": "The hardest part: e.g. feed fan-out, ID generation, consistency." },
+        { "key": "s8", "title": "Bottlenecks, failure modes and trade-offs", "details": "Hot partitions, retries, backpressure, replication lag, monitoring." },
+        { "key": "s9", "title": "Summarise and suggest evolutions" }
+      ]
+    },
+    {
+      "key": "dsa-interview",
+      "scope": "dsa-interview",
+      "title": "Coding interview routine",
+      "items": [
+        { "key": "c1", "title": "Restate the problem and confirm constraints" },
+        { "key": "c2", "title": "Work through 2 examples including an edge case" },
+        { "key": "c3", "title": "State brute force and its complexity first" },
+        { "key": "c4", "title": "Identify the pattern and optimise", "details": "Hashing, two pointers, sliding window, binary search on answer, BFS/DFS, DP, heap, monotonic stack." },
+        { "key": "c5", "title": "Code cleanly with meaningful names" },
+        { "key": "c6", "title": "Dry-run and test edge cases", "details": "Empty input, single element, duplicates, negatives, overflow." },
+        { "key": "c7", "title": "State final time and space complexity" }
+      ]
+    }
+  ]
+}

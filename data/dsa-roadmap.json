@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "key": "dsa",
+  "kind": "DSA",
+  "title": "DSA Learning",
+  "subjects": [
+    {
+      "key": "dsa-1",
+      "title": "Foundations",
+      "topics": [
+        {
+          "key": "dsa-1-1",
+          "title": "Complexity",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-1-2",
+          "title": "Arrays and strings",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-1-3",
+          "title": "Hashing",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-1-4",
+          "title": "Prefix sums",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "key": "dsa-2",
+      "title": "Array patterns",
+      "topics": [
+        {
+          "key": "dsa-2-1",
+          "title": "Two pointers",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-2-2",
+          "title": "Sliding window",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-2-3",
+          "title": "Binary search",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-2-4",
+          "title": "Sorting and intervals",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "key": "dsa-3",
+      "title": "Linear structures",
+      "topics": [
+        {
+          "key": "dsa-3-1",
+          "title": "Linked lists",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-3-2",
+          "title": "Stacks",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-3-3",
+          "title": "Queues",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-3-4",
+          "title": "Monotonic stack",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "key": "dsa-4",
+      "title": "Trees and heaps",
+      "topics": [
+        {
+          "key": "dsa-4-1",
+          "title": "Binary trees",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-4-2",
+          "title": "BST",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-4-3",
+          "title": "Heap and priority queue",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-4-4",
+          "title": "Trie",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "key": "dsa-5",
+      "title": "Graphs",
+      "topics": [
+        {
+          "key": "dsa-5-1",
+          "title": "BFS/DFS",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-5-2",
+          "title": "Topological sort",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-5-3",
+          "title": "Union find",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-5-4",
+          "title": "Shortest paths",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-5-5",
+          "title": "MST",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    {
+      "key": "dsa-6",
+      "title": "Algorithm patterns",
+      "topics": [
+        {
+          "key": "dsa-6-1",
+          "title": "Recursion",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-6-2",
+          "title": "Backtracking",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-6-3",
+          "title": "Greedy",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-6-4",
+          "title": "Dynamic programming 1D/2D",
+          "status": "NOT_STARTED"
+        },
+        {
+          "key": "dsa-6-5",
+          "title": "Bit manipulation",
+          "status": "NOT_STARTED"
+        }
+      ]
+    }
+  ]
+}

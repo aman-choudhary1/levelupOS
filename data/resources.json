@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Gate Smashers",
+    "url": "https://www.youtube.com/@GateSmashers",
+    "category": "exam"
+  },
+  {
+    "title": "Neso Academy",
+    "url": "https://www.youtube.com/@nesoacademy",
+    "category": "exam"
+  },
+  {
+    "title": "GATE Overflow",
+    "url": "https://gateoverflow.in/",
+    "category": "exam"
+  },
+  {
+    "title": "IndiaBIX",
+    "url": "https://www.indiabix.com/",
+    "category": "general"
+  },
+  {
+    "title": "CSPC official site",
+    "url": "https://cspc.co.in/",
+    "category": "official"
+  },
+  {
+    "title": "LeetCode",
+    "url": "https://leetcode.com/",
+    "category": "dsa"
+  },
+  {
+    "title": "AI Engineering from Scratch — free course (20 phases, code-first)",
+    "url": "https://aiengineeringfromscratch.com/",
+    "category": "ai"
+  },
+  {
+    "title": "AI Engineering from Scratch — roadmap",
+    "url": "https://aiengineeringfromscratch.com/roadmap",
+    "category": "ai"
+  },
+  {
+    "title": "Hugging Face Learn",
+    "url": "https://huggingface.co/learn",
+    "category": "ai"
+  }
+]

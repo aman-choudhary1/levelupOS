@@ -1,0 +1,1329 @@
+{
+  "schemaVersion": 1,
+  "note": "Estimated study time = concept learning + worked examples (excludes MCQ practice). Difficulty and depth are preparation guidance, not official weightage. Resources are standard references; verify editions yourself.",
+  "topics": {
+    "exam-subject-01-topic-01": {
+      "estimatedMinutes": 90,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — solve recurrences, compare growth rates, Master theorem cases",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-02": {
+      "estimatedMinutes": 60,
+      "difficulty": "EASY",
+      "depth": "Working — address calculation numericals, string operations",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-03": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Working — pointer-level insert/delete/reverse traces",
+      "prerequisites": [
+        "exam-subject-06-topic-07"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-04": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — conversion and evaluation of expressions, recursion stack",
+      "prerequisites": [
+        "exam-subject-01-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-05": {
+      "estimatedMinutes": 60,
+      "difficulty": "EASY",
+      "depth": "Working — circular queue conditions, deque, priority queue",
+      "prerequisites": [
+        "exam-subject-01-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-06": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — traversal outputs, height/node-count formulas",
+      "prerequisites": [
+        "exam-subject-01-topic-03"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-07": {
+      "estimatedMinutes": 90,
+      "difficulty": "HARD",
+      "depth": "Deep — BST deletion cases, AVL rotations; B/B+ tree basics",
+      "prerequisites": [
+        "exam-subject-01-topic-06"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-08": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — heapify steps, build-heap O(n), heap sort",
+      "prerequisites": [
+        "exam-subject-01-topic-06"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-09": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — BFS/DFS orders, topological sort, components",
+      "prerequisites": [
+        "exam-subject-14-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-10": {
+      "estimatedMinutes": 90,
+      "difficulty": "HARD",
+      "depth": "Deep — trace Dijkstra/Bellman-Ford/Prim/Kruskal, complexities",
+      "prerequisites": [
+        "exam-subject-01-topic-09"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-11": {
+      "estimatedMinutes": 90,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — passes/swaps counts, stability, best/worst cases",
+      "prerequisites": [
+        "exam-subject-01-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-12": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — binary search variants, probing sequences, load factor",
+      "prerequisites": [
+        "exam-subject-01-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-13": {
+      "estimatedMinutes": 120,
+      "difficulty": "HARD",
+      "depth": "Deep — recognise paradigm; knapsack/LCS tables, greedy proofs at MCQ level",
+      "prerequisites": [
+        "exam-subject-01-topic-01",
+        "exam-subject-06-topic-05"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-14": {
+      "estimatedMinutes": 45,
+      "difficulty": "EASY",
+      "depth": "Awareness — patterns and their complexity",
+      "prerequisites": [
+        "exam-subject-01-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-01-topic-15": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Awareness — union by rank/path compression, amortized idea",
+      "prerequisites": [
+        "exam-subject-01-topic-09"
+      ],
+      "resources": [
+        {
+          "title": "Cormen, Leiserson, Rivest & Stein — Introduction to Algorithms (CLRS)"
+        }
+      ]
+    },
+    "exam-subject-02-topic-01": {
+      "estimatedMinutes": 45,
+      "difficulty": "EASY",
+      "depth": "Awareness — OS types, system calls, modes",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Silberschatz, Galvin & Gagne — Operating System Concepts"
+        }
+      ]
+    },
+    "exam-subject-02-topic-02": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — state diagram, PCB fields, thread models",
+      "prerequisites": [
+        "exam-subject-02-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Galvin & Gagne — Operating System Concepts"
+        }
+      ]
+    },
+    "exam-subject-02-topic-03": {
+      "estimatedMinutes": 90,
+      "difficulty": "HARD",
+      "depth": "Deep — Gantt charts; waiting/turnaround/response numericals",
+      "prerequisites": [
+        "exam-subject-02-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Galvin & Gagne — Operating System Concepts"
+        }
+      ]
+    },
+    "exam-subject-02-topic-04": {
+      "estimatedMinutes": 90,
+      "difficulty": "HARD",
+      "depth": "Deep — semaphore traces, producer–consumer, readers–writers",
+      "prerequisites": [
+        "exam-subject-02-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Galvin & Gagne — Operating System Concepts"
+        }
+      ]
+    },
+    "exam-subject-02-topic-05": {
+      "estimatedMinutes": 75,
+      "difficulty": "HARD",
+      "depth": "Deep — Banker’s safety algorithm numericals, RAG",
+      "prerequisites": [
+        "exam-subject-02-topic-04"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Galvin & Gagne — Operating System Concepts"
+        }
+      ]
+    },
+    "exam-subject-02-topic-06": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — paging address translation, EMAT with TLB, fragmentation",
+      "prerequisites": [
+        "exam-subject-05-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Galvin & Gagne — Operating System Concepts"
+        }
+      ]
+    },
+    "exam-subject-02-topic-07": {
+      "estimatedMinutes": 75,
+      "difficulty": "HARD",
+      "depth": "Deep — page-fault counts for FIFO/LRU/Optimal, Belady, thrashing",
+      "prerequisites": [
+        "exam-subject-02-topic-06"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Galvin & Gagne — Operating System Concepts"
+        }
+      ]
+    },
+    "exam-subject-02-topic-08": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — allocation methods, disk scheduling head-movement numericals",
+      "prerequisites": [
+        "exam-subject-02-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Galvin & Gagne — Operating System Concepts"
+        }
+      ]
+    },
+    "exam-subject-02-topic-09": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Awareness — IPC mechanisms and trade-offs",
+      "prerequisites": [
+        "exam-subject-02-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Galvin & Gagne — Operating System Concepts"
+        }
+      ]
+    },
+    "exam-subject-02-topic-10": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Awareness — access matrix, permissions",
+      "prerequisites": [
+        "exam-subject-02-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Galvin & Gagne — Operating System Concepts"
+        }
+      ]
+    },
+    "exam-subject-03-topic-01": {
+      "estimatedMinutes": 45,
+      "difficulty": "EASY",
+      "depth": "Awareness — architecture, data independence",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Silberschatz, Korth & Sudarshan — Database System Concepts"
+        }
+      ]
+    },
+    "exam-subject-03-topic-02": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — ER notation, cardinality, ER to relations",
+      "prerequisites": [
+        "exam-subject-03-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Korth & Sudarshan — Database System Concepts"
+        }
+      ]
+    },
+    "exam-subject-03-topic-03": {
+      "estimatedMinutes": 90,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — keys, relational algebra query outputs",
+      "prerequisites": [
+        "exam-subject-03-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Korth & Sudarshan — Database System Concepts"
+        }
+      ]
+    },
+    "exam-subject-03-topic-04": {
+      "estimatedMinutes": 120,
+      "difficulty": "HARD",
+      "depth": "Deep — attribute closure, candidate keys, highest normal form, decomposition",
+      "prerequisites": [
+        "exam-subject-03-topic-03"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Korth & Sudarshan — Database System Concepts"
+        }
+      ]
+    },
+    "exam-subject-03-topic-05": {
+      "estimatedMinutes": 120,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — query output questions: joins, aggregates, subqueries",
+      "prerequisites": [
+        "exam-subject-03-topic-03"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Korth & Sudarshan — Database System Concepts"
+        },
+        {
+          "title": "W3Schools SQL tutorial",
+          "url": "https://www.w3schools.com/sql/"
+        }
+      ]
+    },
+    "exam-subject-03-topic-06": {
+      "estimatedMinutes": 90,
+      "difficulty": "HARD",
+      "depth": "Deep — conflict/view serializability, 2PL, schedule recoverability",
+      "prerequisites": [
+        "exam-subject-03-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Korth & Sudarshan — Database System Concepts"
+        }
+      ]
+    },
+    "exam-subject-03-topic-07": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — index types, B+ tree order numericals, log-based recovery",
+      "prerequisites": [
+        "exam-subject-01-topic-07"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Korth & Sudarshan — Database System Concepts"
+        }
+      ]
+    },
+    "exam-subject-03-topic-08": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — 4NF/MVD, dependency preservation, relational calculus reading",
+      "prerequisites": [
+        "exam-subject-03-topic-04"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Korth & Sudarshan — Database System Concepts"
+        }
+      ]
+    },
+    "exam-subject-03-topic-09": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — correlated subqueries, NULL logic, triggers/procedures basics",
+      "prerequisites": [
+        "exam-subject-03-topic-05"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Korth & Sudarshan — Database System Concepts"
+        },
+        {
+          "title": "W3Schools SQL tutorial",
+          "url": "https://www.w3schools.com/sql/"
+        }
+      ]
+    },
+    "exam-subject-03-topic-10": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Awareness — isolation anomalies, query optimisation, NoSQL types",
+      "prerequisites": [
+        "exam-subject-03-topic-06"
+      ],
+      "resources": [
+        {
+          "title": "Silberschatz, Korth & Sudarshan — Database System Concepts"
+        }
+      ]
+    },
+    "exam-subject-04-topic-01": {
+      "estimatedMinutes": 45,
+      "difficulty": "EASY",
+      "depth": "Awareness — topologies, switching, media",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Behrouz A. Forouzan — Data Communications and Networking"
+        }
+      ]
+    },
+    "exam-subject-04-topic-02": {
+      "estimatedMinutes": 60,
+      "difficulty": "EASY",
+      "depth": "Working — layer functions, PDUs and devices",
+      "prerequisites": [
+        "exam-subject-04-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Behrouz A. Forouzan — Data Communications and Networking"
+        }
+      ]
+    },
+    "exam-subject-04-topic-03": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — CRC computation, sliding window efficiency, CSMA/CD",
+      "prerequisites": [
+        "exam-subject-04-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Behrouz A. Forouzan — Data Communications and Networking"
+        }
+      ]
+    },
+    "exam-subject-04-topic-04": {
+      "estimatedMinutes": 120,
+      "difficulty": "HARD",
+      "depth": "Deep — subnetting/CIDR numericals, host counts, IPv6 basics",
+      "prerequisites": [
+        "exam-subject-05-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Behrouz A. Forouzan — Data Communications and Networking"
+        }
+      ]
+    },
+    "exam-subject-04-topic-05": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — DV vs LS, RIP/OSPF, ARP/ICMP/NAT roles",
+      "prerequisites": [
+        "exam-subject-04-topic-04"
+      ],
+      "resources": [
+        {
+          "title": "Behrouz A. Forouzan — Data Communications and Networking"
+        }
+      ]
+    },
+    "exam-subject-04-topic-06": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — TCP vs UDP, handshake, congestion window behaviour, well-known ports",
+      "prerequisites": [
+        "exam-subject-04-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Behrouz A. Forouzan — Data Communications and Networking"
+        }
+      ]
+    },
+    "exam-subject-04-topic-07": {
+      "estimatedMinutes": 45,
+      "difficulty": "EASY",
+      "depth": "Working — protocol purposes and ports",
+      "prerequisites": [
+        "exam-subject-04-topic-06"
+      ],
+      "resources": [
+        {
+          "title": "Behrouz A. Forouzan — Data Communications and Networking"
+        }
+      ]
+    },
+    "exam-subject-04-topic-08": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — symmetric vs asymmetric, signatures, TLS, firewalls",
+      "prerequisites": [
+        "exam-subject-04-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Behrouz A. Forouzan — Data Communications and Networking"
+        }
+      ]
+    },
+    "exam-subject-04-topic-09": {
+      "estimatedMinutes": 60,
+      "difficulty": "HARD",
+      "depth": "Deep — Hamming code, ARQ efficiency, throughput/latency numericals",
+      "prerequisites": [
+        "exam-subject-04-topic-03"
+      ],
+      "resources": [
+        {
+          "title": "Behrouz A. Forouzan — Data Communications and Networking"
+        }
+      ]
+    },
+    "exam-subject-04-topic-10": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Awareness — VLANs, Wi-Fi standards, sockets",
+      "prerequisites": [
+        "exam-subject-04-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Behrouz A. Forouzan — Data Communications and Networking"
+        }
+      ]
+    },
+    "exam-subject-05-topic-01": {
+      "estimatedMinutes": 60,
+      "difficulty": "EASY",
+      "depth": "Working — base conversions, 2’s complement range, IEEE 754 layout",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "M. Morris Mano — Digital Logic and Computer Design"
+        }
+      ]
+    },
+    "exam-subject-05-topic-02": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — Boolean simplification, K-maps, universal-gate realisation",
+      "prerequisites": [
+        "exam-subject-05-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "M. Morris Mano — Digital Logic and Computer Design"
+        }
+      ]
+    },
+    "exam-subject-05-topic-03": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — adders, MUX-based functions, decoders",
+      "prerequisites": [
+        "exam-subject-05-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "M. Morris Mano — Digital Logic and Computer Design"
+        }
+      ]
+    },
+    "exam-subject-05-topic-04": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Working — flip-flop tables, counter design (mod-n), registers",
+      "prerequisites": [
+        "exam-subject-05-topic-03"
+      ],
+      "resources": [
+        {
+          "title": "M. Morris Mano — Digital Logic and Computer Design"
+        }
+      ]
+    },
+    "exam-subject-05-topic-05": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — addressing-mode effective address, instruction formats",
+      "prerequisites": [
+        "exam-subject-05-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Carl Hamacher et al. — Computer Organization"
+        }
+      ]
+    },
+    "exam-subject-05-topic-06": {
+      "estimatedMinutes": 90,
+      "difficulty": "HARD",
+      "depth": "Deep — cache mapping fields, hit ratio and EMAT numericals",
+      "prerequisites": [
+        "exam-subject-05-topic-05"
+      ],
+      "resources": [
+        {
+          "title": "Carl Hamacher et al. — Computer Organization"
+        }
+      ]
+    },
+    "exam-subject-05-topic-07": {
+      "estimatedMinutes": 75,
+      "difficulty": "HARD",
+      "depth": "Deep — pipeline speed-up and hazards; interrupts, DMA",
+      "prerequisites": [
+        "exam-subject-05-topic-05"
+      ],
+      "resources": [
+        {
+          "title": "Carl Hamacher et al. — Computer Organization"
+        }
+      ]
+    },
+    "exam-subject-05-topic-08": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — SOP/POS forms, minterms/maxterms, subtractors",
+      "prerequisites": [
+        "exam-subject-05-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "M. Morris Mano — Digital Logic and Computer Design"
+        }
+      ]
+    },
+    "exam-subject-05-topic-09": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Awareness — RISC vs CISC, EMAT basics",
+      "prerequisites": [
+        "exam-subject-05-topic-05"
+      ],
+      "resources": [
+        {
+          "title": "Carl Hamacher et al. — Computer Organization"
+        }
+      ]
+    },
+    "exam-subject-06-topic-01": {
+      "estimatedMinutes": 90,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — output tracing, operators/precedence, storage classes",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Kernighan & Ritchie — The C Programming Language"
+        }
+      ]
+    },
+    "exam-subject-06-topic-02": {
+      "estimatedMinutes": 60,
+      "difficulty": "EASY",
+      "depth": "Working — four pillars with examples",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Oracle — The Java Tutorials",
+          "url": "https://docs.oracle.com/javase/tutorial/"
+        }
+      ]
+    },
+    "exam-subject-06-topic-03": {
+      "estimatedMinutes": 90,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — overloading vs overriding, virtual functions, exception flow",
+      "prerequisites": [
+        "exam-subject-06-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Oracle — The Java Tutorials",
+          "url": "https://docs.oracle.com/javase/tutorial/"
+        }
+      ]
+    },
+    "exam-subject-06-topic-04": {
+      "estimatedMinutes": 60,
+      "difficulty": "EASY",
+      "depth": "Working — Python types, slicing, dict/list output questions",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Python official tutorial",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ]
+    },
+    "exam-subject-06-topic-05": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — trace recursion, count calls, tail recursion",
+      "prerequisites": [
+        "exam-subject-06-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Kernighan & Ritchie — The C Programming Language"
+        }
+      ]
+    },
+    "exam-subject-06-topic-06": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — malloc/free, unions vs structures, macros, file handling",
+      "prerequisites": [
+        "exam-subject-06-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Kernighan & Ritchie — The C Programming Language"
+        }
+      ]
+    },
+    "exam-subject-06-topic-07": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — pointer arithmetic outputs, bitwise tricks, scope/lifetime",
+      "prerequisites": [
+        "exam-subject-06-topic-01",
+        "exam-subject-05-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Kernighan & Ritchie — The C Programming Language"
+        }
+      ]
+    },
+    "exam-subject-06-topic-08": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — JVM/JDK/JRE, collections, generics, thread basics",
+      "prerequisites": [
+        "exam-subject-06-topic-03"
+      ],
+      "resources": [
+        {
+          "title": "Oracle — The Java Tutorials",
+          "url": "https://docs.oracle.com/javase/tutorial/"
+        }
+      ]
+    },
+    "exam-subject-07-topic-01": {
+      "estimatedMinutes": 60,
+      "difficulty": "EASY",
+      "depth": "Working — compare SDLC models, when to use which",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Roger S. Pressman — Software Engineering: A Practitioner’s Approach"
+        }
+      ]
+    },
+    "exam-subject-07-topic-02": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — SRS, DFD levels, UML diagram types, cohesion/coupling order",
+      "prerequisites": [
+        "exam-subject-07-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Roger S. Pressman — Software Engineering: A Practitioner’s Approach"
+        }
+      ]
+    },
+    "exam-subject-07-topic-03": {
+      "estimatedMinutes": 75,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — testing types/levels, cyclomatic complexity numericals",
+      "prerequisites": [
+        "exam-subject-07-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Roger S. Pressman — Software Engineering: A Practitioner’s Approach"
+        }
+      ]
+    },
+    "exam-subject-07-topic-04": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — COCOMO numericals, function points, risk, maintenance types",
+      "prerequisites": [
+        "exam-subject-07-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Roger S. Pressman — Software Engineering: A Practitioner’s Approach"
+        }
+      ]
+    },
+    "exam-subject-07-topic-05": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — BVA/EP test-case counts, coverage criteria",
+      "prerequisites": [
+        "exam-subject-07-topic-03"
+      ],
+      "resources": [
+        {
+          "title": "Roger S. Pressman — Software Engineering: A Practitioner’s Approach"
+        }
+      ]
+    },
+    "exam-subject-07-topic-06": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Awareness — QA, CMM/ISO, version control",
+      "prerequisites": [
+        "exam-subject-07-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Roger S. Pressman — Software Engineering: A Practitioner’s Approach"
+        }
+      ]
+    },
+    "exam-subject-08-topic-01": {
+      "estimatedMinutes": 60,
+      "difficulty": "EASY",
+      "depth": "Working — HTML/CSS/JS basics, REST, JSON vs XML, HTTP methods",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web"
+        }
+      ]
+    },
+    "exam-subject-08-topic-02": {
+      "estimatedMinutes": 45,
+      "difficulty": "EASY",
+      "depth": "Awareness — service models, virtualisation, client–server",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Standard reference notes for cloud and emerging technologies"
+        }
+      ]
+    },
+    "exam-subject-08-topic-03": {
+      "estimatedMinutes": 45,
+      "difficulty": "EASY",
+      "depth": "Awareness — AI/ML, big data, IoT, e-governance definitions",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Standard reference notes for cloud and emerging technologies"
+        }
+      ]
+    },
+    "exam-subject-08-topic-04": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Working — status code classes, cookies vs sessions, containers",
+      "prerequisites": [
+        "exam-subject-08-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web"
+        }
+      ]
+    },
+    "exam-subject-08-topic-05": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Awareness — ERP, MIS, hardware and office tools",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Standard reference notes for cloud and emerging technologies"
+        }
+      ]
+    },
+    "exam-subject-09-topic-01": {
+      "estimatedMinutes": 90,
+      "difficulty": "HARD",
+      "depth": "Deep — DFA/NFA construction, regex ↔ language",
+      "prerequisites": [
+        "exam-subject-14-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Hopcroft, Motwani & Ullman — Introduction to Automata Theory, Languages, and Computation"
+        }
+      ]
+    },
+    "exam-subject-09-topic-02": {
+      "estimatedMinutes": 75,
+      "difficulty": "HARD",
+      "depth": "Deep — CFG derivations, PDA basics, Chomsky hierarchy",
+      "prerequisites": [
+        "exam-subject-09-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Hopcroft, Motwani & Ullman — Introduction to Automata Theory, Languages, and Computation"
+        }
+      ]
+    },
+    "exam-subject-09-topic-03": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — phases, their outputs and errors",
+      "prerequisites": [
+        "exam-subject-09-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Aho, Lam, Sethi & Ullman — Compilers: Principles, Techniques, and Tools"
+        }
+      ]
+    },
+    "exam-subject-09-topic-04": {
+      "estimatedMinutes": 45,
+      "difficulty": "HARD",
+      "depth": "Awareness — pumping lemma idea, ambiguity, decidability",
+      "prerequisites": [
+        "exam-subject-09-topic-02"
+      ],
+      "resources": [
+        {
+          "title": "Hopcroft, Motwani & Ullman — Introduction to Automata Theory, Languages, and Computation"
+        }
+      ]
+    },
+    "exam-subject-09-topic-05": {
+      "estimatedMinutes": 60,
+      "difficulty": "HARD",
+      "depth": "Working — FIRST/FOLLOW sets, LL(1) vs LR families",
+      "prerequisites": [
+        "exam-subject-09-topic-02",
+        "exam-subject-09-topic-03"
+      ],
+      "resources": [
+        {
+          "title": "Aho, Lam, Sethi & Ullman — Compilers: Principles, Techniques, and Tools"
+        }
+      ]
+    },
+    "exam-subject-10-topic-01": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — districts/divisions, rivers, forests, parks, minerals",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Chhattisgarh Government portal",
+          "url": "https://cgstate.gov.in/"
+        }
+      ]
+    },
+    "exam-subject-10-topic-02": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — history, tribes, festivals, folk arts",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Chhattisgarh Government portal",
+          "url": "https://cgstate.gov.in/"
+        }
+      ]
+    },
+    "exam-subject-10-topic-03": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — power plants, CSPDCL/CSPGCL/CSPTCL, industries, schemes",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "CSPC official website (power companies)",
+          "url": "https://cspc.co.in/"
+        }
+      ]
+    },
+    "exam-subject-10-topic-04": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — constitution basics, national schemes, organisations",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Monthly current-affairs compilation from a reputed source"
+        }
+      ]
+    },
+    "exam-subject-10-topic-05": {
+      "estimatedMinutes": 30,
+      "difficulty": "MEDIUM",
+      "depth": "Working — last 6 months: national, CG, energy sector",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Monthly current-affairs compilation from a reputed source"
+        }
+      ]
+    },
+    "exam-subject-10-topic-06": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Awareness — dams, state formation, administration, general science",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Chhattisgarh Government portal",
+          "url": "https://cgstate.gov.in/"
+        }
+      ]
+    },
+    "exam-subject-11-topic-01": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — tenses, articles, prepositions, agreement",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Wren & Martin — High School English Grammar and Composition"
+        }
+      ]
+    },
+    "exam-subject-11-topic-02": {
+      "estimatedMinutes": 30,
+      "difficulty": "MEDIUM",
+      "depth": "Working — synonyms/antonyms, one-word substitution, idioms",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Norman Lewis — Word Power Made Easy"
+        }
+      ]
+    },
+    "exam-subject-11-topic-03": {
+      "estimatedMinutes": 30,
+      "difficulty": "MEDIUM",
+      "depth": "Working — error spotting, fill-ups, comprehension",
+      "prerequisites": [
+        "exam-subject-11-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Wren & Martin — High School English Grammar and Composition"
+        }
+      ]
+    },
+    "exam-subject-11-topic-04": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Working — voice and narration rules",
+      "prerequisites": [
+        "exam-subject-11-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Wren & Martin — High School English Grammar and Composition"
+        }
+      ]
+    },
+    "exam-subject-12-topic-01": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — संधि, समास, कारक, काल, वचन, लिंग",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Standard Samanya Hindi (सामान्य हिन्दी) grammar guide"
+        }
+      ]
+    },
+    "exam-subject-12-topic-02": {
+      "estimatedMinutes": 30,
+      "difficulty": "MEDIUM",
+      "depth": "Working — पर्यायवाची, विलोम, अनेकार्थी, शुद्ध-अशुद्ध",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Standard Samanya Hindi (सामान्य हिन्दी) grammar guide"
+        }
+      ]
+    },
+    "exam-subject-12-topic-03": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Working — मुहावरे, लोकोक्तियाँ, वाक्यांश के लिए एक शब्द",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Standard Samanya Hindi (सामान्य हिन्दी) grammar guide"
+        }
+      ]
+    },
+    "exam-subject-12-topic-04": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Working — उपसर्ग, प्रत्यय, वर्तनी, वाक्य शुद्धि",
+      "prerequisites": [
+        "exam-subject-12-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Standard Samanya Hindi (सामान्य हिन्दी) grammar guide"
+        }
+      ]
+    },
+    "exam-subject-13-topic-01": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — series, analogy, coding-decoding, blood relations, directions",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "R. S. Aggarwal — A Modern Approach to Verbal & Non-Verbal Reasoning"
+        }
+      ]
+    },
+    "exam-subject-13-topic-02": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — syllogism, statement–conclusion, puzzles",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "R. S. Aggarwal — A Modern Approach to Verbal & Non-Verbal Reasoning"
+        }
+      ]
+    },
+    "exam-subject-13-topic-03": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Deep — percentage, ratio, average, profit/loss, time & work, speed",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "R. S. Aggarwal — Quantitative Aptitude"
+        }
+      ]
+    },
+    "exam-subject-13-topic-04": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — HCF/LCM, interest, data interpretation, clocks, calendars",
+      "prerequisites": [
+        "exam-subject-13-topic-03"
+      ],
+      "resources": [
+        {
+          "title": "R. S. Aggarwal — Quantitative Aptitude"
+        }
+      ]
+    },
+    "exam-subject-14-topic-01": {
+      "estimatedMinutes": 60,
+      "difficulty": "MEDIUM",
+      "depth": "Working — propositional logic, sets, relations, functions",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "Kenneth H. Rosen — Discrete Mathematics and Its Applications"
+        }
+      ]
+    },
+    "exam-subject-14-topic-02": {
+      "estimatedMinutes": 75,
+      "difficulty": "HARD",
+      "depth": "Working — permutations/combinations, probability, graph theory basics",
+      "prerequisites": [
+        "exam-subject-14-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "Kenneth H. Rosen — Discrete Mathematics and Its Applications"
+        }
+      ]
+    },
+    "exam-subject-14-topic-03": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — mean/median/mode/SD, matrix operations, determinants",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "B. S. Grewal — Higher Engineering Mathematics"
+        }
+      ]
+    },
+    "exam-subject-15-topic-01": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Working — CIA triad, authentication vs authorisation",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "William Stallings — Cryptography and Network Security"
+        }
+      ]
+    },
+    "exam-subject-15-topic-02": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — symmetric/asymmetric, hashing, PKI and certificates",
+      "prerequisites": [
+        "exam-subject-04-topic-08"
+      ],
+      "resources": [
+        {
+          "title": "William Stallings — Cryptography and Network Security"
+        }
+      ]
+    },
+    "exam-subject-15-topic-03": {
+      "estimatedMinutes": 45,
+      "difficulty": "MEDIUM",
+      "depth": "Working — malware types, phishing, IDS/IPS, SQLi/XSS/CSRF",
+      "prerequisites": [
+        "exam-subject-08-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/"
+        }
+      ]
+    },
+    "exam-subject-15-topic-04": {
+      "estimatedMinutes": 30,
+      "difficulty": "EASY",
+      "depth": "Awareness — backup types, RPO/RTO, disaster recovery",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "William Stallings — Cryptography and Network Security"
+        }
+      ]
+    },
+    "exam-subject-16-topic-01": {
+      "estimatedMinutes": 45,
+      "difficulty": "EASY",
+      "depth": "Working — common commands, chmod/chown, pipes, shell basics",
+      "prerequisites": [],
+      "resources": [
+        {
+          "title": "William Shotts — The Linux Command Line",
+          "url": "https://linuxcommand.org/tlcl.php"
+        }
+      ]
+    },
+    "exam-subject-16-topic-02": {
+      "estimatedMinutes": 30,
+      "difficulty": "MEDIUM",
+      "depth": "Awareness — ps/kill/top, services, web/app servers",
+      "prerequisites": [
+        "exam-subject-16-topic-01"
+      ],
+      "resources": [
+        {
+          "title": "William Shotts — The Linux Command Line",
+          "url": "https://linuxcommand.org/tlcl.php"
+        }
+      ]
+    }
+  }
+}

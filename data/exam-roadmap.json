@@ -1,0 +1,967 @@
+{
+  "schemaVersion": 3,
+  "roadmapKey": "cspdcl-programmer",
+  "startDate": null,
+  "durationDays": 60,
+  "targetNet": 85,
+  "note": "Working curriculum from the Complete Master Syllabus. Includes 40 learning days, six cumulative checkpoints, four final revisions and ten full mocks.",
+  "structure": {
+    "learningDays": 40,
+    "checkpointDays": 6,
+    "finalDays": 14
+  },
+  "defaultDailyMinutes": 210,
+  "diagnostic": {
+    "day": 1,
+    "questionCount": 50,
+    "durationMinutes": 60,
+    "technical": 40,
+    "general": 10,
+    "purpose": "Baseline across all subjects before Day 1 learning; adapts MCQ targets."
+  },
+  "cumulativeTest": {
+    "questionCount": 50,
+    "durationMinutes": 60,
+    "generalShare": 0.2
+  },
+  "revisionIntervalsDays": [
+    1,
+    3,
+    7,
+    15,
+    30
+  ],
+  "days": [
+    {
+      "day": 1,
+      "phase": "learning",
+      "kind": "diagnostic",
+      "title": "C fundamentals and baseline",
+      "objective": "Explain and apply C fundamentals and variables, Data types, Operators and precedence, Type conversion, Output tracing.",
+      "topics": [
+        "exam-subject-06-topic-01"
+      ],
+      "generalTopic": "exam-subject-10-topic-01",
+      "generalTopics": [
+        "exam-subject-10-topic-01",
+        "exam-subject-10-topic-06"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 2,
+      "phase": "learning",
+      "kind": "study",
+      "title": "C functions, arrays and recursion",
+      "objective": "Explain and apply Functions, Arrays; Recursion and recursive function tracing, Tail recursion; Scope and lifetime.",
+      "topics": [
+        "exam-subject-06-topic-01",
+        "exam-subject-06-topic-05",
+        "exam-subject-06-topic-07"
+      ],
+      "generalTopic": "exam-subject-11-topic-01",
+      "generalTopics": [
+        "exam-subject-11-topic-01"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 3,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Pointers and dynamic memory",
+      "objective": "Explain and apply Pointers and memory addresses; malloc and calloc, realloc and free; Pointer arithmetic.",
+      "topics": [
+        "exam-subject-06-topic-01",
+        "exam-subject-06-topic-06",
+        "exam-subject-06-topic-07"
+      ],
+      "generalTopic": "exam-subject-12-topic-01",
+      "generalTopics": [
+        "exam-subject-12-topic-01"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 4,
+      "phase": "learning",
+      "kind": "study",
+      "title": "C data structures, files and bitwise operations",
+      "objective": "Explain and apply Structures, Storage classes; Unions, Enums and typedef, Preprocessor, File handling; Bitwise operations.",
+      "topics": [
+        "exam-subject-06-topic-01",
+        "exam-subject-06-topic-06",
+        "exam-subject-06-topic-07"
+      ],
+      "generalTopic": "exam-subject-13-topic-01",
+      "generalTopics": [
+        "exam-subject-13-topic-01"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 5,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Object-oriented programming and C++/Java",
+      "objective": "Explain and apply Classes and objects, Inheritance, Abstraction and encapsulation, Polymorphism; Constructors, Overloading and overriding, Virtual functions, Interfaces, Exceptions; JVM, JDK and JRE.",
+      "topics": [
+        "exam-subject-06-topic-02",
+        "exam-subject-06-topic-03",
+        "exam-subject-06-topic-08"
+      ],
+      "generalTopic": "exam-subject-10-topic-01",
+      "generalTopics": [
+        "exam-subject-10-topic-01"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 6,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Complexity, arrays and strings",
+      "objective": "Explain and apply Big-O, Omega, Theta, Best, worst and average cases, Recurrence relations, Master theorem; One- and two-dimensional arrays, String operations, Row-major address calculation, Column-major address calculation; Prefix sums.",
+      "topics": [
+        "exam-subject-01-topic-01",
+        "exam-subject-01-topic-02",
+        "exam-subject-01-topic-14"
+      ],
+      "generalTopic": "exam-subject-13-topic-03",
+      "generalTopics": [
+        "exam-subject-13-topic-03",
+        "exam-subject-13-topic-04"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 7,
+      "phase": "checkpoint",
+      "kind": "checkpoint",
+      "title": "Weekly assessment 1, revision and backlog",
+      "objective": "Consolidate cumulative learning, then study Python data types, lists and dictionaries, Python functions, Python output tracing; Java collections, Generics, Java threads.",
+      "topics": [
+        "exam-subject-06-topic-04",
+        "exam-subject-06-topic-08"
+      ],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": 1
+    },
+    {
+      "day": 8,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Linked lists, stacks and queues",
+      "objective": "Explain and apply Singly linked lists, Doubly linked lists, Circular linked lists, Insertion, Deletion, Reversal; Stack push and pop, Infix, postfix and prefix conversion, Expression evaluation, Recursion using the stack; Simple queue, Circular queue, Deque, Priority queue.",
+      "topics": [
+        "exam-subject-01-topic-03",
+        "exam-subject-01-topic-04",
+        "exam-subject-01-topic-05"
+      ],
+      "generalTopic": "exam-subject-10-topic-02",
+      "generalTopics": [
+        "exam-subject-10-topic-02"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 9,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Trees, search trees and heaps",
+      "objective": "Explain and apply Binary trees, Inorder, preorder and postorder traversal, Level-order traversal, Height and node counting; BST search, insertion and deletion, AVL rotations, B-trees, B+ trees; Min and max heaps, Heapify and heap construction.",
+      "topics": [
+        "exam-subject-01-topic-06",
+        "exam-subject-01-topic-07",
+        "exam-subject-01-topic-08"
+      ],
+      "generalTopic": "exam-subject-11-topic-02",
+      "generalTopics": [
+        "exam-subject-11-topic-02"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 10,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Graph traversal and graph algorithms",
+      "objective": "Explain and apply Graph representation, BFS, DFS, Topological sorting, Connected components; Dijkstra, Bellman-Ford, Floyd-Warshall, Prim, Kruskal; Disjoint sets, Cycle detection.",
+      "topics": [
+        "exam-subject-01-topic-09",
+        "exam-subject-01-topic-10",
+        "exam-subject-01-topic-15"
+      ],
+      "generalTopic": "exam-subject-12-topic-01",
+      "generalTopics": [
+        "exam-subject-12-topic-01"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 11,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Sorting, hashing and algorithm design",
+      "objective": "Explain and apply Heap sort; Bubble, selection and insertion sort, Merge and quicksort, Counting sort, Sorting stability and complexity; Linear and binary search, Hash functions, Collision handling, Load factor; Divide and conquer, Greedy design, Dynamic programming, Knapsack, Longest common subsequence, Backtracking.",
+      "topics": [
+        "exam-subject-01-topic-08",
+        "exam-subject-01-topic-11",
+        "exam-subject-01-topic-12",
+        "exam-subject-01-topic-13"
+      ],
+      "generalTopic": "exam-subject-13-topic-01",
+      "generalTopics": [
+        "exam-subject-13-topic-01"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 12,
+      "phase": "learning",
+      "kind": "study",
+      "title": "DBMS, ER and relational models",
+      "objective": "Explain and apply DBMS vs file systems, Three-schema architecture, Data independence; Entities and attributes, Relationships and cardinality, ER-to-table conversion; Relational model, Super, candidate, primary and foreign keys, Relational algebra; Relational calculus.",
+      "topics": [
+        "exam-subject-03-topic-01",
+        "exam-subject-03-topic-02",
+        "exam-subject-03-topic-03",
+        "exam-subject-03-topic-08"
+      ],
+      "generalTopic": "exam-subject-10-topic-04",
+      "generalTopics": [
+        "exam-subject-10-topic-04"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 13,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Keys and normalization",
+      "objective": "Explain and apply Functional dependencies, Attribute closure and candidate keys, 1NF, 2NF, 3NF, BCNF, Lossless decomposition; 4NF, Dependency preservation.",
+      "topics": [
+        "exam-subject-03-topic-04",
+        "exam-subject-03-topic-08"
+      ],
+      "generalTopic": "exam-subject-10-topic-01",
+      "generalTopics": [
+        "exam-subject-10-topic-01",
+        "exam-subject-10-topic-06"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 14,
+      "phase": "checkpoint",
+      "kind": "checkpoint",
+      "title": "Weekly assessment 2, revision and backlog",
+      "objective": "Consolidate cumulative learning, then study Sliding window, Two pointers; Amortized complexity.",
+      "topics": [
+        "exam-subject-01-topic-14",
+        "exam-subject-01-topic-15"
+      ],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": 2
+    },
+    {
+      "day": 15,
+      "phase": "learning",
+      "kind": "study",
+      "title": "SQL and database programming",
+      "objective": "Explain and apply DDL, DML and DCL, Joins, GROUP BY and HAVING, Subqueries, Views, Constraints; Correlated subqueries, NULL, Triggers, Stored procedures and cursors.",
+      "topics": [
+        "exam-subject-03-topic-05",
+        "exam-subject-03-topic-09"
+      ],
+      "generalTopic": "exam-subject-11-topic-01",
+      "generalTopics": [
+        "exam-subject-11-topic-01"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 16,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Transactions, indexes and recovery",
+      "objective": "Explain and apply Transactions and ACID, Schedules, Serializability, Concurrency control, Locking and 2PL; Primary and secondary indexes, B+ tree indexing, Log-based recovery; Isolation levels, Query optimization, Database backup, NoSQL.",
+      "topics": [
+        "exam-subject-03-topic-06",
+        "exam-subject-03-topic-07",
+        "exam-subject-03-topic-10"
+      ],
+      "generalTopic": "exam-subject-10-topic-03",
+      "generalTopics": [
+        "exam-subject-10-topic-03",
+        "exam-subject-13-topic-03"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 17,
+      "phase": "learning",
+      "kind": "study",
+      "title": "OS fundamentals, processes and IPC",
+      "objective": "Explain and apply OS types, Kernel and user mode, System calls; Processes and threads, PCB, Process states, Context switching, User and kernel threads; IPC pipes, Shared memory, Message queues.",
+      "topics": [
+        "exam-subject-02-topic-01",
+        "exam-subject-02-topic-02",
+        "exam-subject-02-topic-09"
+      ],
+      "generalTopic": "exam-subject-10-topic-02",
+      "generalTopics": [
+        "exam-subject-10-topic-02"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 18,
+      "phase": "learning",
+      "kind": "study",
+      "title": "CPU scheduling numericals",
+      "objective": "Explain and apply FCFS, SJF, SRTF, Priority scheduling, Round Robin, Waiting and turnaround time calculations.",
+      "topics": [
+        "exam-subject-02-topic-03"
+      ],
+      "generalTopic": "exam-subject-11-topic-03",
+      "generalTopics": [
+        "exam-subject-11-topic-03"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 19,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Synchronization and deadlock",
+      "objective": "Explain and apply Critical sections and race conditions, Mutex and semaphore, Monitors, Classic synchronization problems; Deadlock conditions, Prevention, Avoidance and Banker's algorithm, Detection.",
+      "topics": [
+        "exam-subject-02-topic-04",
+        "exam-subject-02-topic-05"
+      ],
+      "generalTopic": "exam-subject-12-topic-01",
+      "generalTopics": [
+        "exam-subject-12-topic-01"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 20,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Paging and virtual memory",
+      "objective": "Explain and apply Contiguous allocation and fragmentation, Paging, Segmentation, TLB; Demand paging and page faults, FIFO and Belady's anomaly, LRU, Optimal replacement, Thrashing.",
+      "topics": [
+        "exam-subject-02-topic-06",
+        "exam-subject-02-topic-07"
+      ],
+      "generalTopic": "exam-subject-13-topic-01",
+      "generalTopics": [
+        "exam-subject-13-topic-01",
+        "exam-subject-13-topic-04"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 21,
+      "phase": "checkpoint",
+      "kind": "checkpoint",
+      "title": "Weekly assessment 3, revision and backlog",
+      "objective": "Assess previously studied material, review errors and recover unfinished units.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": 3
+    },
+    {
+      "day": 22,
+      "phase": "learning",
+      "kind": "study",
+      "title": "File systems and disk scheduling",
+      "objective": "Explain and apply File systems and allocation methods, Directory structures, Disk FCFS and SSTF, Disk SCAN and C-SCAN; Protection, Permissions.",
+      "topics": [
+        "exam-subject-02-topic-08",
+        "exam-subject-02-topic-10"
+      ],
+      "generalTopic": "exam-subject-10-topic-04",
+      "generalTopics": [
+        "exam-subject-10-topic-04",
+        "exam-subject-13-topic-03"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 23,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Network models and devices",
+      "objective": "Explain and apply Network topologies, LAN, MAN and WAN, Transmission media, Switching; OSI layers and functions, TCP/IP layers, Hub, switch, router and gateway; Wireless networking.",
+      "topics": [
+        "exam-subject-04-topic-01",
+        "exam-subject-04-topic-02",
+        "exam-subject-04-topic-10"
+      ],
+      "generalTopic": "exam-subject-10-topic-03",
+      "generalTopics": [
+        "exam-subject-10-topic-03"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 24,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Data link and error control",
+      "objective": "Explain and apply Framing, CRC, Parity, Flow and error control, Sliding-window protocols, MAC and Ethernet; Hamming code, ARQ; VLAN.",
+      "topics": [
+        "exam-subject-04-topic-03",
+        "exam-subject-04-topic-09",
+        "exam-subject-04-topic-10"
+      ],
+      "generalTopic": "exam-subject-11-topic-02",
+      "generalTopics": [
+        "exam-subject-11-topic-02"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 25,
+      "phase": "learning",
+      "kind": "study",
+      "title": "IP addressing and routing",
+      "objective": "Explain and apply IPv4 classes, Subnetting, CIDR and supernetting, IPv6; Distance-vector and link-state routing, RIP and OSPF, ARP, ICMP, NAT.",
+      "topics": [
+        "exam-subject-04-topic-04",
+        "exam-subject-04-topic-05"
+      ],
+      "generalTopic": "exam-subject-10-topic-02",
+      "generalTopics": [
+        "exam-subject-10-topic-02",
+        "exam-subject-10-topic-06"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 26,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Transport and application protocols",
+      "objective": "Explain and apply TCP and UDP, Three-way handshake, Congestion control, Port numbers; HTTP and HTTPS, DNS, FTP and SMTP, DHCP; Sockets.",
+      "topics": [
+        "exam-subject-04-topic-06",
+        "exam-subject-04-topic-07",
+        "exam-subject-04-topic-10"
+      ],
+      "generalTopic": "exam-subject-12-topic-02",
+      "generalTopics": [
+        "exam-subject-12-topic-02"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 27,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Number systems and IEEE 754",
+      "objective": "Explain and apply Binary and decimal conversions, Octal and hexadecimal conversions, One's and two's complement, IEEE 754.",
+      "topics": [
+        "exam-subject-05-topic-01"
+      ],
+      "generalTopic": "exam-subject-10-topic-05",
+      "generalTopics": [
+        "exam-subject-10-topic-05"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 28,
+      "phase": "checkpoint",
+      "kind": "checkpoint",
+      "title": "Weekly assessment 4, revision and backlog",
+      "objective": "Consolidate cumulative learning, then study Throughput numericals, Latency numericals; HTTP methods, REST, JSON and XML; HTTP status codes, Cookies and sessions.",
+      "topics": [
+        "exam-subject-04-topic-09",
+        "exam-subject-08-topic-01",
+        "exam-subject-08-topic-04"
+      ],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": 4
+    },
+    {
+      "day": 29,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Boolean algebra and combinational circuits",
+      "objective": "Explain and apply Boolean algebra laws, Logic gates and universal gates, K-map simplification; Adders, Multiplexers and demultiplexers, Encoders and decoders; SOP and POS, Minterms and maxterms, Subtractors.",
+      "topics": [
+        "exam-subject-05-topic-02",
+        "exam-subject-05-topic-03",
+        "exam-subject-05-topic-08"
+      ],
+      "generalTopic": "exam-subject-12-topic-04",
+      "generalTopics": [
+        "exam-subject-12-topic-04",
+        "exam-subject-13-topic-04"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 30,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Sequential circuits",
+      "objective": "Explain and apply SR and JK flip-flops, D and T flip-flops, Registers, Counters, Sequential circuits.",
+      "topics": [
+        "exam-subject-05-topic-04"
+      ],
+      "generalTopic": "exam-subject-11-topic-03",
+      "generalTopics": [
+        "exam-subject-11-topic-03"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 31,
+      "phase": "learning",
+      "kind": "study",
+      "title": "CPU organization and instructions",
+      "objective": "Explain and apply CPU architecture and ALU, Instruction formats, Addressing modes, Hardwired and microprogrammed control units; RISC and CISC.",
+      "topics": [
+        "exam-subject-05-topic-05",
+        "exam-subject-05-topic-09"
+      ],
+      "generalTopic": "exam-subject-13-topic-01",
+      "generalTopics": [
+        "exam-subject-13-topic-01",
+        "exam-subject-13-topic-03"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 32,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Memory hierarchy and cache",
+      "objective": "Explain and apply Memory hierarchy, RAM and ROM, Direct cache mapping, Fully associative cache mapping, Set-associative cache mapping, Hit ratio; Effective memory access time.",
+      "topics": [
+        "exam-subject-05-topic-06",
+        "exam-subject-05-topic-09"
+      ],
+      "generalTopic": "exam-subject-10-topic-03",
+      "generalTopics": [
+        "exam-subject-10-topic-03"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 33,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Pipelining",
+      "objective": "Explain and apply Instruction pipelining, Pipeline speedup, Pipeline hazards.",
+      "topics": [
+        "exam-subject-05-topic-07"
+      ],
+      "generalTopic": "exam-subject-12-topic-02",
+      "generalTopics": [
+        "exam-subject-12-topic-02"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 34,
+      "phase": "learning",
+      "kind": "study",
+      "title": "I/O organization",
+      "objective": "Explain and apply I/O organization and modes, Interrupts, DMA; Client-server model.",
+      "topics": [
+        "exam-subject-05-topic-07",
+        "exam-subject-08-topic-02"
+      ],
+      "generalTopic": "exam-subject-13-topic-02",
+      "generalTopics": [
+        "exam-subject-13-topic-02",
+        "exam-subject-13-topic-04"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 35,
+      "phase": "checkpoint",
+      "kind": "checkpoint",
+      "title": "Weekly assessment 5, revision and backlog",
+      "objective": "Consolidate cumulative learning, then study Linux commands and shell basics, File permissions.",
+      "topics": [
+        "exam-subject-16-topic-01"
+      ],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": 5
+    },
+    {
+      "day": 36,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Software life cycles and design",
+      "objective": "Explain and apply SDLC, Waterfall and Spiral, Prototype and Incremental, Agile and Scrum; Requirements and SRS, DFD, UML diagrams, Cohesion and coupling.",
+      "topics": [
+        "exam-subject-07-topic-01",
+        "exam-subject-07-topic-02"
+      ],
+      "generalTopic": "exam-subject-11-topic-04",
+      "generalTopics": [
+        "exam-subject-11-topic-04"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 37,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Testing and project management",
+      "objective": "Explain and apply Black-box and white-box testing, Unit, integration and system testing, Cyclomatic complexity; COCOMO and function points, Risk management, Maintenance types; Boundary values and equivalence partitioning, Code coverage; Quality assurance, Configuration and version management.",
+      "topics": [
+        "exam-subject-07-topic-03",
+        "exam-subject-07-topic-04",
+        "exam-subject-07-topic-05",
+        "exam-subject-07-topic-06"
+      ],
+      "generalTopic": "exam-subject-10-topic-05",
+      "generalTopics": [
+        "exam-subject-10-topic-05"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 38,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Automata and regular languages",
+      "objective": "Explain and apply DFA, NFA, Regular expressions and regular languages; Pumping lemma.",
+      "topics": [
+        "exam-subject-09-topic-01",
+        "exam-subject-09-topic-04"
+      ],
+      "generalTopic": "exam-subject-12-topic-03",
+      "generalTopics": [
+        "exam-subject-12-topic-03"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 39,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Grammars, PDA and decidability",
+      "objective": "Explain and apply CFG, Chomsky hierarchy, Pushdown automata; Ambiguity, Turing machines, Decidability.",
+      "topics": [
+        "exam-subject-09-topic-02",
+        "exam-subject-09-topic-04"
+      ],
+      "generalTopic": "exam-subject-13-topic-02",
+      "generalTopics": [
+        "exam-subject-13-topic-02"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 40,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Compiler phases",
+      "objective": "Explain and apply Compiler phases, Lexical analysis, Syntax analysis and parsing basics, Semantic analysis.",
+      "topics": [
+        "exam-subject-09-topic-03"
+      ],
+      "generalTopic": "exam-subject-12-topic-04",
+      "generalTopics": [
+        "exam-subject-12-topic-04"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 41,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Parsing and optimization",
+      "objective": "Explain and apply FIRST and FOLLOW, LL parsing, LR parsing, Intermediate code, Optimization.",
+      "topics": [
+        "exam-subject-09-topic-05"
+      ],
+      "generalTopic": "exam-subject-10-topic-06",
+      "generalTopics": [
+        "exam-subject-10-topic-06"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 42,
+      "phase": "checkpoint",
+      "kind": "checkpoint",
+      "title": "Weekly assessment 6, revision and backlog",
+      "objective": "Consolidate cumulative learning, then study Cybersecurity fundamentals, AI and ML basics, Big data and IoT; Hardware and office productivity; Process management.",
+      "topics": [
+        "exam-subject-08-topic-03",
+        "exam-subject-08-topic-05",
+        "exam-subject-16-topic-02"
+      ],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": 6
+    },
+    {
+      "day": 43,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Discrete mathematics",
+      "objective": "Explain and apply Sets, Relations, Functions, Propositional logic; Combinatorics, Graph theory.",
+      "topics": [
+        "exam-subject-14-topic-01",
+        "exam-subject-14-topic-02"
+      ],
+      "generalTopic": "exam-subject-11-topic-04",
+      "generalTopics": [
+        "exam-subject-11-topic-04",
+        "exam-subject-13-topic-03"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 44,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Probability, statistics and linear algebra",
+      "objective": "Explain and apply Probability; Statistics, Matrices, Determinants.",
+      "topics": [
+        "exam-subject-14-topic-02",
+        "exam-subject-14-topic-03"
+      ],
+      "generalTopic": "exam-subject-12-topic-03",
+      "generalTopics": [
+        "exam-subject-12-topic-03"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 45,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Cybersecurity fundamentals",
+      "objective": "Explain and apply Network encryption modes, Network firewalls, Digital signatures in networking, SSL and TLS; CIA triad, Authentication and authorization; Cryptography, Symmetric and asymmetric encryption, Digital signatures, PKI and certificates; Malware and phishing recognition, IDS and IPS, Defensive principles for SQL injection, XSS and CSRF; Backup and disaster recovery.",
+      "topics": [
+        "exam-subject-04-topic-08",
+        "exam-subject-15-topic-01",
+        "exam-subject-15-topic-02",
+        "exam-subject-15-topic-03",
+        "exam-subject-15-topic-04"
+      ],
+      "generalTopic": "exam-subject-13-topic-04",
+      "generalTopics": [
+        "exam-subject-13-topic-04"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 46,
+      "phase": "learning",
+      "kind": "study",
+      "title": "Web, cloud and IT fundamentals",
+      "objective": "Explain and apply HTML, CSS and JavaScript fundamentals; IaaS, PaaS and SaaS, Virtualization; E-governance; Containers; ERP and MIS; Web and application servers.",
+      "topics": [
+        "exam-subject-08-topic-01",
+        "exam-subject-08-topic-02",
+        "exam-subject-08-topic-03",
+        "exam-subject-08-topic-04",
+        "exam-subject-08-topic-05",
+        "exam-subject-16-topic-02"
+      ],
+      "generalTopic": "exam-subject-10-topic-05",
+      "generalTopics": [
+        "exam-subject-10-topic-05"
+      ],
+      "checkpoint": null
+    },
+    {
+      "day": 47,
+      "phase": "final",
+      "kind": "mock",
+      "title": "Full mock 1",
+      "objective": "Complete a timed 100-question CBT practice paper and review accuracy, net marks and pacing.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null
+    },
+    {
+      "day": 48,
+      "phase": "final",
+      "kind": "mock",
+      "title": "Full mock 2",
+      "objective": "Complete a timed 100-question CBT practice paper and review accuracy, net marks and pacing.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null
+    },
+    {
+      "day": 49,
+      "phase": "final",
+      "kind": "revision",
+      "title": "Focused revision: Programming, DSA and DBMS",
+      "objective": "Recall, assess and correct gaps in Programming, DSA and DBMS.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null,
+      "revisionSubjects": [
+        "exam-subject-06",
+        "exam-subject-01",
+        "exam-subject-03"
+      ]
+    },
+    {
+      "day": 50,
+      "phase": "final",
+      "kind": "mock",
+      "title": "Full mock 3",
+      "objective": "Complete a timed 100-question CBT practice paper and review accuracy, net marks and pacing.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null
+    },
+    {
+      "day": 51,
+      "phase": "final",
+      "kind": "mock",
+      "title": "Full mock 4",
+      "objective": "Complete a timed 100-question CBT practice paper and review accuracy, net marks and pacing.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null
+    },
+    {
+      "day": 52,
+      "phase": "final",
+      "kind": "revision",
+      "title": "Focused revision: OS, networks and numericals",
+      "objective": "Recall, assess and correct gaps in OS, networks and numericals.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null,
+      "revisionSubjects": [
+        "exam-subject-02",
+        "exam-subject-04",
+        "exam-subject-14"
+      ]
+    },
+    {
+      "day": 53,
+      "phase": "final",
+      "kind": "mock",
+      "title": "Full mock 5",
+      "objective": "Complete a timed 100-question CBT practice paper and review accuracy, net marks and pacing.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null
+    },
+    {
+      "day": 54,
+      "phase": "final",
+      "kind": "mock",
+      "title": "Full mock 6",
+      "objective": "Complete a timed 100-question CBT practice paper and review accuracy, net marks and pacing.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null
+    },
+    {
+      "day": 55,
+      "phase": "final",
+      "kind": "revision",
+      "title": "Focused revision: Digital logic, COA, SE, TOC, compilers and supplements",
+      "objective": "Recall, assess and correct gaps in Digital logic, COA, SE, TOC, compilers and supplements.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null,
+      "revisionSubjects": [
+        "exam-subject-05",
+        "exam-subject-07",
+        "exam-subject-09",
+        "exam-subject-08",
+        "exam-subject-15",
+        "exam-subject-16"
+      ]
+    },
+    {
+      "day": 56,
+      "phase": "final",
+      "kind": "mock",
+      "title": "Full mock 7",
+      "objective": "Complete a timed 100-question CBT practice paper and review accuracy, net marks and pacing.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null
+    },
+    {
+      "day": 57,
+      "phase": "final",
+      "kind": "mock",
+      "title": "Full mock 8",
+      "objective": "Complete a timed 100-question CBT practice paper and review accuracy, net marks and pacing.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null
+    },
+    {
+      "day": 58,
+      "phase": "final",
+      "kind": "mock",
+      "title": "Full mock 9",
+      "objective": "Complete a timed 100-question CBT practice paper and review accuracy, net marks and pacing.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null
+    },
+    {
+      "day": 59,
+      "phase": "final",
+      "kind": "revision",
+      "title": "Focused revision: Final recall, mistakes, formulas and current affairs",
+      "objective": "Recall, assess and correct gaps in Final recall, mistakes, formulas and current affairs.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null,
+      "revisionSubjects": [
+        "exam-subject-10",
+        "exam-subject-11",
+        "exam-subject-12",
+        "exam-subject-13"
+      ]
+    },
+    {
+      "day": 60,
+      "phase": "final",
+      "kind": "mock",
+      "title": "Full mock 10 and final readiness",
+      "objective": "Complete a timed 100-question CBT practice paper and review accuracy, net marks and pacing.",
+      "topics": [],
+      "generalTopic": null,
+      "generalTopics": [],
+      "checkpoint": null
+    }
+  ]
+}

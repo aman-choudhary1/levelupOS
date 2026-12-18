@@ -1,0 +1,24 @@
+{
+  "name": "LevelUp OS",
+  "short_name": "LevelUp",
+  "description": "Your personal study, career and productivity system.",
+  "id": "/",
+  "start_url": "/today",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Today", "url": "/today" },
+    { "name": "Mission control", "url": "/readiness" },
+    { "name": "Focus timer", "url": "/focus?start=1" },
+    { "name": "Revisions", "url": "/revisions" }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "note": "Lesson links per career-roadmap topic. Source: AI Engineering from Scratch (free, MIT licence, https://github.com/rohitg00/ai-engineering-from-scratch). Verified links only.",
+  "topics": {
+    "ai-1-1": [
+      {
+        "title": "AIEFS · Python for AI Engineering",
+        "url": "https://aiengineeringfromscratch.com/learn/setup-and-tooling/python-for-ai-engineering"
+      },
+      {
+        "title": "AIEFS · Python Environments",
+        "url": "https://aiengineeringfromscratch.com/learn/setup-and-tooling/python-environments"
+      },
+      {
+        "title": "AIEFS · Jupyter Notebooks",
+        "url": "https://aiengineeringfromscratch.com/learn/setup-and-tooling/jupyter-notebooks"
+      }
+    ],
+    "ai-1-2": [
+      {
+        "title": "AIEFS · Tensor Operations",
+        "url": "https://aiengineeringfromscratch.com/learn/math-foundations/tensor-operations"
+      },
+      {
+        "title": "AIEFS · Data Management",
+        "url": "https://aiengineeringfromscratch.com/learn/setup-and-tooling/data-management"
+      }
+    ],
+    "ai-1-3": [
+      {
+        "title": "AIEFS · Probability & Distributions",
+        "url": "https://aiengineeringfromscratch.com/learn/math-foundations/probability-and-distributions"
+      },
+      {
+        "title": "AIEFS · Bayes' Theorem",
+        "url": "https://aiengineeringfromscratch.com/learn/math-foundations/bayes-theorem"
+      },
+      {
+        "title": "AIEFS · Statistics for ML",
+        "url": "https://aiengineeringfromscratch.com/learn/math-foundations/statistics-for-ml"
+      }
+    ],
+    "ai-1-4": [
+      {
+        "title": "AIEFS · Linear Algebra Intuition",
+        "url": "https://aiengineeringfromscratch.com/learn/math-foundations/linear-algebra-intuition"
+      },
+      {
+        "title": "AIEFS · Vectors, Matrices & Operations",
+        "url": "https://aiengineeringfromscratch.com/learn/math-foundations/vectors-matrices-operations"
+      },
+      {
+        "title": "AIEFS · Calculus for ML",
+        "url": "https://aiengineeringfromscratch.com/learn/math-foundations/calculus-for-ml"
+      }
+    ],
+    "ai-2-1": [
+      {
+        "title": "AIEFS · What Is Machine Learning",
+        "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/what-is-machine-learning"
+      },
+      {
+        "title": "AIEFS · Linear Regression from Scratch",
+        "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/linear-regression"
+      }
+    ],
+    "ai-2-2": [
+      {
+        "title": "AIEFS · Logistic Regression & Classification",
+        "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/logistic-regression"
+      },
+      {
+        "title": "AIEFS · Decision Trees & Random Forests",
+        "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/decision-trees"
+      },
+      {
+        "title": "AIEFS · Ensemble Methods",
+        "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/ensemble-methods"
+      }
+    ],
+    "ai-2-3": [
+      {
+        "title": "AIEFS · Unsupervised Learning: K-Means, DBSCAN",
+        "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/unsupervised-learning"
+      },
+      {
+        "title": "AIEFS · Dimensionality Reduction",
+        "url": "https://aiengineeringfromscratch.com/learn/math-foundations/dimensionality-reduction"
+      }
+    ],
+    "ai-2-4": [
+      {
+        "title": "AIEFS · Feature Engineering & Selection",
+        "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/feature-engineering"
+      },
+      {
+        "title": "AIEFS · Handling Imbalanced Data",
+        "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/imbalanced-data"
+      }
+    ],
+    "ai-2-5": [
+      {
+        "title": "AIEFS · Model Evaluation",
+        "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/model-evaluation"
+      },
+      {
+        "title": "AIEFS · Bias, Variance & the Learning Curve",
+        "url": "https://aiengineeringfromscratch.com/learn/ml-fundamentals/bias-variance"
+      }
+    ],
+    "ai-3-1": [
+      {
+        "title": "AIEFS · The Perceptron",
+        "url": "https://aiengineeringfromscratch.com/learn/deep-learning-core/the-perceptron"
+      },
+      {
+        "title": "AIEFS · Multi-Layer Networks",
+        "url": "https://aiengineeringfromscratch.com/learn/deep-learning-core/multi-layer-networks"
+      },
+      {
+        "title": "AIEFS · Activation Functions",
+        "url": "https://aiengineeringfromscratch.com/learn/deep-learning-core/activation-functions"
+      }
+    ],
+    "ai-3-2": [
+      {
+        "title": "AIEFS · Backpropagation from Scratch",
+        "url": "https://aiengineeringfromscratch.com/learn/deep-learning-core/backpropagation"
+      },
+      {
+        "title": "AIEFS · Chain Rule & Autodiff",
+        "url": "https://aiengineeringfromscratch.com/learn/math-foundations/chain-rule-and-autodiff"
+      },
+      {
+        "title": "AIEFS · Optimizers: SGD to AdamW",
+        "url": "https://aiengineeringfromscratch.com/learn/deep-learning-core/optimizers"
+      }
+    ],
+    "ai-3-3": [
+      {
+        "title": "AIEFS · Introduction to PyTorch",
+        "url": "https://aiengineeringfromscratch.com/learn/deep-learning-core/intro-to-pytorch"
+      },
+      {
+        "title": "AIEFS · Build Your Own Mini Framework",
+        "url": "https://aiengineeringfromscratch.com/learn/deep-learning-core/mini-framework"
+      },
+      {
+        "title": "AIEFS · Debugging Neural Networks",
+        "url": "https://aiengineeringfromscratch.com/learn/deep-learning-core/debugging-neural-networks"
+      }
+    ],
+    "ai-4-1": [
+      {
+        "title": "AIEFS · Subword Tokenization",
+        "url": "https://aiengineeringfromscratch.com/learn/nlp-foundations-to-advanced/subword-tokenization"
+      },
+      {
+        "title": "AIEFS · Building a Tokenizer",
+        "url": "https://aiengineeringfromscratch.com/learn/llms-from-scratch/building-a-tokenizer"
+      }
+    ],
+    "ai-4-2": [
+      {
+        "title": "AIEFS · Word Embeddings (word2vec)",
+        "url": "https://aiengineeringfromscratch.com/learn/nlp-foundations-to-advanced/word-embeddings-word2vec"
+      },
+      {
+        "title": "AIEFS · Embedding Models Deep Dive",
+        "url": "https://aiengineeringfromscratch.com/learn/nlp-foundations-to-advanced/embedding-models-deep-dive"
+      }
+    ],
+    "ai-4-3": [
+      {
+        "title": "AIEFS · Attention Mechanism",
+        "url": "https://aiengineeringfromscratch.com/learn/nlp-foundations-to-advanced/attention-mechanism"
+      },
+      {
+        "title": "AIEFS · Self-Attention from Scratch",
+        "url": "https://aiengineeringfromscratch.com/learn/transformers-deep-dive/self-attention-from-scratch"
+      },
+      {
+        "title": "AIEFS · Multi-Head Attention",
+        "url": "https://aiengineeringfromscratch.com/learn/transformers-deep-dive/multi-head-attention"
+      }
+    ],
+    "ai-4-4": [
+      {
+        "title": "AIEFS · Why Transformers",
+        "url": "https://aiengineeringfromscratch.com/learn/transformers-deep-dive/why-transformers"
+      },
+      {
+        "title": "AIEFS · The Full Transformer",
+        "url": "https://aiengineeringfromscratch.com/learn/transformers-deep-dive/full-transformer"
+      },
+      {
+        "title": "AIEFS · Build a Transformer (capstone)",
+        "url": "https://aiengineeringfromscratch.com/learn/transformers-deep-dive/build-a-transformer-capstone"
+      }
+    ],
+    "ai-5-1": [
+      {
+        "title": "AIEFS · Pre-training a Mini GPT",
+        "url": "https://aiengineeringfromscratch.com/learn/llms-from-scratch/pre-training-mini-gpt"
+      },
+      {
+        "title": "AIEFS · Instruction Tuning (SFT)",
+        "url": "https://aiengineeringfromscratch.com/learn/llms-from-scratch/instruction-tuning-sft"
+      },
+      {
+        "title": "AIEFS · KV Cache & Flash Attention",
+        "url": "https://aiengineeringfromscratch.com/learn/transformers-deep-dive/kv-cache-flash-attention"
+      }
+    ],
+    "ai-5-2": [
+      {
+        "title": "AIEFS · Prompt Engineering",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/prompt-engineering"
+      },
+      {
+        "title": "AIEFS · Few-shot & Chain of Thought",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/few-shot-cot"
+      },
+      {
+        "title": "AIEFS · Context Engineering",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/context-engineering"
+      }
+    ],
+    "ai-5-3": [
+      {
+        "title": "AIEFS · Structured Outputs",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/structured-outputs"
+      },
+      {
+        "title": "AIEFS · Structured Output (tools)",
+        "url": "https://aiengineeringfromscratch.com/learn/tools-and-protocols/structured-output"
+      }
+    ],
+    "ai-5-4": [
+      {
+        "title": "AIEFS · Function Calling",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/function-calling"
+      },
+      {
+        "title": "AIEFS · The Tool Interface",
+        "url": "https://aiengineeringfromscratch.com/learn/tools-and-protocols/the-tool-interface"
+      },
+      {
+        "title": "AIEFS · Tool Schema Design",
+        "url": "https://aiengineeringfromscratch.com/learn/tools-and-protocols/tool-schema-design"
+      }
+    ],
+    "ai-6-1": [
+      {
+        "title": "AIEFS · Chunking Strategies for RAG",
+        "url": "https://aiengineeringfromscratch.com/learn/nlp-foundations-to-advanced/chunking-strategies-rag"
+      }
+    ],
+    "ai-6-2": [
+      {
+        "title": "AIEFS · Embeddings",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/embeddings"
+      },
+      {
+        "title": "AIEFS · Information Retrieval & Search",
+        "url": "https://aiengineeringfromscratch.com/learn/nlp-foundations-to-advanced/information-retrieval-search"
+      }
+    ],
+    "ai-6-3": [
+      {
+        "title": "AIEFS · RAG",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/rag"
+      },
+      {
+        "title": "AIEFS · Advanced RAG",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/advanced-rag"
+      }
+    ],
+    "ai-6-4": [
+      {
+        "title": "AIEFS · LLM Evaluation",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/evaluation"
+      },
+      {
+        "title": "AIEFS · LLM Evaluation Frameworks",
+        "url": "https://aiengineeringfromscratch.com/learn/nlp-foundations-to-advanced/llm-evaluation-frameworks"
+      },
+      {
+        "title": "AIEFS · Guardrails",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/guardrails"
+      }
+    ],
+    "ai-7-1": [
+      {
+        "title": "AIEFS · The Agent Loop",
+        "url": "https://aiengineeringfromscratch.com/learn/agent-engineering/the-agent-loop"
+      },
+      {
+        "title": "AIEFS · Workflow Patterns",
+        "url": "https://aiengineeringfromscratch.com/learn/agent-engineering/anthropic-workflow-patterns"
+      },
+      {
+        "title": "AIEFS · Orchestration Patterns",
+        "url": "https://aiengineeringfromscratch.com/learn/agent-engineering/orchestration-patterns"
+      }
+    ],
+    "ai-7-2": [
+      {
+        "title": "AIEFS · MCP Fundamentals",
+        "url": "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-fundamentals"
+      },
+      {
+        "title": "AIEFS · Building an MCP Server",
+        "url": "https://aiengineeringfromscratch.com/learn/tools-and-protocols/building-an-mcp-server"
+      },
+      {
+        "title": "AIEFS · Building an MCP Client",
+        "url": "https://aiengineeringfromscratch.com/learn/tools-and-protocols/building-an-mcp-client"
+      }
+    ],
+    "ai-7-3": [
+      {
+        "title": "AIEFS · Prompt Injection Defense",
+        "url": "https://aiengineeringfromscratch.com/learn/agent-engineering/prompt-injection-defense"
+      },
+      {
+        "title": "AIEFS · Agentic Failure Modes",
+        "url": "https://aiengineeringfromscratch.com/learn/agent-engineering/failure-modes-agentic"
+      },
+      {
+        "title": "AIEFS · MCP Security: Tool Poisoning",
+        "url": "https://aiengineeringfromscratch.com/learn/tools-and-protocols/mcp-security-tool-poisoning"
+      }
+    ],
+    "ai-8-1": [
+      {
+        "title": "AIEFS · vLLM Serving Internals",
+        "url": "https://aiengineeringfromscratch.com/learn/infrastructure-and-production/vllm-serving-internals"
+      },
+      {
+        "title": "AIEFS · Managed LLM Platforms",
+        "url": "https://aiengineeringfromscratch.com/learn/infrastructure-and-production/managed-llm-platforms"
+      },
+      {
+        "title": "AIEFS · Choosing Self-hosted Serving",
+        "url": "https://aiengineeringfromscratch.com/learn/infrastructure-and-production/self-hosted-serving-selection"
+      }
+    ],
+    "ai-8-2": [
+      {
+        "title": "AIEFS · LLM Observability",
+        "url": "https://aiengineeringfromscratch.com/learn/infrastructure-and-production/llm-observability"
+      },
+      {
+        "title": "AIEFS · Agent Observability Platforms",
+        "url": "https://aiengineeringfromscratch.com/learn/agent-engineering/agent-observability-platforms"
+      }
+    ],
+    "ai-8-3": [
+      {
+        "title": "AIEFS · Caching & Cost",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/caching-cost"
+      },
+      {
+        "title": "AIEFS · Prompt & Semantic Caching",
+        "url": "https://aiengineeringfromscratch.com/learn/infrastructure-and-production/prompt-semantic-caching"
+      },
+      {
+        "title": "AIEFS · FinOps for LLMs",
+        "url": "https://aiengineeringfromscratch.com/learn/infrastructure-and-production/finops-llms"
+      }
+    ],
+    "ai-8-4": [
+      {
+        "title": "AIEFS · Production LLM App",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/production-app"
+      },
+      {
+        "title": "AIEFS · Advanced RAG",
+        "url": "https://aiengineeringfromscratch.com/learn/llm-engineering/advanced-rag"
+      }
+    ],
+    "ai-8-5": [
+      {
+        "title": "AIEFS · Minimal Agent Workbench",
+        "url": "https://aiengineeringfromscratch.com/learn/agent-engineering/minimal-agent-workbench"
+      },
+      {
+        "title": "AIEFS · Eval-driven Agent Development",
+        "url": "https://aiengineeringfromscratch.com/learn/agent-engineering/eval-driven-agent-development"
+      },
+      {
+        "title": "AIEFS · Production Runtimes",
+        "url": "https://aiengineeringfromscratch.com/learn/agent-engineering/production-runtimes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "PlanDay" ADD COLUMN "scheduleHistory" JSONB NOT NULL DEFAULT '[]';

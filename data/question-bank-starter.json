@@ -1,0 +1,2198 @@
+{
+ "schemaVersion": 1,
+ "note": "Original practice questions written for LevelUp OS. NOT official previous-year questions (PYQs). Imported as DRAFT — review each item, then mark it Reviewed so it can be used in full mocks. Each question is tagged to one syllabus topic (topicKey) so topic mastery can be measured from real answers.",
+ "sourceLabel": "LevelUp starter set (original, not PYQ)",
+ "provenance": "STARTER",
+ "questions": [
+  {
+   "key": "starter-001",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+   "options": [
+    "O(n)",
+    "O(log n)",
+    "O(n log n)",
+    "O(1)"
+   ],
+   "correctIndex": 1,
+   "explanation": "Each comparison halves the search space, giving about log2(n) steps.",
+   "topicKey": "exam-subject-01-topic-12"
+  },
+  {
+   "key": "starter-002",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "Which data structure is used to implement breadth-first search (BFS)?",
+   "options": [
+    "Stack",
+    "Queue",
+    "Heap",
+    "Trie"
+   ],
+   "correctIndex": 1,
+   "explanation": "BFS visits vertices level by level, which needs FIFO order — a queue.",
+   "topicKey": "exam-subject-01-topic-09"
+  },
+  {
+   "key": "starter-003",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "What is the postfix form of the infix expression A + B * C?",
+   "options": [
+    "A B + C *",
+    "A B C * +",
+    "+ A * B C",
+    "A B * C +"
+   ],
+   "correctIndex": 1,
+   "explanation": "* has higher precedence, so B*C becomes \"B C *\", then A is added: \"A B C * +\".",
+   "topicKey": "exam-subject-01-topic-04"
+  },
+  {
+   "key": "starter-004",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "The worst-case time complexity of quicksort is:",
+   "options": [
+    "O(n log n)",
+    "O(n)",
+    "O(n²)",
+    "O(log n)"
+   ],
+   "correctIndex": 2,
+   "explanation": "With consistently poor pivots (e.g. sorted input with first-element pivot), partitions are of size n−1, giving O(n²).",
+   "topicKey": "exam-subject-01-topic-11"
+  },
+  {
+   "key": "starter-005",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "Maximum number of nodes in a binary tree of height h (root at height 0) is:",
+   "options": [
+    "2^h",
+    "2^h − 1",
+    "2^(h+1) − 1",
+    "2h + 1"
+   ],
+   "correctIndex": 2,
+   "explanation": "Levels 0..h hold 1 + 2 + … + 2^h = 2^(h+1) − 1 nodes.",
+   "topicKey": "exam-subject-01-topic-06"
+  },
+  {
+   "key": "starter-006",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "An inorder traversal of a binary search tree produces keys in:",
+   "options": [
+    "Random order",
+    "Ascending order",
+    "Descending order",
+    "Level order"
+   ],
+   "correctIndex": 1,
+   "explanation": "Inorder visits left subtree, node, right subtree — exactly the BST ordering.",
+   "topicKey": "exam-subject-01-topic-07"
+  },
+  {
+   "key": "starter-007",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "Which of the following sorting algorithms is stable?",
+   "options": [
+    "Quick sort",
+    "Heap sort",
+    "Merge sort",
+    "Selection sort"
+   ],
+   "correctIndex": 2,
+   "explanation": "Standard merge sort preserves the relative order of equal keys; the others do not in their usual forms.",
+   "topicKey": "exam-subject-01-topic-11"
+  },
+  {
+   "key": "starter-008",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "Using the Master theorem, T(n) = 2T(n/2) + n solves to:",
+   "options": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(log n)"
+   ],
+   "correctIndex": 1,
+   "explanation": "a = 2, b = 2, f(n) = n = n^(log_b a): case 2 gives Θ(n log n).",
+   "topicKey": "exam-subject-01-topic-01"
+  },
+  {
+   "key": "starter-009",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "For a 2D array A[m][n] stored in row-major order with base address B and element size w (0-indexed), the address of A[i][j] is:",
+   "options": [
+    "B + w(j·m + i)",
+    "B + w(i·n + j)",
+    "B + w(i + j)",
+    "B + w·i·j"
+   ],
+   "correctIndex": 1,
+   "explanation": "Row-major: skip i full rows of n elements, then j elements.",
+   "topicKey": "exam-subject-01-topic-02"
+  },
+  {
+   "key": "starter-010",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "Dijkstra's shortest-path algorithm may give incorrect results when the graph has:",
+   "options": [
+    "Cycles",
+    "Negative edge weights",
+    "More than 100 vertices",
+    "Undirected edges"
+   ],
+   "correctIndex": 1,
+   "explanation": "Dijkstra assumes a settled vertex can never get a shorter path later, which negative edges violate.",
+   "topicKey": "exam-subject-01-topic-10"
+  },
+  {
+   "key": "starter-011",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "Which of the following is NOT a hash collision resolution technique?",
+   "options": [
+    "Linear probing",
+    "Separate chaining",
+    "Quadratic probing",
+    "Binary search"
+   ],
+   "correctIndex": 3,
+   "explanation": "Binary search is a search algorithm on sorted data, not a collision strategy.",
+   "topicKey": "exam-subject-01-topic-12"
+  },
+  {
+   "key": "starter-012",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "The minimum number of edges in a connected undirected graph with n vertices is:",
+   "options": [
+    "n",
+    "n − 1",
+    "n + 1",
+    "n(n − 1)/2"
+   ],
+   "correctIndex": 1,
+   "explanation": "A spanning tree connects n vertices with exactly n − 1 edges.",
+   "topicKey": "exam-subject-01-topic-09"
+  },
+  {
+   "key": "starter-013",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "Building a binary heap from n unsorted elements using bottom-up heapify takes:",
+   "options": [
+    "O(n)",
+    "O(n log n)",
+    "O(log n)",
+    "O(n²)"
+   ],
+   "correctIndex": 0,
+   "explanation": "Most nodes are near the leaves and sift down little; the sum is O(n).",
+   "topicKey": "exam-subject-01-topic-08"
+  },
+  {
+   "key": "starter-014",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "In a circular queue implemented with an array of size n (one slot kept empty), the queue is full when:",
+   "options": [
+    "front == rear",
+    "(rear + 1) % n == front",
+    "rear == n − 1",
+    "front == 0"
+   ],
+   "correctIndex": 1,
+   "explanation": "Keeping one slot empty distinguishes full from empty: full when the next rear position equals front.",
+   "topicKey": "exam-subject-01-topic-05"
+  },
+  {
+   "key": "starter-015",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "Which data structure does a program use to manage function calls and recursion?",
+   "options": [
+    "Queue",
+    "Stack",
+    "Linked list",
+    "Graph"
+   ],
+   "correctIndex": 1,
+   "explanation": "Activation records are pushed on call and popped on return — LIFO.",
+   "topicKey": "exam-subject-01-topic-04"
+  },
+  {
+   "key": "starter-016",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-01",
+   "stem": "Kruskal's minimum spanning tree algorithm typically uses which structure to detect cycles?",
+   "options": [
+    "Stack",
+    "Disjoint-set (union–find)",
+    "Priority queue only",
+    "Adjacency matrix"
+   ],
+   "correctIndex": 1,
+   "explanation": "Union–find checks whether two endpoints are already in the same component.",
+   "topicKey": "exam-subject-01-topic-15"
+  },
+  {
+   "key": "starter-017",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "Banker's algorithm is used for:",
+   "options": [
+    "Deadlock prevention",
+    "Deadlock avoidance",
+    "Deadlock detection",
+    "Deadlock recovery"
+   ],
+   "correctIndex": 1,
+   "explanation": "It grants requests only if the system stays in a safe state — avoidance.",
+   "topicKey": "exam-subject-02-topic-05"
+  },
+  {
+   "key": "starter-018",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "Belady's anomaly can occur with which page replacement algorithm?",
+   "options": [
+    "LRU",
+    "Optimal",
+    "FIFO",
+    "LFU"
+   ],
+   "correctIndex": 2,
+   "explanation": "With FIFO, increasing frames can increase page faults; stack algorithms like LRU and Optimal do not suffer this.",
+   "topicKey": "exam-subject-02-topic-07"
+  },
+  {
+   "key": "starter-019",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "Which CPU scheduling algorithm can cause starvation of long processes?",
+   "options": [
+    "Round Robin",
+    "FCFS",
+    "Shortest Job First",
+    "None of these"
+   ],
+   "correctIndex": 2,
+   "explanation": "Short jobs keep arriving and can indefinitely postpone long jobs under SJF.",
+   "topicKey": "exam-subject-02-topic-03"
+  },
+  {
+   "key": "starter-020",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "Thrashing in an operating system refers to:",
+   "options": [
+    "Excessive CPU utilisation",
+    "Spending more time paging than executing",
+    "A disk crash",
+    "Deadlock between two processes"
+   ],
+   "correctIndex": 1,
+   "explanation": "When working sets do not fit in memory, constant page faults dominate execution.",
+   "topicKey": "exam-subject-02-topic-07"
+  },
+  {
+   "key": "starter-021",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "Which of the following is NOT one of the four necessary conditions for deadlock?",
+   "options": [
+    "Mutual exclusion",
+    "Hold and wait",
+    "Circular wait",
+    "Preemption"
+   ],
+   "correctIndex": 3,
+   "explanation": "The condition is NO preemption. Allowing preemption breaks deadlock.",
+   "topicKey": "exam-subject-02-topic-05"
+  },
+  {
+   "key": "starter-022",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "Process state (registers, program counter) is saved during a context switch in the:",
+   "options": [
+    "Page table",
+    "Process Control Block",
+    "TLB",
+    "Interrupt vector"
+   ],
+   "correctIndex": 1,
+   "explanation": "The PCB holds the saved CPU context of each process.",
+   "topicKey": "exam-subject-02-topic-02"
+  },
+  {
+   "key": "starter-023",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "Processes P1, P2, P3 with burst times 24, 3, 3 ms arrive at time 0 in that order. Average waiting time under FCFS is:",
+   "options": [
+    "3 ms",
+    "9 ms",
+    "17 ms",
+    "27 ms"
+   ],
+   "correctIndex": 2,
+   "explanation": "Waiting times are 0, 24 and 27; (0 + 24 + 27) / 3 = 17 ms.",
+   "topicKey": "exam-subject-02-topic-03"
+  },
+  {
+   "key": "starter-024",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "The Translation Lookaside Buffer (TLB) is used to:",
+   "options": [
+    "Store the page table on disk",
+    "Speed up virtual-to-physical address translation",
+    "Hold swapped-out processes",
+    "Schedule I/O"
+   ],
+   "correctIndex": 1,
+   "explanation": "The TLB caches recent page-table entries.",
+   "topicKey": "exam-subject-02-topic-06"
+  },
+  {
+   "key": "starter-025",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "Internal fragmentation is mainly associated with:",
+   "options": [
+    "Paging",
+    "Pure segmentation",
+    "Dynamic partitioning",
+    "Compaction"
+   ],
+   "correctIndex": 0,
+   "explanation": "Fixed-size pages waste space at the end of the last page of a process.",
+   "topicKey": "exam-subject-02-topic-06"
+  },
+  {
+   "key": "starter-026",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "A process waiting for an I/O operation to complete is in which state?",
+   "options": [
+    "Ready",
+    "Running",
+    "Blocked (waiting)",
+    "Terminated"
+   ],
+   "correctIndex": 2,
+   "explanation": "It cannot run until the I/O event occurs.",
+   "topicKey": "exam-subject-02-topic-02"
+  },
+  {
+   "key": "starter-027",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "Round Robin scheduling with a very large time quantum behaves like:",
+   "options": [
+    "SJF",
+    "FCFS",
+    "Priority scheduling",
+    "Multilevel queue"
+   ],
+   "correctIndex": 1,
+   "explanation": "Each process finishes before its quantum expires, so order is arrival order.",
+   "topicKey": "exam-subject-02-topic-03"
+  },
+  {
+   "key": "starter-028",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-02",
+   "stem": "The two atomic operations on a semaphore are:",
+   "options": [
+    "read and write",
+    "wait (P) and signal (V)",
+    "lock and fork",
+    "push and pop"
+   ],
+   "correctIndex": 1,
+   "explanation": "P decrements/waits and V increments/signals.",
+   "topicKey": "exam-subject-02-topic-04"
+  },
+  {
+   "key": "starter-029",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "Which normal form removes transitive dependencies of non-key attributes on the primary key?",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "4NF"
+   ],
+   "correctIndex": 2,
+   "explanation": "3NF requires no non-prime attribute to be transitively dependent on a candidate key.",
+   "topicKey": "exam-subject-03-topic-04"
+  },
+  {
+   "key": "starter-030",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "A primary key column can never contain:",
+   "options": [
+    "Duplicate or NULL values",
+    "Numbers",
+    "Strings",
+    "Indexed values"
+   ],
+   "correctIndex": 0,
+   "explanation": "Primary keys must be unique and NOT NULL.",
+   "topicKey": "exam-subject-03-topic-03"
+  },
+  {
+   "key": "starter-031",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "In ACID properties, \"I\" stands for:",
+   "options": [
+    "Integrity",
+    "Isolation",
+    "Indexing",
+    "Inheritance"
+   ],
+   "correctIndex": 1,
+   "explanation": "Isolation: concurrent transactions do not see each other’s intermediate states.",
+   "topicKey": "exam-subject-03-topic-06"
+  },
+  {
+   "key": "starter-032",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "Which of the following is a DDL command?",
+   "options": [
+    "SELECT",
+    "INSERT",
+    "CREATE",
+    "UPDATE"
+   ],
+   "correctIndex": 2,
+   "explanation": "DDL defines schema: CREATE, ALTER, DROP, TRUNCATE.",
+   "topicKey": "exam-subject-03-topic-05"
+  },
+  {
+   "key": "starter-033",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "A relation is in BCNF if for every non-trivial functional dependency X → Y:",
+   "options": [
+    "Y is a prime attribute",
+    "X is a superkey",
+    "X is a foreign key",
+    "Y is a candidate key"
+   ],
+   "correctIndex": 1,
+   "explanation": "BCNF strengthens 3NF by requiring every determinant to be a superkey.",
+   "topicKey": "exam-subject-03-topic-04"
+  },
+  {
+   "key": "starter-034",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "If relation R has 5 tuples and S has 3 tuples, their Cartesian product has:",
+   "options": [
+    "8 tuples",
+    "15 tuples",
+    "5 tuples",
+    "3 tuples"
+   ],
+   "correctIndex": 1,
+   "explanation": "Every tuple of R pairs with every tuple of S: 5 × 3.",
+   "topicKey": "exam-subject-03-topic-03"
+  },
+  {
+   "key": "starter-035",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "Which SQL command removes all rows from a table but keeps its structure?",
+   "options": [
+    "DROP",
+    "DELETE TABLE",
+    "TRUNCATE",
+    "REMOVE"
+   ],
+   "correctIndex": 2,
+   "explanation": "TRUNCATE empties the table; DROP removes the table itself.",
+   "topicKey": "exam-subject-03-topic-05"
+  },
+  {
+   "key": "starter-036",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "A foreign key constraint enforces:",
+   "options": [
+    "Entity integrity",
+    "Referential integrity",
+    "Domain integrity only",
+    "Uniqueness"
+   ],
+   "correctIndex": 1,
+   "explanation": "Values must match an existing key in the referenced table (or be NULL).",
+   "topicKey": "exam-subject-03-topic-03"
+  },
+  {
+   "key": "starter-037",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "In an ER diagram, a weak entity set is represented by:",
+   "options": [
+    "A double rectangle",
+    "An ellipse",
+    "A diamond",
+    "A dashed ellipse"
+   ],
+   "correctIndex": 0,
+   "explanation": "Weak entities use double rectangles; their identifying relationships use double diamonds.",
+   "topicKey": "exam-subject-03-topic-02"
+  },
+  {
+   "key": "starter-038",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "Two-phase locking (2PL) guarantees:",
+   "options": [
+    "Deadlock freedom",
+    "Conflict serializability",
+    "No cascading rollbacks",
+    "Maximum concurrency"
+   ],
+   "correctIndex": 1,
+   "explanation": "Growing then shrinking lock phases ensure a conflict-serializable schedule (deadlocks can still occur).",
+   "topicKey": "exam-subject-03-topic-06"
+  },
+  {
+   "key": "starter-039",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "Which aggregate expression ignores NULL values in a column?",
+   "options": [
+    "COUNT(*)",
+    "COUNT(column)",
+    "Both",
+    "Neither"
+   ],
+   "correctIndex": 1,
+   "explanation": "COUNT(*) counts rows; COUNT(column) counts non-NULL values.",
+   "topicKey": "exam-subject-03-topic-09"
+  },
+  {
+   "key": "starter-040",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "Which SQL clause is used to sort the result set?",
+   "options": [
+    "GROUP BY",
+    "ORDER BY",
+    "SORT BY",
+    "HAVING"
+   ],
+   "correctIndex": 1,
+   "explanation": "ORDER BY sorts rows ascending (default) or descending.",
+   "topicKey": "exam-subject-03-topic-05"
+  },
+  {
+   "key": "starter-041",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-03",
+   "stem": "Which type of join returns all rows from the left table and matching rows from the right?",
+   "options": [
+    "INNER JOIN",
+    "LEFT OUTER JOIN",
+    "CROSS JOIN",
+    "SELF JOIN"
+   ],
+   "correctIndex": 1,
+   "explanation": "Unmatched right-side columns are filled with NULL.",
+   "topicKey": "exam-subject-03-topic-05"
+  },
+  {
+   "key": "starter-042",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "How many layers does the OSI reference model have?",
+   "options": [
+    "4",
+    "5",
+    "7",
+    "8"
+   ],
+   "correctIndex": 2,
+   "explanation": "Physical, Data Link, Network, Transport, Session, Presentation, Application.",
+   "topicKey": "exam-subject-04-topic-02"
+  },
+  {
+   "key": "starter-043",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "The default port number for HTTPS is:",
+   "options": [
+    "80",
+    "21",
+    "443",
+    "8080"
+   ],
+   "correctIndex": 2,
+   "explanation": "HTTP uses 80; HTTPS uses 443.",
+   "topicKey": "exam-subject-04-topic-07"
+  },
+  {
+   "key": "starter-044",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "Which protocol maps an IP address to a MAC address?",
+   "options": [
+    "DNS",
+    "ARP",
+    "RARP",
+    "DHCP"
+   ],
+   "correctIndex": 1,
+   "explanation": "ARP resolves IPv4 addresses to link-layer addresses on a local network.",
+   "topicKey": "exam-subject-04-topic-05"
+  },
+  {
+   "key": "starter-045",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "TCP is best described as:",
+   "options": [
+    "Connectionless and unreliable",
+    "Connection-oriented and reliable",
+    "A network-layer protocol",
+    "A broadcast protocol"
+   ],
+   "correctIndex": 1,
+   "explanation": "TCP establishes a connection and guarantees ordered, reliable delivery.",
+   "topicKey": "exam-subject-04-topic-06"
+  },
+  {
+   "key": "starter-046",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "How many usable host addresses are in a /26 IPv4 subnet?",
+   "options": [
+    "64",
+    "62",
+    "30",
+    "126"
+   ],
+   "correctIndex": 1,
+   "explanation": "2^(32−26) = 64 addresses, minus network and broadcast = 62.",
+   "topicKey": "exam-subject-04-topic-04"
+  },
+  {
+   "key": "starter-047",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "DNS primarily uses which port?",
+   "options": [
+    "25",
+    "53",
+    "110",
+    "161"
+   ],
+   "correctIndex": 1,
+   "explanation": "DNS uses port 53 (UDP and TCP).",
+   "topicKey": "exam-subject-04-topic-07"
+  },
+  {
+   "key": "starter-048",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "A router operates at which OSI layer?",
+   "options": [
+    "Physical",
+    "Data link",
+    "Network",
+    "Transport"
+   ],
+   "correctIndex": 2,
+   "explanation": "Routers forward packets using network-layer (IP) addresses.",
+   "topicKey": "exam-subject-04-topic-02"
+  },
+  {
+   "key": "starter-049",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "An IPv6 address is how many bits long?",
+   "options": [
+    "32",
+    "64",
+    "128",
+    "256"
+   ],
+   "correctIndex": 2,
+   "explanation": "IPv6 uses 128-bit addresses.",
+   "topicKey": "exam-subject-04-topic-04"
+  },
+  {
+   "key": "starter-050",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "The default subnet mask for a Class C network is:",
+   "options": [
+    "255.0.0.0",
+    "255.255.0.0",
+    "255.255.255.0",
+    "255.255.255.255"
+   ],
+   "correctIndex": 2,
+   "explanation": "Class C uses 24 network bits.",
+   "topicKey": "exam-subject-04-topic-04"
+  },
+  {
+   "key": "starter-051",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "Which of the following is NOT a transport-layer protocol?",
+   "options": [
+    "TCP",
+    "UDP",
+    "SCTP",
+    "IP"
+   ],
+   "correctIndex": 3,
+   "explanation": "IP is a network-layer protocol.",
+   "topicKey": "exam-subject-04-topic-06"
+  },
+  {
+   "key": "starter-052",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "CSMA/CD is the media access method associated with:",
+   "options": [
+    "Wi-Fi (802.11)",
+    "Classic Ethernet (802.3)",
+    "Token Ring",
+    "Bluetooth"
+   ],
+   "correctIndex": 1,
+   "explanation": "Wired shared Ethernet detects collisions; Wi-Fi uses CSMA/CA.",
+   "topicKey": "exam-subject-04-topic-03"
+  },
+  {
+   "key": "starter-053",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-04",
+   "stem": "The correct order of the TCP three-way handshake is:",
+   "options": [
+    "SYN, ACK, SYN-ACK",
+    "SYN, SYN-ACK, ACK",
+    "ACK, SYN, FIN",
+    "SYN-ACK, SYN, ACK"
+   ],
+   "correctIndex": 1,
+   "explanation": "Client SYN, server SYN-ACK, client ACK.",
+   "topicKey": "exam-subject-04-topic-06"
+  },
+  {
+   "key": "starter-054",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "Which of the following is a universal gate?",
+   "options": [
+    "AND",
+    "OR",
+    "NAND",
+    "XOR"
+   ],
+   "correctIndex": 2,
+   "explanation": "Any Boolean function can be built using only NAND (or only NOR) gates.",
+   "topicKey": "exam-subject-05-topic-02"
+  },
+  {
+   "key": "starter-055",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "The binary number 1010 equals which decimal number?",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "5"
+   ],
+   "correctIndex": 1,
+   "explanation": "8 + 0 + 2 + 0 = 10.",
+   "topicKey": "exam-subject-05-topic-01"
+  },
+  {
+   "key": "starter-056",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "The 4-bit two's complement of 0101 is:",
+   "options": [
+    "1010",
+    "1011",
+    "0110",
+    "1101"
+   ],
+   "correctIndex": 1,
+   "explanation": "Invert to 1010, then add 1 → 1011 (represents −5).",
+   "topicKey": "exam-subject-05-topic-01"
+  },
+  {
+   "key": "starter-057",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "A JK flip-flop with J = K = 1 on a clock edge will:",
+   "options": [
+    "Reset",
+    "Set",
+    "Toggle",
+    "Hold"
+   ],
+   "correctIndex": 2,
+   "explanation": "J = K = 1 complements the current state.",
+   "topicKey": "exam-subject-05-topic-04"
+  },
+  {
+   "key": "starter-058",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "How many select lines does an 8-to-1 multiplexer need?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "correctIndex": 1,
+   "explanation": "2^3 = 8 inputs.",
+   "topicKey": "exam-subject-05-topic-03"
+  },
+  {
+   "key": "starter-059",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "Cache memory sits between:",
+   "options": [
+    "Main memory and disk",
+    "CPU and main memory",
+    "Disk and network",
+    "Registers and ALU"
+   ],
+   "correctIndex": 1,
+   "explanation": "Cache reduces the average time for the CPU to access main memory.",
+   "topicKey": "exam-subject-05-topic-06"
+  },
+  {
+   "key": "starter-060",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "Hexadecimal 1F equals which decimal number?",
+   "options": [
+    "15",
+    "31",
+    "29",
+    "16"
+   ],
+   "correctIndex": 1,
+   "explanation": "1 × 16 + 15 = 31.",
+   "topicKey": "exam-subject-05-topic-01"
+  },
+  {
+   "key": "starter-061",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "In which addressing mode is the operand value part of the instruction itself?",
+   "options": [
+    "Direct",
+    "Indirect",
+    "Immediate",
+    "Register"
+   ],
+   "correctIndex": 2,
+   "explanation": "Immediate mode embeds the constant in the instruction.",
+   "topicKey": "exam-subject-05-topic-05"
+  },
+  {
+   "key": "starter-062",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "The Boolean expression A + A·B simplifies to:",
+   "options": [
+    "A·B",
+    "A",
+    "B",
+    "A + B"
+   ],
+   "correctIndex": 1,
+   "explanation": "Absorption law: A + AB = A(1 + B) = A.",
+   "topicKey": "exam-subject-05-topic-02"
+  },
+  {
+   "key": "starter-063",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "Instruction pipelining primarily improves:",
+   "options": [
+    "Latency of a single instruction",
+    "Throughput",
+    "Memory capacity",
+    "Clock skew"
+   ],
+   "correctIndex": 1,
+   "explanation": "Overlapping stages completes more instructions per unit time.",
+   "topicKey": "exam-subject-05-topic-07"
+  },
+  {
+   "key": "starter-064",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-05",
+   "stem": "Which is a characteristic of RISC architectures?",
+   "options": [
+    "Variable-length complex instructions",
+    "Load/store architecture with simple fixed-length instructions",
+    "Microcode for every instruction",
+    "Few registers"
+   ],
+   "correctIndex": 1,
+   "explanation": "RISC favours simple, uniform instructions and many registers.",
+   "topicKey": "exam-subject-05-topic-09"
+  },
+  {
+   "key": "starter-065",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "In C, what does sizeof(char) always evaluate to?",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "Implementation-defined"
+   ],
+   "correctIndex": 0,
+   "explanation": "The C standard defines sizeof(char) as 1.",
+   "topicKey": "exam-subject-06-topic-01"
+  },
+  {
+   "key": "starter-066",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "In C, what is printed by printf(\"%d\", 5 / 2); ?",
+   "options": [
+    "2.5",
+    "2",
+    "3",
+    "2.0"
+   ],
+   "correctIndex": 1,
+   "explanation": "Integer division truncates toward zero.",
+   "topicKey": "exam-subject-06-topic-01"
+  },
+  {
+   "key": "starter-067",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "Defining multiple functions with the same name but different parameter lists is called:",
+   "options": [
+    "Overriding",
+    "Overloading",
+    "Encapsulation",
+    "Abstraction"
+   ],
+   "correctIndex": 1,
+   "explanation": "Overloading is compile-time polymorphism.",
+   "topicKey": "exam-subject-06-topic-03"
+  },
+  {
+   "key": "starter-068",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "In C++, runtime polymorphism is achieved using:",
+   "options": [
+    "Templates",
+    "Virtual functions",
+    "Macros",
+    "Friend functions"
+   ],
+   "correctIndex": 1,
+   "explanation": "Virtual functions are dispatched through the vtable at runtime.",
+   "topicKey": "exam-subject-06-topic-03"
+  },
+  {
+   "key": "starter-069",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "In Java, which keyword prevents a class from being subclassed?",
+   "options": [
+    "static",
+    "final",
+    "abstract",
+    "private"
+   ],
+   "correctIndex": 1,
+   "explanation": "A final class cannot be extended.",
+   "topicKey": "exam-subject-06-topic-03"
+  },
+  {
+   "key": "starter-070",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "In C, an uninitialised static int variable has the value:",
+   "options": [
+    "Garbage",
+    "0",
+    "1",
+    "−1"
+   ],
+   "correctIndex": 1,
+   "explanation": "Static storage duration objects are zero-initialised.",
+   "topicKey": "exam-subject-06-topic-01"
+  },
+  {
+   "key": "starter-071",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "Which of the following is NOT a pillar of object-oriented programming?",
+   "options": [
+    "Encapsulation",
+    "Inheritance",
+    "Polymorphism",
+    "Compilation"
+   ],
+   "correctIndex": 3,
+   "explanation": "The four pillars are encapsulation, abstraction, inheritance and polymorphism.",
+   "topicKey": "exam-subject-06-topic-02"
+  },
+  {
+   "key": "starter-072",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "In C, if int *p points to an int (4 bytes), p++ advances the address by:",
+   "options": [
+    "1 byte",
+    "2 bytes",
+    "4 bytes",
+    "8 bytes"
+   ],
+   "correctIndex": 2,
+   "explanation": "Pointer arithmetic scales by sizeof(*p).",
+   "topicKey": "exam-subject-06-topic-07"
+  },
+  {
+   "key": "starter-073",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "In Java, an abstract class:",
+   "options": [
+    "Can be instantiated directly",
+    "Cannot be instantiated directly",
+    "Cannot have constructors",
+    "Cannot have concrete methods"
+   ],
+   "correctIndex": 1,
+   "explanation": "Abstract classes may have constructors and concrete methods but cannot be instantiated.",
+   "topicKey": "exam-subject-06-topic-03"
+  },
+  {
+   "key": "starter-074",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "In Java, after int x = 5; int y = x++ + ++x; the value of y is:",
+   "options": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "correctIndex": 2,
+   "explanation": "x++ yields 5 (x becomes 6), ++x makes x 7 and yields 7; 5 + 7 = 12.",
+   "topicKey": "exam-subject-06-topic-03"
+  },
+  {
+   "key": "starter-075",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "Which of these Python types is immutable?",
+   "options": [
+    "list",
+    "dict",
+    "set",
+    "tuple"
+   ],
+   "correctIndex": 3,
+   "explanation": "Tuples cannot be modified after creation.",
+   "topicKey": "exam-subject-06-topic-04"
+  },
+  {
+   "key": "starter-076",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "A constructor in C++/Java:",
+   "options": [
+    "Has a return type of void",
+    "Has the same name as the class and no return type",
+    "Must be static",
+    "Cannot be overloaded"
+   ],
+   "correctIndex": 1,
+   "explanation": "Constructors share the class name, have no return type and can be overloaded.",
+   "topicKey": "exam-subject-06-topic-03"
+  },
+  {
+   "key": "starter-077",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-06",
+   "stem": "Every correct recursive function must have:",
+   "options": [
+    "A loop",
+    "A base case",
+    "Global variables",
+    "Two recursive calls"
+   ],
+   "correctIndex": 1,
+   "explanation": "The base case stops recursion.",
+   "topicKey": "exam-subject-06-topic-05"
+  },
+  {
+   "key": "starter-078",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-07",
+   "stem": "Which SDLC model explicitly emphasises risk analysis in every iteration?",
+   "options": [
+    "Waterfall",
+    "Spiral",
+    "V-model",
+    "Big bang"
+   ],
+   "correctIndex": 1,
+   "explanation": "Boehm's spiral model includes a risk-analysis quadrant in each loop.",
+   "topicKey": "exam-subject-07-topic-01"
+  },
+  {
+   "key": "starter-079",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-07",
+   "stem": "Equivalence partitioning and boundary value analysis are techniques of:",
+   "options": [
+    "White-box testing",
+    "Black-box testing",
+    "Static analysis",
+    "Code review"
+   ],
+   "correctIndex": 1,
+   "explanation": "They derive tests from specifications, not code structure.",
+   "topicKey": "exam-subject-07-topic-05"
+  },
+  {
+   "key": "starter-080",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-07",
+   "stem": "A control-flow graph has 9 edges, 7 nodes and 1 connected component. Its cyclomatic complexity is:",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "correctIndex": 2,
+   "explanation": "V(G) = E − N + 2P = 9 − 7 + 2 = 4.",
+   "topicKey": "exam-subject-07-topic-03"
+  },
+  {
+   "key": "starter-081",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-07",
+   "stem": "Good software design aims for:",
+   "options": [
+    "High coupling, low cohesion",
+    "Low coupling, high cohesion",
+    "High coupling, high cohesion",
+    "Low coupling, low cohesion"
+   ],
+   "correctIndex": 1,
+   "explanation": "Modules should be independent (low coupling) and focused (high cohesion).",
+   "topicKey": "exam-subject-07-topic-02"
+  },
+  {
+   "key": "starter-082",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-07",
+   "stem": "Which UML diagram shows object interactions ordered in time?",
+   "options": [
+    "Class diagram",
+    "Sequence diagram",
+    "Use case diagram",
+    "Deployment diagram"
+   ],
+   "correctIndex": 1,
+   "explanation": "Sequence diagrams show messages along lifelines over time.",
+   "topicKey": "exam-subject-07-topic-02"
+  },
+  {
+   "key": "starter-083",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-07",
+   "stem": "In Scrum, a fixed-length development iteration is called a:",
+   "options": [
+    "Epic",
+    "Sprint",
+    "Backlog",
+    "Release"
+   ],
+   "correctIndex": 1,
+   "explanation": "Sprints are time-boxed, typically 1–4 weeks.",
+   "topicKey": "exam-subject-07-topic-01"
+  },
+  {
+   "key": "starter-084",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-07",
+   "stem": "Alpha testing is typically performed:",
+   "options": [
+    "By end users at their own site",
+    "At the developer’s site before release",
+    "Only by automated tools",
+    "After deployment by customers"
+   ],
+   "correctIndex": 1,
+   "explanation": "Beta testing happens at user sites; alpha testing at the developer’s site.",
+   "topicKey": "exam-subject-07-topic-03"
+  },
+  {
+   "key": "starter-085",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-07",
+   "stem": "The COCOMO model is used to estimate:",
+   "options": [
+    "Code coverage",
+    "Software effort and cost",
+    "Network latency",
+    "Test cases"
+   ],
+   "correctIndex": 1,
+   "explanation": "COCOMO estimates effort (person-months) from size.",
+   "topicKey": "exam-subject-07-topic-04"
+  },
+  {
+   "key": "starter-086",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-07",
+   "stem": "Re-running existing tests after a change to ensure nothing else broke is called:",
+   "options": [
+    "Smoke testing",
+    "Regression testing",
+    "Acceptance testing",
+    "Stress testing"
+   ],
+   "correctIndex": 1,
+   "explanation": "Regression testing guards existing behaviour.",
+   "topicKey": "exam-subject-07-topic-03"
+  },
+  {
+   "key": "starter-087",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-08",
+   "stem": "HTTP status code 404 means:",
+   "options": [
+    "Server error",
+    "Not found",
+    "Unauthorized",
+    "Moved permanently"
+   ],
+   "correctIndex": 1,
+   "explanation": "404 Not Found: the server cannot find the requested resource.",
+   "topicKey": "exam-subject-08-topic-04"
+  },
+  {
+   "key": "starter-088",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-08",
+   "stem": "Which HTTP method is defined as idempotent?",
+   "options": [
+    "POST",
+    "PUT",
+    "CONNECT",
+    "None of these"
+   ],
+   "correctIndex": 1,
+   "explanation": "Repeating the same PUT leaves the resource in the same state.",
+   "topicKey": "exam-subject-08-topic-01"
+  },
+  {
+   "key": "starter-089",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-08",
+   "stem": "A cloud model that provides virtual machines, storage and networks is:",
+   "options": [
+    "SaaS",
+    "PaaS",
+    "IaaS",
+    "FaaS"
+   ],
+   "correctIndex": 2,
+   "explanation": "Infrastructure as a Service exposes raw compute and storage.",
+   "topicKey": "exam-subject-08-topic-02"
+  },
+  {
+   "key": "starter-090",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-08",
+   "stem": "CSS stands for:",
+   "options": [
+    "Computer Style Sheets",
+    "Cascading Style Sheets",
+    "Creative Style System",
+    "Colorful Style Sheets"
+   ],
+   "correctIndex": 1,
+   "explanation": "Cascading Style Sheets style HTML documents.",
+   "topicKey": "exam-subject-08-topic-01"
+  },
+  {
+   "key": "starter-091",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-08",
+   "stem": "The REST \"stateless\" constraint means:",
+   "options": [
+    "The server stores session state for each client",
+    "Each request contains all information needed to process it",
+    "Only GET requests are allowed",
+    "Responses cannot be cached"
+   ],
+   "correctIndex": 1,
+   "explanation": "No client context is stored on the server between requests.",
+   "topicKey": "exam-subject-08-topic-01"
+  },
+  {
+   "key": "starter-092",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-08",
+   "stem": "JSON stands for:",
+   "options": [
+    "Java Standard Object Notation",
+    "JavaScript Object Notation",
+    "Joined Serial Object Network",
+    "JavaScript Online Node"
+   ],
+   "correctIndex": 1,
+   "explanation": "JSON is a text data format derived from JavaScript object syntax.",
+   "topicKey": "exam-subject-08-topic-01"
+  },
+  {
+   "key": "starter-093",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-09",
+   "stem": "A deterministic finite automaton (DFA) recognises exactly the class of:",
+   "options": [
+    "Context-free languages",
+    "Regular languages",
+    "Recursive languages",
+    "Context-sensitive languages"
+   ],
+   "correctIndex": 1,
+   "explanation": "DFAs, NFAs and regular expressions are equivalent and describe regular languages.",
+   "topicKey": "exam-subject-09-topic-01"
+  },
+  {
+   "key": "starter-094",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-09",
+   "stem": "The output of the lexical analysis phase is a stream of:",
+   "options": [
+    "Parse trees",
+    "Tokens",
+    "Machine instructions",
+    "Three-address code"
+   ],
+   "correctIndex": 1,
+   "explanation": "The lexer groups characters into tokens.",
+   "topicKey": "exam-subject-09-topic-03"
+  },
+  {
+   "key": "starter-095",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-09",
+   "stem": "Pushdown automata recognise:",
+   "options": [
+    "Regular languages",
+    "Context-free languages",
+    "Recursively enumerable languages",
+    "Finite languages only"
+   ],
+   "correctIndex": 1,
+   "explanation": "The stack gives the extra memory needed for context-free languages.",
+   "topicKey": "exam-subject-09-topic-02"
+  },
+  {
+   "key": "starter-096",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-09",
+   "stem": "Type checking is performed during:",
+   "options": [
+    "Lexical analysis",
+    "Syntax analysis",
+    "Semantic analysis",
+    "Code generation"
+   ],
+   "correctIndex": 2,
+   "explanation": "Semantic analysis checks meaning, such as type compatibility.",
+   "topicKey": "exam-subject-09-topic-03"
+  },
+  {
+   "key": "starter-097",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-09",
+   "stem": "The regular expression (a|b)*abb describes strings over {a, b} that:",
+   "options": [
+    "Start with abb",
+    "End with abb",
+    "Contain exactly one abb",
+    "Have even length"
+   ],
+   "correctIndex": 1,
+   "explanation": "Any prefix followed by the suffix abb.",
+   "topicKey": "exam-subject-09-topic-01"
+  },
+  {
+   "key": "starter-098",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-09",
+   "stem": "The halting problem for Turing machines is:",
+   "options": [
+    "Decidable",
+    "Undecidable",
+    "Solvable in polynomial time",
+    "Regular"
+   ],
+   "correctIndex": 1,
+   "explanation": "Turing proved no algorithm decides halting for all programs and inputs.",
+   "topicKey": "exam-subject-09-topic-04"
+  },
+  {
+   "key": "starter-099",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-14",
+   "stem": "How many subsets does a set with n elements have?",
+   "options": [
+    "n",
+    "n²",
+    "2^n",
+    "n!"
+   ],
+   "correctIndex": 2,
+   "explanation": "Each element is either in or out of a subset.",
+   "topicKey": "exam-subject-14-topic-01"
+  },
+  {
+   "key": "starter-100",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-14",
+   "stem": "The implication p → q is false only when:",
+   "options": [
+    "p is false and q is true",
+    "p is true and q is false",
+    "both are false",
+    "both are true"
+   ],
+   "correctIndex": 1,
+   "explanation": "A true premise cannot lead to a false conclusion.",
+   "topicKey": "exam-subject-14-topic-01"
+  },
+  {
+   "key": "starter-101",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-14",
+   "stem": "How many edges does the complete graph K6 have?",
+   "options": [
+    "12",
+    "15",
+    "30",
+    "36"
+   ],
+   "correctIndex": 1,
+   "explanation": "n(n − 1)/2 = 6 × 5 / 2 = 15.",
+   "topicKey": "exam-subject-14-topic-02"
+  },
+  {
+   "key": "starter-102",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-14",
+   "stem": "How many distinct arrangements of the letters of LEVEL are there?",
+   "options": [
+    "120",
+    "60",
+    "30",
+    "20"
+   ],
+   "correctIndex": 2,
+   "explanation": "5! / (2! × 2!) = 30 because L and E each repeat twice.",
+   "topicKey": "exam-subject-14-topic-02"
+  },
+  {
+   "key": "starter-103",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-14",
+   "stem": "A relation that is reflexive, symmetric and transitive is called:",
+   "options": [
+    "A partial order",
+    "An equivalence relation",
+    "A function",
+    "A lattice"
+   ],
+   "correctIndex": 1,
+   "explanation": "Equivalence relations partition a set into classes.",
+   "topicKey": "exam-subject-14-topic-01"
+  },
+  {
+   "key": "starter-104",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-15",
+   "stem": "The most effective defence against SQL injection is:",
+   "options": [
+    "Hiding error messages",
+    "Parameterised queries (prepared statements)",
+    "Using HTTPS",
+    "Client-side validation"
+   ],
+   "correctIndex": 1,
+   "explanation": "Parameters keep data separate from SQL code.",
+   "topicKey": "exam-subject-15-topic-03"
+  },
+  {
+   "key": "starter-105",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-15",
+   "stem": "Which of the following is a symmetric-key encryption algorithm?",
+   "options": [
+    "RSA",
+    "AES",
+    "ECC",
+    "DSA"
+   ],
+   "correctIndex": 1,
+   "explanation": "AES uses the same key to encrypt and decrypt.",
+   "topicKey": "exam-subject-15-topic-02"
+  },
+  {
+   "key": "starter-106",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-15",
+   "stem": "Phishing is best described as:",
+   "options": [
+    "A denial-of-service attack",
+    "Social engineering through deceptive messages to steal information",
+    "A type of firewall",
+    "An encryption method"
+   ],
+   "correctIndex": 1,
+   "explanation": "Attackers impersonate trusted parties to trick victims.",
+   "topicKey": "exam-subject-15-topic-03"
+  },
+  {
+   "key": "starter-107",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-15",
+   "stem": "HTTPS secures web traffic using:",
+   "options": [
+    "FTP",
+    "TLS",
+    "SSH",
+    "SMTP"
+   ],
+   "correctIndex": 1,
+   "explanation": "HTTP over TLS provides encryption and server authentication.",
+   "topicKey": "exam-subject-15-topic-02"
+  },
+  {
+   "key": "starter-108",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-15",
+   "stem": "Which option is most suitable for storing user passwords?",
+   "options": [
+    "MD5",
+    "SHA-1",
+    "bcrypt",
+    "Base64 encoding"
+   ],
+   "correctIndex": 2,
+   "explanation": "Password hashing should be slow and salted (bcrypt, scrypt, Argon2). Base64 is not even a hash.",
+   "topicKey": "exam-subject-15-topic-02"
+  },
+  {
+   "key": "starter-109",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-15",
+   "stem": "The primary function of a firewall is to:",
+   "options": [
+    "Speed up the network",
+    "Filter traffic according to security rules",
+    "Store passwords",
+    "Assign IP addresses"
+   ],
+   "correctIndex": 1,
+   "explanation": "Firewalls allow or block traffic based on policy.",
+   "topicKey": "exam-subject-15-topic-03"
+  },
+  {
+   "key": "starter-110",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-15",
+   "stem": "Cross-site scripting (XSS) involves:",
+   "options": [
+    "Overloading a server with requests",
+    "Injecting malicious scripts into pages viewed by other users",
+    "Intercepting Wi-Fi traffic",
+    "Guessing passwords"
+   ],
+   "correctIndex": 1,
+   "explanation": "Untrusted input rendered without encoding executes in victims’ browsers.",
+   "topicKey": "exam-subject-15-topic-03"
+  },
+  {
+   "key": "starter-111",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-16",
+   "stem": "Which Linux command lists directory contents?",
+   "options": [
+    "cd",
+    "ls",
+    "pwd",
+    "cat"
+   ],
+   "correctIndex": 1,
+   "explanation": "ls lists files; ls -l shows details.",
+   "topicKey": "exam-subject-16-topic-01"
+  },
+  {
+   "key": "starter-112",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-16",
+   "stem": "chmod 755 file gives which permissions?",
+   "options": [
+    "Owner rwx, group r-x, others r-x",
+    "Owner rw-, group r--, others r--",
+    "All rwx",
+    "Owner rwx, others none"
+   ],
+   "correctIndex": 0,
+   "explanation": "7 = rwx, 5 = r-x.",
+   "topicKey": "exam-subject-16-topic-01"
+  },
+  {
+   "key": "starter-113",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-16",
+   "stem": "Which command prints the current working directory?",
+   "options": [
+    "cwd",
+    "pwd",
+    "dir",
+    "whereami"
+   ],
+   "correctIndex": 1,
+   "explanation": "pwd = print working directory.",
+   "topicKey": "exam-subject-16-topic-01"
+  },
+  {
+   "key": "starter-114",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-16",
+   "stem": "Which command shows a snapshot of running processes?",
+   "options": [
+    "ps",
+    "ls",
+    "df",
+    "du"
+   ],
+   "correctIndex": 0,
+   "explanation": "ps lists processes; top shows them live.",
+   "topicKey": "exam-subject-16-topic-02"
+  },
+  {
+   "key": "starter-115",
+   "section": "TECHNICAL",
+   "subjectKey": "exam-subject-16",
+   "stem": "grep is used to:",
+   "options": [
+    "Compress files",
+    "Search text using patterns",
+    "Change file ownership",
+    "Schedule jobs"
+   ],
+   "correctIndex": 1,
+   "explanation": "grep prints lines matching a regular expression.",
+   "topicKey": "exam-subject-16-topic-01"
+  },
+  {
+   "key": "starter-116",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "Chhattisgarh became a separate state on:",
+   "options": [
+    "1 November 2000",
+    "15 November 2000",
+    "9 November 2000",
+    "1 January 2001"
+   ],
+   "correctIndex": 0,
+   "explanation": "Chhattisgarh was carved out of Madhya Pradesh on 1 November 2000.",
+   "topicKey": "exam-subject-10-topic-06"
+  },
+  {
+   "key": "starter-117",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "Chhattisgarh was carved out of which state?",
+   "options": [
+    "Odisha",
+    "Madhya Pradesh",
+    "Bihar",
+    "Uttar Pradesh"
+   ],
+   "correctIndex": 1,
+   "explanation": "It was formed from the south-eastern districts of Madhya Pradesh.",
+   "topicKey": "exam-subject-10-topic-06"
+  },
+  {
+   "key": "starter-118",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "Who was the first Chief Minister of Chhattisgarh?",
+   "options": [
+    "Raman Singh",
+    "Ajit Jogi",
+    "Bhupesh Baghel",
+    "Motilal Vora"
+   ],
+   "correctIndex": 1,
+   "explanation": "Ajit Jogi served as the first CM (2000–2003).",
+   "topicKey": "exam-subject-10-topic-02"
+  },
+  {
+   "key": "starter-119",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "The High Court of Chhattisgarh is located at:",
+   "options": [
+    "Raipur",
+    "Bilaspur",
+    "Durg",
+    "Jagdalpur"
+   ],
+   "correctIndex": 1,
+   "explanation": "The High Court sits at Bilaspur.",
+   "topicKey": "exam-subject-10-topic-06"
+  },
+  {
+   "key": "starter-120",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "Chitrakote waterfall is on which river?",
+   "options": [
+    "Mahanadi",
+    "Indravati",
+    "Shivnath",
+    "Hasdeo"
+   ],
+   "correctIndex": 1,
+   "explanation": "Chitrakote, near Jagdalpur in Bastar, is on the Indravati.",
+   "topicKey": "exam-subject-10-topic-01"
+  },
+  {
+   "key": "starter-121",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "The state animal of Chhattisgarh is the:",
+   "options": [
+    "Tiger",
+    "Wild buffalo (van bhainsa)",
+    "Elephant",
+    "Blackbuck"
+   ],
+   "correctIndex": 1,
+   "explanation": "The wild water buffalo is the state animal.",
+   "topicKey": "exam-subject-10-topic-01"
+  },
+  {
+   "key": "starter-122",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "The state bird of Chhattisgarh is the:",
+   "options": [
+    "Peacock",
+    "Hill myna",
+    "Sarus crane",
+    "Indian roller"
+   ],
+   "correctIndex": 1,
+   "explanation": "The hill myna (pahadi maina) is the state bird.",
+   "topicKey": "exam-subject-10-topic-01"
+  },
+  {
+   "key": "starter-123",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "Which festival of Chhattisgarh is known for being celebrated for about 75 days?",
+   "options": [
+    "Bastar Dussehra",
+    "Hareli",
+    "Pola",
+    "Cherchera"
+   ],
+   "correctIndex": 0,
+   "explanation": "Bastar Dussehra is dedicated to Goddess Danteshwari and lasts around 75 days.",
+   "topicKey": "exam-subject-10-topic-02"
+  },
+  {
+   "key": "starter-124",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "Bhoramdeo temple is located in which district?",
+   "options": [
+    "Kabirdham (Kawardha)",
+    "Raigarh",
+    "Bastar",
+    "Korba"
+   ],
+   "correctIndex": 0,
+   "explanation": "Bhoramdeo, near Kawardha, is called the \"Khajuraho of Chhattisgarh\".",
+   "topicKey": "exam-subject-10-topic-02"
+  },
+  {
+   "key": "starter-125",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "Which is the largest river of Chhattisgarh?",
+   "options": [
+    "Indravati",
+    "Mahanadi",
+    "Sheonath",
+    "Arpa"
+   ],
+   "correctIndex": 1,
+   "explanation": "The Mahanadi is the main river system of the state.",
+   "topicKey": "exam-subject-10-topic-01"
+  },
+  {
+   "key": "starter-126",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-10",
+   "stem": "The state tree of Chhattisgarh is:",
+   "options": [
+    "Sal",
+    "Teak",
+    "Neem",
+    "Banyan"
+   ],
+   "correctIndex": 0,
+   "explanation": "Sal is the state tree.",
+   "topicKey": "exam-subject-10-topic-01"
+  },
+  {
+   "key": "starter-127",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-11",
+   "stem": "Choose the synonym of \"Abundant\".",
+   "options": [
+    "Scarce",
+    "Plentiful",
+    "Rare",
+    "Tiny"
+   ],
+   "correctIndex": 1,
+   "explanation": "Abundant means existing in large quantities.",
+   "topicKey": "exam-subject-11-topic-02"
+  },
+  {
+   "key": "starter-128",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-11",
+   "stem": "Choose the antonym of \"Expand\".",
+   "options": [
+    "Enlarge",
+    "Contract",
+    "Extend",
+    "Spread"
+   ],
+   "correctIndex": 1,
+   "explanation": "Contract means to become smaller.",
+   "topicKey": "exam-subject-11-topic-02"
+  },
+  {
+   "key": "starter-129",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-11",
+   "stem": "Choose the correctly spelt word.",
+   "options": [
+    "Accomodation",
+    "Acommodation",
+    "Accommodation",
+    "Acomodation"
+   ],
+   "correctIndex": 2,
+   "explanation": "Accommodation has double c and double m.",
+   "topicKey": "exam-subject-11-topic-03"
+  },
+  {
+   "key": "starter-130",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-11",
+   "stem": "Fill in the blank: She has been working here ___ 2019.",
+   "options": [
+    "for",
+    "since",
+    "from",
+    "by"
+   ],
+   "correctIndex": 1,
+   "explanation": "\"Since\" is used with a point in time; \"for\" with a duration.",
+   "topicKey": "exam-subject-11-topic-01"
+  },
+  {
+   "key": "starter-131",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-11",
+   "stem": "Choose the passive voice of: \"They built a bridge.\"",
+   "options": [
+    "A bridge is built by them.",
+    "A bridge was built by them.",
+    "A bridge has been built by them.",
+    "A bridge was being built by them."
+   ],
+   "correctIndex": 1,
+   "explanation": "Simple past active → was/were + past participle.",
+   "topicKey": "exam-subject-11-topic-04"
+  },
+  {
+   "key": "starter-132",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-11",
+   "stem": "One word for \"a person who speaks many languages\":",
+   "options": [
+    "Linguist",
+    "Polyglot",
+    "Bilingual",
+    "Orator"
+   ],
+   "correctIndex": 1,
+   "explanation": "A polyglot knows several languages.",
+   "topicKey": "exam-subject-11-topic-02"
+  },
+  {
+   "key": "starter-133",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-12",
+   "stem": "\"जल\" का पर्यायवाची शब्द कौन-सा है?",
+   "options": [
+    "नीर",
+    "अग्नि",
+    "पवन",
+    "धरा"
+   ],
+   "correctIndex": 0,
+   "explanation": "नीर, वारि, अंबु — जल के पर्यायवाची हैं।",
+   "topicKey": "exam-subject-12-topic-02"
+  },
+  {
+   "key": "starter-134",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-12",
+   "stem": "\"दिन\" का विलोम शब्द है:",
+   "options": [
+    "सुबह",
+    "रात",
+    "शाम",
+    "दोपहर"
+   ],
+   "correctIndex": 1,
+   "explanation": "दिन का विलोम रात है।",
+   "topicKey": "exam-subject-12-topic-02"
+  },
+  {
+   "key": "starter-135",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-12",
+   "stem": "\"आकाश\" का पर्यायवाची शब्द है:",
+   "options": [
+    "गगन",
+    "सागर",
+    "पर्वत",
+    "धरती"
+   ],
+   "correctIndex": 0,
+   "explanation": "गगन, नभ, अंबर — आकाश के पर्यायवाची हैं।",
+   "topicKey": "exam-subject-12-topic-02"
+  },
+  {
+   "key": "starter-136",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-12",
+   "stem": "\"विद्यालय\" का सही संधि-विच्छेद है:",
+   "options": [
+    "विद्य + आलय",
+    "विद्या + आलय",
+    "विद्या + लय",
+    "विद् + यालय"
+   ],
+   "correctIndex": 1,
+   "explanation": "आ + आ = आ (दीर्घ संधि): विद्या + आलय।",
+   "topicKey": "exam-subject-12-topic-01"
+  },
+  {
+   "key": "starter-137",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-13",
+   "stem": "A 150 m long train passes a pole in 15 seconds. What is its speed in km/h?",
+   "options": [
+    "30",
+    "36",
+    "40",
+    "54"
+   ],
+   "correctIndex": 1,
+   "explanation": "150/15 = 10 m/s = 10 × 18/5 = 36 km/h.",
+   "topicKey": "exam-subject-13-topic-03"
+  },
+  {
+   "key": "starter-138",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-13",
+   "stem": "Find the next number: 2, 6, 12, 20, 30, ?",
+   "options": [
+    "40",
+    "42",
+    "44",
+    "36"
+   ],
+   "correctIndex": 1,
+   "explanation": "Differences 4, 6, 8, 10, 12 → 30 + 12 = 42 (n(n+1)).",
+   "topicKey": "exam-subject-13-topic-01"
+  },
+  {
+   "key": "starter-139",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-13",
+   "stem": "A is the brother of B. B is the mother of C. How is A related to C?",
+   "options": [
+    "Father",
+    "Uncle (maternal)",
+    "Brother",
+    "Grandfather"
+   ],
+   "correctIndex": 1,
+   "explanation": "A is the brother of C's mother — C's maternal uncle.",
+   "topicKey": "exam-subject-13-topic-01"
+  },
+  {
+   "key": "starter-140",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-13",
+   "stem": "Simple interest on ₹5,000 at 8% per annum for 3 years is:",
+   "options": [
+    "₹1,000",
+    "₹1,200",
+    "₹1,500",
+    "₹800"
+   ],
+   "correctIndex": 1,
+   "explanation": "SI = P × R × T / 100 = 5000 × 8 × 3 / 100 = 1200.",
+   "topicKey": "exam-subject-13-topic-04"
+  },
+  {
+   "key": "starter-141",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-13",
+   "stem": "What is the average of 10, 20, 30, 40 and 50?",
+   "options": [
+    "25",
+    "30",
+    "35",
+    "150"
+   ],
+   "correctIndex": 1,
+   "explanation": "Sum 150 ÷ 5 = 30.",
+   "topicKey": "exam-subject-13-topic-03"
+  },
+  {
+   "key": "starter-142",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-13",
+   "stem": "Find the odd one out: 3, 5, 7, 9, 11",
+   "options": [
+    "5",
+    "7",
+    "9",
+    "11"
+   ],
+   "correctIndex": 2,
+   "explanation": "All others are prime; 9 = 3 × 3.",
+   "topicKey": "exam-subject-13-topic-01"
+  },
+  {
+   "key": "starter-143",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-13",
+   "stem": "A can finish a job in 10 days and B in 15 days. Working together they finish it in:",
+   "options": [
+    "5 days",
+    "6 days",
+    "8 days",
+    "12.5 days"
+   ],
+   "correctIndex": 1,
+   "explanation": "1/10 + 1/15 = 1/6 per day → 6 days.",
+   "topicKey": "exam-subject-13-topic-03"
+  },
+  {
+   "key": "starter-144",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-13",
+   "stem": "Two numbers are in the ratio 3 : 5 and their sum is 64. The larger number is:",
+   "options": [
+    "24",
+    "40",
+    "35",
+    "45"
+   ],
+   "correctIndex": 1,
+   "explanation": "64 / 8 = 8 per part; 5 × 8 = 40.",
+   "topicKey": "exam-subject-13-topic-03"
+  },
+  {
+   "key": "starter-145",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-13",
+   "stem": "What is the angle between the hour and minute hands at 3:00?",
+   "options": [
+    "60°",
+    "90°",
+    "120°",
+    "75°"
+   ],
+   "correctIndex": 1,
+   "explanation": "Each hour mark is 30°; 3 × 30° = 90°.",
+   "topicKey": "exam-subject-13-topic-04"
+  },
+  {
+   "key": "starter-146",
+   "section": "GENERAL",
+   "subjectKey": "exam-subject-13",
+   "stem": "An item bought for ₹400 is sold for ₹500. The profit percentage is:",
+   "options": [
+    "20%",
+    "25%",
+    "10%",
+    "50%"
+   ],
+   "correctIndex": 1,
+   "explanation": "Profit 100 / CP 400 × 100 = 25%.",
+   "topicKey": "exam-subject-13-topic-03"
+  }
+ ]
+}

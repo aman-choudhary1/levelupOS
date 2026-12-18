@@ -1,0 +1,795 @@
+{
+  "schemaVersion": 1,
+  "key": "cspdcl-programmer",
+  "title": "CSPDCL Programmer (Post Code 23)",
+  "kind": "EXAM",
+  "officialSyllabusVerified": false,
+  "source": "sources/CSPDCL_Programmer_Complete_Master_Syllabus.pdf (working curriculum), sources/user-prepared-syllabus.pdf (original), and the preparation brief. The recruitment notice verifies exam rules.",
+  "examRules": {
+    "questions": 100,
+    "technical": 80,
+    "general": 20,
+    "durationMinutes": 120,
+    "correct": 1,
+    "wrong": -0.25,
+    "unanswered": 0,
+    "interviewMarks": 10,
+    "targetNet": 85
+  },
+  "subjects": [
+    {
+      "title": "Data Structures & Algorithms",
+      "originalPriority": "High",
+      "section": "technical",
+      "topics": [
+        {
+          "title": "Complexity",
+          "details": "Big-O, Omega, Theta; best/worst/average case; recurrence relations; Master theorem",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-01"
+        },
+        {
+          "title": "Arrays & Strings",
+          "details": "1D/2D arrays, row/column major address calculation, string operations",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-02"
+        },
+        {
+          "title": "Linked List",
+          "details": "Singly, doubly, circular; insertion, deletion, reversal",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-03"
+        },
+        {
+          "title": "Stack",
+          "details": "Push/pop, infix-postfix-prefix conversion, expression evaluation, recursion",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-04"
+        },
+        {
+          "title": "Queue",
+          "details": "Simple, circular, deque, priority queue",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-05"
+        },
+        {
+          "title": "Trees",
+          "details": "Binary tree, traversals (in/pre/post/level), height, node counting",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-06"
+        },
+        {
+          "title": "BST & AVL",
+          "details": "Insertion, deletion, search; AVL rotations; B-tree and B+ tree basics",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-07"
+        },
+        {
+          "title": "Heap",
+          "details": "Min/max heap, heapify, heap sort, building a heap",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-08"
+        },
+        {
+          "title": "Graphs",
+          "details": "Representation, BFS, DFS, topological sort, connected components",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-09"
+        },
+        {
+          "title": "Graph Algorithms",
+          "details": "Dijkstra, Bellman-Ford, Prim, Kruskal, Floyd-Warshall",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-10"
+        },
+        {
+          "title": "Sorting",
+          "details": "Bubble, selection, insertion, merge, quick, heap, counting; stability and complexity",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-11"
+        },
+        {
+          "title": "Searching & Hashing",
+          "details": "Linear, binary search; hash functions, collision handling, load factor",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-12"
+        },
+        {
+          "title": "Algorithm Design",
+          "details": "Divide and conquer, greedy, dynamic programming (knapsack, LCS), backtracking",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-01-topic-13"
+        },
+        {
+          "title": "Prefix sums, sliding window and two pointers",
+          "details": "Prefix sums, sliding window and two pointers",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-01-topic-14"
+        },
+        {
+          "title": "Disjoint sets, cycle detection and amortized complexity",
+          "details": "Disjoint sets, cycle detection and amortized complexity",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-01-topic-15"
+        }
+      ],
+      "key": "exam-subject-01",
+      "priority": "high"
+    },
+    {
+      "title": "Operating System",
+      "originalPriority": "High",
+      "section": "technical",
+      "topics": [
+        {
+          "title": "OS Basics",
+          "details": "Types of OS, system calls, kernel vs user mode",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-02-topic-01"
+        },
+        {
+          "title": "Process & Threads",
+          "details": "PCB, process states, context switch, user vs kernel threads",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-02-topic-02"
+        },
+        {
+          "title": "CPU Scheduling",
+          "details": "FCFS, SJF, SRTF, Priority, Round Robin; waiting/turnaround time numericals",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-02-topic-03"
+        },
+        {
+          "title": "Synchronisation",
+          "details": "Critical section, race condition, semaphore, mutex, monitors, classic problems",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-02-topic-04"
+        },
+        {
+          "title": "Deadlock",
+          "details": "Necessary conditions, prevention, avoidance (Banker's algorithm), detection",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-02-topic-05"
+        },
+        {
+          "title": "Memory Management",
+          "details": "Contiguous allocation, fragmentation, paging, segmentation, TLB",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-02-topic-06"
+        },
+        {
+          "title": "Virtual Memory",
+          "details": "Demand paging, page faults, FIFO/LRU/Optimal, Belady's anomaly, thrashing",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-02-topic-07"
+        },
+        {
+          "title": "File System & Disk",
+          "details": "File allocation methods, directory structure, disk scheduling (FCFS, SSTF, SCAN, C-SCAN)",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-02-topic-08"
+        },
+        {
+          "title": "IPC: pipes, shared memory, message queues",
+          "details": "IPC: pipes, shared memory, message queues",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-02-topic-09"
+        },
+        {
+          "title": "Protection and permissions",
+          "details": "Protection and permissions",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-02-topic-10"
+        }
+      ],
+      "key": "exam-subject-02",
+      "priority": "high"
+    },
+    {
+      "title": "Database Management System",
+      "originalPriority": "Medium",
+      "section": "technical",
+      "topics": [
+        {
+          "title": "DBMS Basics",
+          "details": "DBMS vs file system, 3-schema architecture, data independence",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-03-topic-01"
+        },
+        {
+          "title": "ER Model",
+          "details": "Entities, attributes, relationships, cardinality, ER to tables",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-03-topic-02"
+        },
+        {
+          "title": "Relational Model & Keys",
+          "details": "Super, candidate, primary, foreign keys; relational algebra",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-03-topic-03"
+        },
+        {
+          "title": "Normalisation",
+          "details": "Functional dependency, closure, 1NF, 2NF, 3NF, BCNF, lossless decomposition",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-03-topic-04"
+        },
+        {
+          "title": "SQL",
+          "details": "DDL, DML, DCL, joins, GROUP BY, HAVING, subqueries, views, constraints",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-03-topic-05"
+        },
+        {
+          "title": "Transactions",
+          "details": "ACID, schedules, serializability, concurrency control, locking, 2PL",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-03-topic-06"
+        },
+        {
+          "title": "Indexing & Recovery",
+          "details": "Primary/secondary index, B+ tree index, log-based recovery",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-03-topic-07"
+        },
+        {
+          "title": "Relational calculus, 4NF and dependency preservation",
+          "details": "Relational calculus, 4NF and dependency preservation",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-03-topic-08"
+        },
+        {
+          "title": "Correlated queries, NULL, triggers, stored procedures, cursors",
+          "details": "Correlated queries, NULL, triggers, stored procedures, cursors",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-03-topic-09"
+        },
+        {
+          "title": "Isolation levels, query optimization, backup and NoSQL",
+          "details": "Isolation levels, query optimization, backup and NoSQL",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-03-topic-10"
+        }
+      ],
+      "key": "exam-subject-03",
+      "priority": "high"
+    },
+    {
+      "title": "Computer Networks",
+      "originalPriority": "High",
+      "section": "technical",
+      "topics": [
+        {
+          "title": "Network Basics",
+          "details": "Topologies, LAN/MAN/WAN, transmission media, switching",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-04-topic-01"
+        },
+        {
+          "title": "OSI & TCP/IP",
+          "details": "Layers, functions, devices at each layer (hub, switch, router, gateway)",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-04-topic-02"
+        },
+        {
+          "title": "Data Link Layer",
+          "details": "Framing, error detection (CRC, parity), flow control, sliding window, MAC, Ethernet",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-04-topic-03"
+        },
+        {
+          "title": "IP Addressing",
+          "details": "IPv4 classes, subnetting, CIDR, supernetting, IPv6 basics",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-04-topic-04"
+        },
+        {
+          "title": "Routing",
+          "details": "Distance vector, link state, RIP, OSPF basics, ARP, ICMP, NAT",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-04-topic-05"
+        },
+        {
+          "title": "Transport Layer",
+          "details": "TCP vs UDP, 3-way handshake, congestion control, port numbers",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-04-topic-06"
+        },
+        {
+          "title": "Application Layer",
+          "details": "HTTP/HTTPS, DNS, FTP, SMTP, DHCP",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-04-topic-07"
+        },
+        {
+          "title": "Network Security",
+          "details": "Encryption, symmetric vs asymmetric, firewall, digital signature, SSL/TLS",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-04-topic-08"
+        },
+        {
+          "title": "Hamming code, ARQ, throughput and latency numericals",
+          "details": "Hamming code, ARQ, throughput and latency numericals",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-04-topic-09"
+        },
+        {
+          "title": "VLAN, wireless networking and sockets",
+          "details": "VLAN, wireless networking and sockets",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-04-topic-10"
+        }
+      ],
+      "key": "exam-subject-04",
+      "priority": "high"
+    },
+    {
+      "title": "Computer Organisation & Digital Logic",
+      "originalPriority": "High",
+      "section": "technical",
+      "topics": [
+        {
+          "title": "Number Systems",
+          "details": "Binary, octal, hex conversions, 1's and 2's complement, floating point (IEEE 754)",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-05-topic-01"
+        },
+        {
+          "title": "Boolean Algebra & Gates",
+          "details": "Logic gates, universal gates, Boolean laws, K-map simplification",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-05-topic-02"
+        },
+        {
+          "title": "Combinational Circuits",
+          "details": "Adders, multiplexer, demultiplexer, encoder, decoder",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-05-topic-03"
+        },
+        {
+          "title": "Sequential Circuits",
+          "details": "Flip-flops (SR, JK, D, T), counters, registers",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-05-topic-04"
+        },
+        {
+          "title": "CPU & Instructions",
+          "details": "Instruction format, addressing modes, ALU, control unit (hardwired vs microprogrammed)",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-05-topic-05"
+        },
+        {
+          "title": "Memory Hierarchy",
+          "details": "Cache mapping (direct, associative, set-associative), hit ratio, RAM/ROM",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-05-topic-06"
+        },
+        {
+          "title": "Pipelining & I/O",
+          "details": "Pipeline hazards, speedup; interrupts, DMA, I/O modes",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-05-topic-07"
+        },
+        {
+          "title": "SOP/POS, minterms/maxterms, subtractors",
+          "details": "SOP/POS, minterms/maxterms, subtractors",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-05-topic-08"
+        },
+        {
+          "title": "RISC/CISC and effective memory access time",
+          "details": "RISC/CISC and effective memory access time",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-05-topic-09"
+        }
+      ],
+      "key": "exam-subject-05",
+      "priority": "medium"
+    },
+    {
+      "title": "Programming & OOP",
+      "originalPriority": "Medium",
+      "section": "technical",
+      "topics": [
+        {
+          "title": "C Programming",
+          "details": "Data types, operators, pointers, arrays, structures, storage classes, output questions",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-06-topic-01"
+        },
+        {
+          "title": "OOP Concepts",
+          "details": "Class, object, inheritance, polymorphism, abstraction, encapsulation",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-06-topic-02"
+        },
+        {
+          "title": "C++ / Java",
+          "details": "Constructors, overloading vs overriding, virtual functions, interfaces, exceptions",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-06-topic-03"
+        },
+        {
+          "title": "Python Basics",
+          "details": "Data types, lists, dictionaries, functions, output questions",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-06-topic-04"
+        },
+        {
+          "title": "Recursion",
+          "details": "Tracing recursive functions, tail recursion",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-06-topic-05"
+        },
+        {
+          "title": "Dynamic allocation, unions, enums, typedef, preprocessor, file handling",
+          "details": "Dynamic allocation, unions, enums, typedef, preprocessor, file handling",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-06-topic-06"
+        },
+        {
+          "title": "Pointer arithmetic, bitwise operations and scope/lifetime",
+          "details": "Pointer arithmetic, bitwise operations and scope/lifetime",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-06-topic-07"
+        },
+        {
+          "title": "Java collections, JVM/JDK/JRE, generics and threads",
+          "details": "Java collections, JVM/JDK/JRE, generics and threads",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-06-topic-08"
+        }
+      ],
+      "key": "exam-subject-06",
+      "priority": "high"
+    },
+    {
+      "title": "Software Engineering",
+      "originalPriority": "Medium",
+      "section": "technical",
+      "topics": [
+        {
+          "title": "SDLC Models",
+          "details": "Waterfall, spiral, prototype, incremental, Agile/Scrum",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-07-topic-01"
+        },
+        {
+          "title": "Requirements & Design",
+          "details": "SRS, DFD, UML diagrams, cohesion and coupling",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-07-topic-02"
+        },
+        {
+          "title": "Testing",
+          "details": "Black box, white box, unit/integration/system testing, cyclomatic complexity",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-07-topic-03"
+        },
+        {
+          "title": "Project Management",
+          "details": "COCOMO, function points, risk management, maintenance types",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-07-topic-04"
+        },
+        {
+          "title": "Boundary value and equivalence partitioning, coverage",
+          "details": "Boundary value and equivalence partitioning, coverage",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-07-topic-05"
+        },
+        {
+          "title": "Quality assurance and configuration/version management",
+          "details": "Quality assurance and configuration/version management",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-07-topic-06"
+        }
+      ],
+      "key": "exam-subject-07",
+      "priority": "high"
+    },
+    {
+      "title": "Web, Cloud & Emerging Tech",
+      "originalPriority": "Low",
+      "section": "technical",
+      "topics": [
+        {
+          "title": "Web Technologies",
+          "details": "HTML, CSS, JavaScript basics, HTTP methods, REST, JSON, XML",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-08-topic-01"
+        },
+        {
+          "title": "Cloud & IT Basics",
+          "details": "IaaS/PaaS/SaaS, virtualisation, client-server model",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-08-topic-02"
+        },
+        {
+          "title": "Emerging Topics",
+          "details": "AI/ML basics, big data, IoT, cyber security basics, e-governance",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-08-topic-03"
+        },
+        {
+          "title": "HTTP status codes, cookies, sessions and containers",
+          "details": "HTTP status codes, cookies, sessions and containers",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-08-topic-04"
+        },
+        {
+          "title": "ERP, MIS, hardware and office productivity basics",
+          "details": "ERP, MIS, hardware and office productivity basics",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-08-topic-05"
+        }
+      ],
+      "key": "exam-subject-08",
+      "priority": "medium"
+    },
+    {
+      "title": "Theory of Computation & Compiler (basics)",
+      "originalPriority": "Low",
+      "section": "technical",
+      "topics": [
+        {
+          "title": "Automata",
+          "details": "DFA, NFA, regular expressions, regular languages",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-09-topic-01"
+        },
+        {
+          "title": "Grammars",
+          "details": "CFG, Chomsky hierarchy, pushdown automata basics",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-09-topic-02"
+        },
+        {
+          "title": "Compiler Phases",
+          "details": "Lexical, syntax, semantic analysis, parsing basics",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-09-topic-03"
+        },
+        {
+          "title": "Pumping lemma, ambiguity, Turing machines and decidability",
+          "details": "Pumping lemma, ambiguity, Turing machines and decidability",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-09-topic-04"
+        },
+        {
+          "title": "FIRST/FOLLOW, LL/LR, intermediate code and optimization",
+          "details": "FIRST/FOLLOW, LL/LR, intermediate code and optimization",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-09-topic-05"
+        }
+      ],
+      "key": "exam-subject-09",
+      "priority": "medium"
+    },
+    {
+      "title": "General Knowledge (Chhattisgarh focus)",
+      "originalPriority": "High",
+      "section": "general",
+      "topics": [
+        {
+          "title": "CG Geography",
+          "details": "Districts, divisions, rivers, forests, national parks, minerals",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-10-topic-01"
+        },
+        {
+          "title": "CG History & Culture",
+          "details": "History, tribes, festivals, folk dances, art",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-10-topic-02"
+        },
+        {
+          "title": "CG Economy & Power",
+          "details": "Power plants, CSPDCL/CSPGCL/CSPTCL, industries, state schemes",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-10-topic-03"
+        },
+        {
+          "title": "India GK",
+          "details": "Constitution basics, national schemes, important organisations",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-10-topic-04"
+        },
+        {
+          "title": "Current Affairs",
+          "details": "Last 6 months: national, CG state, energy sector",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-10-topic-05"
+        },
+        {
+          "title": "Dams, state formation, state administration, general science",
+          "details": "Dams, state formation, state administration, general science",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-10-topic-06"
+        }
+      ],
+      "key": "exam-subject-10",
+      "priority": "medium"
+    },
+    {
+      "title": "General English",
+      "originalPriority": "Medium",
+      "section": "general",
+      "topics": [
+        {
+          "title": "Grammar",
+          "details": "Tenses, articles, prepositions, subject-verb agreement",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-11-topic-01"
+        },
+        {
+          "title": "Vocabulary",
+          "details": "Synonyms, antonyms, one-word substitution, idioms",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-11-topic-02"
+        },
+        {
+          "title": "Comprehension",
+          "details": "Error spotting, fill in the blanks, reading comprehension",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-11-topic-03"
+        },
+        {
+          "title": "Active/passive voice and direct/indirect speech",
+          "details": "Active/passive voice and direct/indirect speech",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-11-topic-04"
+        }
+      ],
+      "key": "exam-subject-11",
+      "priority": "medium"
+    },
+    {
+      "title": "General Hindi",
+      "originalPriority": "Medium",
+      "section": "general",
+      "topics": [
+        {
+          "title": "Vyakaran",
+          "details": "Sandhi, samas, karak, kaal, vachan, ling",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-12-topic-01"
+        },
+        {
+          "title": "Shabd Gyan",
+          "details": "Paryayvachi, vilom, anekarthi shabd, shuddh-ashuddh",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-12-topic-02"
+        },
+        {
+          "title": "Muhavare",
+          "details": "Muhavare aur lokoktiyan, vakyansh ke liye ek shabd",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-12-topic-03"
+        },
+        {
+          "title": "उपसर्ग, प्रत्यय, वर्तनी, वाक्य शुद्धि",
+          "details": "उपसर्ग, प्रत्यय, वर्तनी, वाक्य शुद्धि",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-12-topic-04"
+        }
+      ],
+      "key": "exam-subject-12",
+      "priority": "medium"
+    },
+    {
+      "title": "Reasoning & Quantitative Aptitude",
+      "originalPriority": "Medium",
+      "section": "general",
+      "topics": [
+        {
+          "title": "Verbal Reasoning",
+          "details": "Series, analogy, coding-decoding, blood relations, direction, ranking",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-13-topic-01"
+        },
+        {
+          "title": "Logical Reasoning",
+          "details": "Syllogism, statement-conclusion, puzzles",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-13-topic-02"
+        },
+        {
+          "title": "Quantitative Aptitude",
+          "details": "Percentage, ratio, average, profit-loss, time and work, speed-distance",
+          "provenance": "user-prepared syllabus",
+          "key": "exam-subject-13-topic-03"
+        },
+        {
+          "title": "HCF/LCM, interest, data interpretation, clocks, calendars, Venn diagrams",
+          "details": "HCF/LCM, interest, data interpretation, clocks, calendars, Venn diagrams",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-13-topic-04"
+        }
+      ],
+      "key": "exam-subject-13",
+      "priority": "medium"
+    },
+    {
+      "title": "Discrete & Engineering Mathematics",
+      "section": "technical",
+      "originalPriority": null,
+      "topics": [
+        {
+          "title": "Sets, relations, functions and logic",
+          "details": "Sets, relations, functions and logic",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-14-topic-01"
+        },
+        {
+          "title": "Combinatorics, graph theory and probability",
+          "details": "Combinatorics, graph theory and probability",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-14-topic-02"
+        },
+        {
+          "title": "Statistics, matrices and determinants",
+          "details": "Statistics, matrices and determinants",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-14-topic-03"
+        }
+      ],
+      "key": "exam-subject-14",
+      "priority": "medium"
+    },
+    {
+      "title": "Cybersecurity",
+      "section": "technical",
+      "originalPriority": null,
+      "topics": [
+        {
+          "title": "CIA triad, authentication and authorization",
+          "details": "CIA triad, authentication and authorization",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-15-topic-01"
+        },
+        {
+          "title": "Cryptography, PKI and digital certificates",
+          "details": "Cryptography, PKI and digital certificates",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-15-topic-02"
+        },
+        {
+          "title": "Malware, phishing, IDS/IPS, SQL injection, XSS, CSRF",
+          "details": "Malware, phishing, IDS/IPS, SQL injection, XSS, CSRF",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-15-topic-03"
+        },
+        {
+          "title": "Backup and disaster recovery",
+          "details": "Backup and disaster recovery",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-15-topic-04"
+        }
+      ],
+      "key": "exam-subject-15",
+      "priority": "medium"
+    },
+    {
+      "title": "Linux & System Administration",
+      "section": "technical",
+      "originalPriority": null,
+      "topics": [
+        {
+          "title": "Linux commands, permissions and shell basics",
+          "details": "Linux commands, permissions and shell basics",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-16-topic-01"
+        },
+        {
+          "title": "Process management, web/application servers",
+          "details": "Process management, web/application servers",
+          "provenance": "recommended supplement; not official",
+          "key": "exam-subject-16-topic-02"
+        }
+      ],
+      "key": "exam-subject-16",
+      "priority": "medium"
+    }
+  ]
+}

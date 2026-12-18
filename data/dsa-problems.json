@@ -1,0 +1,83 @@
+[
+  {
+    "key": "lc-1",
+    "title": "Two Sum",
+    "url": "https://leetcode.com/problems/two-sum/",
+    "difficulty": "EASY",
+    "patterns": [
+      "Hashing"
+    ],
+    "status": "NOT_STARTED"
+  },
+  {
+    "key": "lc-560",
+    "title": "Subarray Sum Equals K",
+    "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+    "difficulty": "MEDIUM",
+    "patterns": [
+      "Prefix sums",
+      "Hashing"
+    ],
+    "status": "NOT_STARTED"
+  },
+  {
+    "key": "lc-121",
+    "title": "Best Time to Buy and Sell Stock",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "difficulty": "EASY",
+    "patterns": [
+      "Arrays"
+    ],
+    "status": "NOT_STARTED"
+  },
+  {
+    "key": "lc-20",
+    "title": "Valid Parentheses",
+    "url": "https://leetcode.com/problems/valid-parentheses/",
+    "difficulty": "EASY",
+    "patterns": [
+      "Stacks"
+    ],
+    "status": "NOT_STARTED"
+  },
+  {
+    "key": "lc-704",
+    "title": "Binary Search",
+    "url": "https://leetcode.com/problems/binary-search/",
+    "difficulty": "EASY",
+    "patterns": [
+      "Binary search"
+    ],
+    "status": "NOT_STARTED"
+  },
+  {
+    "key": "lc-206",
+    "title": "Reverse Linked List",
+    "url": "https://leetcode.com/problems/reverse-linked-list/",
+    "difficulty": "EASY",
+    "patterns": [
+      "Linked lists"
+    ],
+    "status": "NOT_STARTED"
+  },
+  {
+    "key": "lc-200",
+    "title": "Number of Islands",
+    "url": "https://leetcode.com/problems/number-of-islands/",
+    "difficulty": "MEDIUM",
+    "patterns": [
+      "BFS/DFS"
+    ],
+    "status": "NOT_STARTED"
+  },
+  {
+    "key": "lc-322",
+    "title": "Coin Change",
+    "url": "https://leetcode.com/problems/coin-change/",
+    "difficulty": "MEDIUM",
+    "patterns": [
+      "Dynamic programming"
+    ],
+    "status": "NOT_STARTED"
+  }
+]

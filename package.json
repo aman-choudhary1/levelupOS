@@ -1,0 +1,47 @@
+{
+  "name": "levelup-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LevelUp OS — Become Better Every Day. Private personal growth operating system.",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose stop db",
+    "db:migrate": "npm run db:migrate -w @levelup/api",
+    "db:migrate:dev": "npm run db:migrate:dev -w @levelup/api",
+    "db:seed": "npm run db:seed -w @levelup/api",
+    "db:test:prepare": "npm run db:test:prepare -w @levelup/api",
+    "owner:create": "npm run owner:create -w @levelup/api --",
+    "dev": "node scripts/local-db.mjs && npm run db:migrate && npm run build -w @levelup/shared && concurrently -n shared,api,web -c gray,cyan,magenta \"npm run dev -w @levelup/shared\" \"npm run dev -w @levelup/api\" \"npm run dev -w @levelup/web\"",
+    "build": "npm run build -w @levelup/shared && npm run build -w @levelup/api && npm run build -w @levelup/web",
+    "start": "npm run start -w @levelup/api",
+    "typecheck": "npm run build -w @levelup/shared && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "npm run test:unit && npm run test:api",
+    "test:unit": "npm run test -w @levelup/shared && npm run test:unit -w @levelup/web",
+    "test:api": "npm run db:test:prepare && npm run test -w @levelup/api",
+    "test:e2e": "playwright test",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs",
+    "db:local": "node scripts/local-db.mjs",
+    "db:local:stop": "node scripts/local-db.mjs stop"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "typescript": "~5.7.2",
+    "typescript-eslint": "^8.18.0"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "note": "Original demonstration items, not PYQs; review before use. Insufficient for full mock.",
+  "questions": [
+    {
+      "key": "sample-1",
+      "section": "TECHNICAL",
+      "stem": "Which SQL clause filters groups after aggregation?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "FROM"
+      ],
+      "correctIndex": 1,
+      "explanation": "HAVING filters groups after aggregation.",
+      "sourceLabel": "Original sample",
+      "reviewStatus": "DRAFT"
+    },
+    {
+      "key": "sample-2",
+      "section": "GENERAL",
+      "stem": "What is 25% of 80?",
+      "options": [
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "correctIndex": 2,
+      "explanation": "80 × 0.25 = 20.",
+      "sourceLabel": "Original sample",
+      "reviewStatus": "DRAFT"
+    }
+  ]
+}
