@@ -490,6 +490,7 @@ export interface Dashboard {
   widgets: string[];
 }
 export interface Preferences {
+  growth?: import('@levelup/shared').Growth;
   dailyPracticeTarget: number;
   careerDailyTarget: number;
   weeklyStudyHoursTarget: number;
@@ -891,6 +892,9 @@ export interface AutoBackupStatus {
 
 /* ── AI Engineering from Scratch course ── */
 export interface CourseLesson {
+  key:string;
+  evidence:import('@levelup/shared').CourseEvidence;
+  quizCount:number;
   id: string;
   slug: string | null;
   title: string;
@@ -927,7 +931,8 @@ export type CourseView =
       roadmapId: string;
       title: string;
       source: CourseSource;
-      meta: { course: string; autoRevisions: boolean; path: 'job' | 'all' };
+      today:string;
+      meta: { course: string; autoRevisions: boolean; path: import('@levelup/shared').CoursePath };
       phases: CoursePhase[];
       next: (CourseLesson & { phaseId: string; phaseTitle: string }) | null;
       stats: { total: number; done: number; minutesTotal: number; minutesLeft: number; doneToday: number; doneLast7: number; perDay: number; etaDate: string | null; allDone: number; allTotal: number };

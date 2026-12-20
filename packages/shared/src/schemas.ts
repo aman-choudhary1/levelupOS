@@ -94,7 +94,9 @@ export const DashboardWidget = z.enum(dashboardWidgetIds);
 
 const clockTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM (24h)');
 
+import { growthSchema } from './growth.js';
 export const preferencesSchema = z.object({
+  growth: growthSchema.optional(),
   dailyPracticeTarget: z.number().int().min(0).max(1000).default(40),
   careerDailyTarget: z.number().int().min(0).max(50).default(1),
   weeklyStudyHoursTarget: z.number().min(0).max(120).default(24),

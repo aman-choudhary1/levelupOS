@@ -59,7 +59,7 @@ export function createApp() {
           'script-src': ["'self'"],
           'style-src': ["'self'", "'unsafe-inline'"],
           'img-src': ["'self'", 'data:', 'blob:', 'https://i.ytimg.com'],
-          'frame-src': ['https://www.youtube-nocookie.com'],
+          'frame-src': ["'self'",'https://www.youtube-nocookie.com'],
           // Playback of your own speaking-practice recordings (kept in the browser).
           'media-src': ["'self'", 'blob:'],
           'font-src': ["'self'", 'data:'],
@@ -77,6 +77,29 @@ export function createApp() {
   api.use(apiLimiter);
   api.use(originGuard);
   api.get('/health', (_req, res) => res.json({ data: { status: 'ok' } }));
+  // Static bridge with opaque origin. No user data or credentials in this response.
+  api.get('/python-lab', (_req,res)=>{
+    res.set('Content-Security-Policy',"default-src 'none'; sandbox allow-scripts; frame-ancestors 'self'; worker-src blob:; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; connect-src blob:");
+    res.set('X-Frame-Options','SAMEORIGIN');
+    res.type('html').send(`<!doctype html><title>Isolated Python lab</title><script>
+      addEventListener('message',event=>{
+        if(event.source!==parent)return;
+        const {source,wasm,code,tests}=event.data;
+        const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+        const worker=new Worker(url);
+        function finish(result){
+          clearTimeout(timer);
+          worker.terminate();
+          URL.revokeObjectURL(url);
+          parent.postMessage(result,'*');
+        }
+        const timer=setTimeout(()=>finish({error:'Time limit reached (6 seconds).'}),6000);
+        worker.onmessage=e=>finish(e.data);
+        worker.onerror=e=>finish({error:e.message||'Worker failed to start.'});
+        worker.postMessage({wasm,code,tests},[wasm]);
+      },{once:true});
+    </script>`);
+  });
   api.use('/auth', authPublicRoutes());
 
   const secured = Router();

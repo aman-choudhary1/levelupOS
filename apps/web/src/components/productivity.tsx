@@ -165,7 +165,7 @@ export function PlanDayDialog({ open, onClose, date, mode, title }: { open: bool
   const conflicts = findConflicts(timeline);
   const pastBlocks = data?.window.from != null ? placed.filter((i) => i.start! < data.window.from!) : [];
   const chosenMinutes = placed.reduce((s, b) => s + b.minutes, 0);
-  const deepMinutes = placed.filter((b) => b.intensity === 'deep').reduce((s, b) => s + b.minutes, 0);
+  const committed = chosenMinutes + (data ? data.totalCommitted - data.plannedMinutes : 0);
   const lateBlocks = placed.filter((i) => i.start! + i.minutes > dayEnd);
 
   const placeFirstFree = (id: string) => {
@@ -212,7 +212,7 @@ export function PlanDayDialog({ open, onClose, date, mode, title }: { open: bool
     }
   };
 
-  const blocking = conflicts.size > 0 || pastBlocks.length > 0;
+  const blocking = Boolean(data && committed > data.studyBudget) || conflicts.size > 0 || pastBlocks.length > 0;
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="lg" fullScreen={!wide} aria-labelledby="plan-title">
       <DialogTitle id="plan-title" sx={{ pb: 1 }}>
@@ -275,15 +275,15 @@ export function PlanDayDialog({ open, onClose, date, mode, title }: { open: bool
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="body2">
-                      Deep work: {minutesLabel(deepMinutes)} / {minutesLabel(data.studyBudget)} study budget
+                      Total commitments: {minutesLabel(committed)} / {minutesLabel(data.studyBudget)} study budget
                     </Typography>
-                    <LinearProgress variant="determinate" value={data.studyBudget ? Math.min(100, (deepMinutes / data.studyBudget) * 100) : 0} color={deepMinutes > data.studyBudget * 1.3 ? 'warning' : 'primary'} sx={{ mt: 0.5 }} aria-label="Study budget" />
+                    <LinearProgress variant="determinate" value={data.studyBudget ? Math.min(100, (committed / data.studyBudget) * 100) : 0} color={committed > data.studyBudget ? 'warning' : 'primary'} sx={{ mt: 0.5 }} aria-label="Study budget" />
                   </Box>
                 </Box>
                 {conflicts.size > 0 && <Alert severity="error">Some blocks overlap (shown in red). Drag them apart to apply.</Alert>}
                 {pastBlocks.length > 0 && <Alert severity="error">{pastBlocks.length} block{pastBlocks.length > 1 ? 's are' : ' is'} in the past — move after {toClock(data.window.from!)}.</Alert>}
                 {lateBlocks.length > 0 && <Alert severity="warning">Runs past your day end ({data.window.end}). Fine if you mean it.</Alert>}
-                {deepMinutes > data.studyBudget * 1.3 && <Alert severity="warning">Heavier than your daily study budget — consider moving something to the tray.</Alert>}
+                {committed > data.studyBudget && <Alert severity="warning">Over your daily limit. Move blocks to the tray or change availability in Today.</Alert>}
                 <TimelineTray
                   items={tray.map((t) => ({ id: t.id, title: t.title.replace(' (over daily budget)', ''), minutes: t.minutes, tone: t.intensity, note: t.note }))}
                   onPlace={placeFirstFree}

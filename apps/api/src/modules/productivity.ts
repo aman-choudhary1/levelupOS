@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import type { TaskCategory as TC } from '@prisma/client';
-import { addDays, dateOnly, diffDays, eachDay, isoDate, localRange, rangeQuerySchema, toDbDate, toLocalDate } from '@levelup/shared';
+import { capacity, growthSchema, addDays, dateOnly, diffDays, eachDay, isoDate, localRange, rangeQuerySchema, toDbDate, toLocalDate } from '@levelup/shared';
 import { prisma } from '../db.js';
 import { badRequest, body, notFound, ok, param, query } from '../lib/http.js';
 import { ownerId, tz } from '../middleware.js';
-import { today } from '../services/common.js';
+import { today, getSettings } from '../services/common.js';
 import { activityCounts, studyMinutesByDay } from '../services/metrics.js';
 import { applyDayPlan, loadEnergy, localMinute, previewDayPlan } from '../services/dayplan.js';
 
@@ -81,6 +81,10 @@ export function productivityRoutes() {
     if (ids.length && (await prisma.task.count({ where: { id: { in: ids }, ownerId: owner } })) !== new Set(ids).size) throw notFound('Task');
     const topicIds = [...new Set(input.blocks.map((b) => b.topicId).filter((x): x is string => Boolean(x)))];
     if (topicIds.length && (await prisma.topic.count({ where: { id: { in: topicIds }, subject: { roadmap: { ownerId: owner } } } })) !== topicIds.length) throw notFound('Topic');
+    const { preferences } = await getSettings(owner);
+    const limit = capacity(preferences.growth ?? growthSchema.parse({}),input.date,req.auth!.dailyMinutes);
+    const scheduled = input.blocks.reduce((total,block)=>total+block.minutes,0);
+    if (input.totalCommitted > limit || scheduled > limit) throw badRequest('Daily limit exceeded. Check your availability in Today.');
     ok(res, await applyDayPlan(owner, input.date, input.blocks, input.totalCommitted));
   });
 

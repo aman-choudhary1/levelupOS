@@ -100,3 +100,30 @@ Single owner, no public registration · Argon2id passwords · random session tok
 
 ## Defaults & caveats
 New exam plans start on the owner?s local date by default. Configure the start date, rest periods, study budget and target exam date in Exam ? 60-day plan ? Plan settings. The recruitment notice verifies the CBT and interview rules. The master syllabus and its recommended additions form the working preparation curriculum. The supplied notice gives no detailed official syllabus, subject-wise weightage or exam date.
+
+## Growth lab and daily planning
+
+Open **Career → Growth lab** after signing in. No database migration or AI subscription is required for the core workflow.
+
+1. In **Direction**, enter one learning goal, the role you want and comma-separated skills. Choose Job switch for career preparation, Interview for mock practice, Explore for independent learning, Exam for CSPDCL, or Balanced. Save your direction.
+2. In **Job match**, select a saved application or paste a listing. Compare keywords with your skills, click a gap and choose a practice exercise. Review matches manually. Add a resume task or open a project story.
+3. In **Practice**, try recall, explanation, solving, application or one of five mock rounds. For a saved note, write your answer before revealing the original. Grade the attempt to schedule another review. Attempts are notes in the Growth lab category. Independent practice on distinct days expands the interval to 3, 7, 14 and 30 days. Hints and retries reset it to one day. Growth lab shows its own queue and sends the earliest due topic to the planner.
+4. In **Today**, set available minutes and one outcome. Minimum caps the day at 25 minutes. Rest skips new suggestions and preserves existing commitments. Preview before applying. Fixed blocks and completed generated work consume capacity. Oversized items stay in the tray. Manually moving tasks outside the planner can exceed the limit.
+5. In **Focus**, use Quiet mode and enter the outcome and next step before finishing. These are saved with the finished session. Use **Weekly review** to compare focus days, outcomes, recall and applications.
+6. In **Portfolio**, save an interview story linked to a project. Mission control accounts for documented projects and latest unassisted DSA solves.
+
+Optional AI actions open an editable Assistant draft, limited to 4,000 characters. Review the preview before confirming. A configured provider may charge for use. No applications are sent. Save answers and project notes before leaving the page. The app uses the existing notes list limit of 500 for the Growth lab view. Keep practice tags, titles and categories intact for accurate history.
+
+## AI from Scratch for full-stack developers
+
+Open **Learn → AI from Scratch** at /ai-course. Add the course once. New installs start with **Deep Mastery**. Choose it on an existing installation to keep your progress. The first ML lesson leads into maths, then the rest of the technical course including all 85 capstones. **Everything** adds 13 setup lessons to the 529 in Deep Mastery. The original Job path remains available. Use the phase, practice, type and duration filters together. Lesson URLs preserve your search and sort order.
+
+**Deep dive** includes a Hinglish phase guide, a worked example, design practice and assignment notes. The ML workshop includes a synthetic CSV. The source chapters remain in English. Submit a recall answer and self-rate it to schedule a retry tomorrow or a review in 3, 7, 14 or 30 days. The last rating per local day counts. **Review** prioritizes due material, failed recall and latest lesson quizzes under 80%. Its weekly check uses up to five lessons with rotating questions. Results are saved separately in Knowledge.
+
+**Job Ready** starts with a 45-minute ticket triage lesson. It contains 100 lessons in ten stages, including nine capstones. The source estimates add up to about 300 hours. Each stage includes a build brief, a Hindi explanation in Roman script, an interview prompt and a tested Python exercise. The final project is an adaptive personal tutor.
+
+- Use **Read** for the lesson, **Visual lab** to explore five models and **Python** for small exercises. MicroPython runs in a disposable browser worker inside a sandboxed frame. Heavy libraries and external files need your own development environment. Run tests and save the solution to receive stage credit.
+- **Quiz** covers 392 of 542 lessons with 2,362 source questions. The latest score, a written explanation and a stage lab are practice indicators, separate from completion. Results are personal study records, not certified assessments. Review saved attempts in History. Save drafts before leaving. Mentor opens a preview in the existing optional AI assistant.
+- **Projects** lists all 85 capstones. Creating a project links a five-milestone plan to the lesson. Track delivery in Projects and write the story in Growth lab. Spaced revision is opt-in. Today includes the next guided lesson when capacity permits outside Exam and Interview modes.
+
+The local Markdown and quiz snapshot in data/ai-reader.json is from [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch/tree/97b75a53d682495a523a3512871be0c4fb8b2c4b), copyright 2026 Rohit Ghumare. The MIT notice accompanies the data and is visible in the reader. Original figures and external resources are links. To reproduce this snapshot from the pinned public archive, run node scripts/course-source.cjs from the root after installing development dependencies. Run the unit tests to validate the mapping. Restart the API after a refresh.

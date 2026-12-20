@@ -8,3 +8,7 @@ export * from './exam-tutor.js';
 export * from './dsa-sheet.js';
 export * from './english.js';
 export * from './readiness.js';
+
+export * from './growth.js';
+
+export * from './ai-path.js';

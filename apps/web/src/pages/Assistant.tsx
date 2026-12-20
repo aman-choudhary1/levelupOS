@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Alert, Box, Button, Card, CardActionArea, Checkbox, Chip, FormControlLabel, Grid, Paper, Stack, Switch, TextField, Typography } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
 import AutoAwesomeRounded from '@mui/icons-material/AutoAwesomeRounded';
@@ -31,8 +31,9 @@ const FEATURES = [
 export default function AssistantPage() {
   const theme = useTheme();
   const status = useAiStatusQuery();
-  const [feature, setFeature] = useState<(typeof FEATURES)[number]['id']>('study_plan');
-  const [input, setInput] = useState('');
+  const draft = useLocation().state as {feature?:string;input?:string} | null;
+  const [feature, setFeature] = useState<(typeof FEATURES)[number]['id']>(FEATURES.find(f=>f.id===draft?.feature)?.id ?? 'study_plan');
+  const [input, setInput] = useState(draft?.input?.slice(0,4000) ?? '');
   const [topicId, setTopicId] = useState<string | null>(null);
   const [includeContext, setIncludeContext] = useState(true);
   const [preview, p] = useAiPreviewMutation();

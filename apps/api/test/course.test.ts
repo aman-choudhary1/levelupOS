@@ -19,14 +19,30 @@ describe('AI Engineering from Scratch course', () => {
 
     const v = (await agent.get('/courses/ai-from-scratch').expect(200)).body.data;
     expect(v.phases).toHaveLength(20);
-    expect(v.meta).toMatchObject({ path: 'job', autoRevisions: false });
+    expect(v.meta).toMatchObject({ path: 'deep', autoRevisions: false });
     expect(v.stats.allTotal).toBe(542);
-    expect(v.next.title).toBe('Dev Environment');
-    expect(v.next.url).toBe('https://aiengineeringfromscratch.com/learn/setup-and-tooling/dev-environment');
+    expect(v.stats.total).toBe(529);
+    expect(v.next.quizCount).toBeGreaterThan(0);
+    expect(v.next.title).toBe('What Is Machine Learning');
+    const lesson = (await agent.get('/courses/ai-from-scratch/lesson/' + v.next.id).expect(200)).body.data;
+    expect(lesson.questions.length).toBeGreaterThan(1);
+    expect(lesson.body).toContain('Learning Objectives');
+    const launch = () =>
+      agent.post('/courses/ai-from-scratch/project/' + v.next.id, { title: 'ML API', brief: 'Ship the baseline' }).expect(200);
+    const firstProject = await launch();
+    expect((await launch()).body.data.id).toBe(firstProject.body.data.id);
+    expect(await prisma.milestone.count({ where: { projectId: firstProject.body.data.id } })).toBe(5);
+    const job = (await agent.patch('/courses/ai-from-scratch/settings', { path: 'job' }).expect(200)).body.data;
+    expect(job.path).toBe('job');
+    const legacy = (await agent.get('/courses/ai-from-scratch')).body.data;
+    expect(legacy.next.title).toBe('Dev Environment');
+    await agent.patch('/courses/ai-from-scratch/settings', { path: 'developer' }).expect(200);
+    expect(legacy.next.url).toBe('https://aiengineeringfromscratch.com/learn/setup-and-tooling/dev-environment');
 
     await agent.patch(`/topics/${v.next.id}`, { status: 'COMPLETED' }).expect(200);
     expect(await prisma.revision.count({ where: { topicId: v.next.id } })).toBe(0);
     const after = (await agent.get('/courses/ai-from-scratch').expect(200)).body.data;
+    expect(after.stats.total).toBe(100);
     expect(after.stats.done).toBe(1);
     expect(after.stats.doneToday).toBe(1);
     expect(after.next.id).not.toBe(v.next.id);

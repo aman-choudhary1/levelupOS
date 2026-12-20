@@ -58,13 +58,14 @@ export const NAV: { section: string; items: NavItem[] }[] = [
   {
     section: 'Career',
     items: [
+      { to: '/growth', label: 'Growth lab', icon: <TrackChangesRounded />, keywords: 'job switch skill gaps mock interview coach weekly recall' },
       { to: '/jobs', label: 'Jobs', icon: <WorkRounded />, shortcut: 'g j', keywords: 'applications interviews kanban' },
       { to: '/projects', label: 'Projects', icon: <RocketLaunchRounded />, shortcut: 'g o', keywords: 'portfolio github milestones' },
       { to: '/english', label: 'English & confidence', icon: <RecordVoiceOverRounded />, shortcut: 'g g', keywords: 'speaking interview communication fluency hr mock star' },
     ],
   },
   {
-    section: 'Life',
+    section: 'Growth',
     items: [
       { to: '/habits', label: 'Habits', icon: <LocalFireDepartmentRounded />, shortcut: 'g h', keywords: 'streak gym reading' },
       { to: '/goals', label: 'Goals', icon: <FlagRounded />, keywords: 'okr targets' },
@@ -77,6 +78,9 @@ export const NAV: { section: string; items: NavItem[] }[] = [
     items: [
       { to: '/analytics', label: 'Analytics', icon: <InsightsRounded />, shortcut: 'g y', keywords: 'reports charts stats' },
       { to: '/time-audit', label: 'Time audit', icon: <QueryStatsRounded />, shortcut: 'g u', keywords: 'planned actual distractions estimates' },
+    ],
+  },
+  { section: 'Mentor', items: [
       { to: '/assistant', label: 'Assistant', icon: <AutoAwesomeRounded />, keywords: 'ai quiz explain' },
       { to: '/settings', label: 'Settings', icon: <SettingsRounded />, shortcut: 'g ,', keywords: 'profile theme export backup' },
     ],

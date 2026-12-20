@@ -73,7 +73,12 @@ export default function FocusPage() {
   const dispatch = useAppDispatch();
   const [params, setParams] = useSearchParams();
   const [mode, setMode] = useState<'POMODORO' | 'FOCUS'>('POMODORO');
-  const [label, setLabel] = useState('');
+  const [label, setLabel] = useState(params.get('goal')?.slice(0,160) ?? '');
+  const [result,setResult] = useState('');
+  const [reflection,setReflection] = useState('');
+  const [quiet,setQuiet] = useState(false);
+  const notes = [result && 'Outcome: '+result,reflection].filter(Boolean).join('\n') || undefined;
+  const resetReflection = () => { setQuiet(false); setResult(''); setReflection(''); };
   const [topicId, setTopicId] = useState<string | null>(null);
   const [category, setCategory] = useState('STUDY');
   const [now, setNow] = useState(Date.now());
@@ -120,14 +125,15 @@ export default function FocusPage() {
   useEffect(() => {
     if (session?.status === 'ACTIVE' && remaining !== null && remaining <= 0 && !finishing.current) {
       finishing.current = true;
-      void finish({ id: session.id }).unwrap().then(() => {
+      void finish({ id: session.id, notes }).unwrap().then(() => {
+        resetReflection();
         beep();
         notify('Pomodoro complete — take a break.');
         toast(`Pomodoro complete · ${minutesLabel(Math.round(elapsed / 60))} logged`);
         setBreakUntil(Date.now() + (prefs?.pomodoroBreakMinutes ?? 5) * 60_000);
-      });
+      }).catch(e => toast(errorMessage(e), 'error'));
     }
-  }, [remaining, session, finish, toast, elapsed, prefs?.pomodoroBreakMinutes]);
+  }, [remaining, session, finish, toast, elapsed, prefs?.pomodoroBreakMinutes, notes]);
 
   useEffect(() => {
     if (breakUntil && now >= breakUntil) {
@@ -153,7 +159,7 @@ export default function FocusPage() {
       <PageHeader eyebrow="Deep work" title="Focus" subtitle="Pomodoro or open-ended focus. Timers live on the server — refresh or switch devices without losing time." actions={<Button startIcon={<AddRounded />} variant="outlined" onClick={() => dispatch(openQuickAdd('session'))}>Log time manually</Button>} />
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 7 }}>
-          <Card sx={{ p: { xs: 3, md: 4 }, textAlign: 'center' }}>
+          <Card sx={{ ...(quiet && session ? {position:'fixed',inset:0,zIndex:theme.zIndex.modal - 1,overflow:'auto',borderRadius:0} : {}), p: { xs: 3, md: 4 }, textAlign: 'center' }}>
             <Box sx={{ position: 'relative', width: 260, height: 260, mx: 'auto', mb: 3 }}>
               <svg viewBox="0 0 100 100" width="260" height="260" aria-hidden>
                 <circle cx="50" cy="50" r="45" fill="none" stroke={alpha(theme.palette.text.primary, 0.08)} strokeWidth="5" />
@@ -191,7 +197,7 @@ export default function FocusPage() {
                     startIcon={<StopRounded />}
                     onClick={async () => {
                       const task = session.task;
-                      await finish({ id: session.id }).unwrap();
+                      try { await finish({ id: session.id, notes }).unwrap(); resetReflection(); } catch (e) { toast(errorMessage(e),'error'); return; }
                       toast(
                         `Saved ${minutesLabel(Math.round(elapsed / 60))} of focus`,
                         'success',
@@ -202,6 +208,11 @@ export default function FocusPage() {
                     Finish & save
                   </Button>
                 </Stack>
+                <Button onClick={()=>setQuiet(!quiet)}>{quiet?'Exit quiet mode':'Quiet mode'}</Button>
+                <TextField fullWidth select label="Outcome before finishing" value={result} onChange={e=>setResult(e.target.value)}>
+                  {['Achieved','Partial','Blocked'].map(x=><MenuItem key={x} value={x}>{x}</MenuItem>)}
+                </TextField>
+                <TextField fullWidth multiline label="Thoughts, distractions or next step" value={reflection} onChange={e=>setReflection(e.target.value.slice(0,1900))}/>
                 <Box sx={{ pt: 1, width: '100%' }}>
                   <Typography variant="caption" color="text.secondary">
                     Got distracted? Tap what pulled you away — it’s just a note, the timer keeps going.

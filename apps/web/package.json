@@ -16,6 +16,7 @@
     "@emotion/styled": "^11.14.0",
     "@fontsource-variable/inter": "^5.1.1",
     "@levelup/shared": "1.0.0",
+    "@micropython/micropython-webassembly-pyscript": "1.29.0-6",
     "@mui/icons-material": "^7.0.0",
     "@mui/material": "^7.0.0",
     "@reduxjs/toolkit": "^2.5.0",

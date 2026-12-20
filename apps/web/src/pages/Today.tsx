@@ -1,3 +1,4 @@
+import { CheckIn } from '../components/CheckIn';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Alert, Box, Button, Card, Checkbox, Chip, Grid, IconButton, LinearProgress, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material';
@@ -152,6 +153,15 @@ export default function TodayPage() {
         }
       />
 
+      {settings.data && <CheckIn settings={settings.data} today={today} key={today} preview={()=>setPlanOpen({date:today,mode:'rest',title:'Preview today'})}/>}
+      {!current && !next && !active.data && unscheduledOpen.length > 0 && (() => {
+        const task = unscheduledOpen[0]!;
+        return <Card sx={{mb:2,p:2}}>
+          <Typography variant="overline">Next up</Typography>
+          <Typography variant="h5">{task.title}</Typography>
+          <Button onClick={()=>void startFocus(task,task.estimatedMinutes ?? 25)}>Start focus</Button>
+        </Card>;
+      })()}
       <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' }, mb: 2 }}>
         <StatCard label="Focused today" value={minutesLabel(focusMin)} hint={plannedMin ? `of ${minutesLabel(plannedMin)} planned` : 'nothing planned yet'} progress={plannedMin ? (focusMin / plannedMin) * 100 : undefined} />
         <StatCard label="Blocks done" value={`${doneCount}/${tasks.length}`} color="success" progress={tasks.length ? (doneCount / tasks.length) * 100 : undefined} />
@@ -191,6 +201,7 @@ export default function TodayPage() {
                     Start focus ({minutesLabel(current.end - nowMin)})
                   </Button>
                 )}
+                {current.t.autoKind?.startsWith('ai:') && <Button onClick={()=>navigate('/ai-course?lesson='+current.t.topicId)}>Read lesson</Button>}
                 <Button variant="outlined" color="success" onClick={() => void toggle(current.t, true)}>
                   Mark done
                 </Button>

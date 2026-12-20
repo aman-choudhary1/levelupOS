@@ -1,3 +1,4 @@
+import { courseView } from './course.js';
 /**
  * Gathers real data (exam plan, revisions, tasks, playlists, DSA, interviews, focus history)
  * and turns it into a time-blocked day using the pure planner in @levelup/shared.
@@ -5,7 +6,7 @@
 import type { Prisma, Priority, TaskCategory } from '@prisma/client';
 import {
   addDays,
-  buildDayPlan,
+  buildDayPlan, capacity, growthSchema, fitDay, knowledge,
   dateOnly,
   energyProfile,
   fromClock,
@@ -21,7 +22,6 @@ import { getSettings } from './common.js';
 import { EXAM_ROADMAP_KEY } from './exam.js';
 import { examPlanView } from './examplan.js';
 
-const autoDoneMinutesOf = (m: Map<string, number>) => [...m.values()].reduce((a, b) => a + b, 0);
 
 const PRIORITY_SCORE: Record<Priority, number> = { URGENT: 95, HIGH: 88, MEDIUM: 65, LOW: 40 };
 const DEEP_CATEGORIES = new Set<TaskCategory>(['STUDY', 'PRACTICE', 'PROJECT']);
@@ -54,6 +54,8 @@ export async function previewDayPlan(ownerId: string, tz: string, dailyMinutes: 
   const { preferences } = await getSettings(ownerId);
   const today = toLocalDate(new Date(), tz);
   const date = opts.date;
+  const profile = preferences.growth ?? growthSchema.parse({});
+  dailyMinutes = capacity(profile, date, dailyMinutes);
   const isToday = date === today;
   const now = isToday && opts.mode === 'rest' ? localMinute(new Date(), tz) : null;
   const dayStartAt = startOfLocalDay(date, tz);
@@ -144,7 +146,7 @@ export async function previewDayPlan(ownerId: string, tz: string, dailyMinutes: 
   }
 
   /* CSPDCL exam plan for the day — built from the day's session breakdown (budget-aware, adaptive MCQs). */
-  if (examDay) {
+  if (examDay && dailyMinutes > 0) {
     const examView = await examPlanView(ownerId, tz, dailyMinutes);
     const day = examView.days.find((d) => d.id === examDay.id);
     const SESSION: Record<string, { emoji: string; intensity: 'deep' | 'light'; priority: number; category: 'STUDY' | 'PRACTICE'; splittable?: boolean }> = {
@@ -238,35 +240,32 @@ export async function previewDayPlan(ownerId: string, tz: string, dailyMinutes: 
     if (m) items.push({ key: 'english:speaking', title: '🗣 English: answer one interview question out loud', minutes: m, intensity: 'light', priority: 45, kind: 'english', category: 'PRACTICE', description: 'Open English → Practice. Record, read the tips, rate yourself.' });
   }
 
-  /*
-   * Keep generated DEEP study/practice within the daily study budget (+15% slack) so plans stay sustainable.
-   * Light items (revisions, playlist videos, general knowledge) have their own limits and are not counted.
-   * Your own tasks are always planned; lower-priority generated items shrink or move to "didn't fit".
-   */
-  const budget = Math.round((dailyMinutes || 210) * 1.15);
-  const ownStudy = items.filter((i) => i.kind === 'task' && i.intensity === 'deep').reduce((s, i) => s + i.minutes, 0);
-  let used = ownStudy + autoDoneMinutesOf(doneByKind);
-  const overBudget: PlanItem[] = [];
-  const planned: PlanItem[] = [];
-  for (const it of [...items].sort((a, b) => b.priority - a.priority)) {
-    const counts = it.kind !== 'task' && it.intensity === 'deep';
-    if (!counts) {
-      planned.push(it);
-      continue;
-    }
-    const left = budget - used;
-    if (it.minutes <= left) {
-      planned.push(it);
-      used += it.minutes;
-    } else if (left >= 25 && it.splittable !== false) {
-      planned.push({ ...it, minutes: left });
-      overBudget.push({ ...it, minutes: it.minutes - left, title: `${it.title} (over daily budget)` });
-      used += left;
-    } else overBudget.push({ ...it, title: `${it.title} (over daily budget)` });
+  const [practice, follow, ai] = await Promise.all([
+    prisma.note.findMany({ where: {ownerId, archivedAt:null, tags:{has:'practice'}, category:'Growth lab'},
+      select:{title:true,tags:true,createdAt:true}, orderBy:{createdAt:'desc'}, take:500 }),
+    prisma.jobApplication.findFirst({where:{ownerId, archivedAt:null, status:{in:['APPLIED','SCREENING','INTERVIEW']},
+      followUpDate:{lte:dbDate}}, orderBy:{followUpDate:'asc'}, select:{company:true,id:true}}),
+    courseView(ownerId,tz),
+  ]);
+  const review = knowledge(practice.map(r => ({...r,createdAt:toLocalDate(r.createdAt,tz)})), date).find(r => r.ready);
+  function suggest(kind:string, title:string, duration:number, priority:number, category:TaskCategory, key=kind) {
+    const minutes = remaining(key,duration);
+    if (minutes) items.push({key,kind,title:title.slice(0,200),minutes,priority,category,intensity:category==='CAREER'?'light':'deep'});
   }
-  items.splice(0, items.length, ...planned);
-
-  const result = buildDayPlan(items, busy, {
+  if (profile.check?.date === date && profile.check.outcome) suggest('outcome', profile.check.outcome,25,100,'STUDY');
+  if (review) suggest('recall','Recall without notes · '+review.title,10,89,'PRACTICE');
+  if(ai.installed && ['developer','deep'].includes(ai.meta.path) && ai.next && profile.mode!=='Exam' && profile.mode!=='Interview'){
+    const key='ai:'+ai.next.id;
+    const minutes=remaining(key,Math.min(45,ai.next.minutes??45));
+    if(minutes)items.push({key,kind:'learn',title:('AI · '+ai.next.title).slice(0,200),topicId:ai.next.id,minutes,priority:87,intensity:'deep',category:'STUDY'});
+  }
+  if (profile.goal) suggest('learn','Practise · '+profile.goal,35,85,'STUDY');
+  if (follow) suggest('follow','Follow up · '+follow.company,10,94,'CAREER','follow:'+follow.id);
+  if (profile.mode === 'Interview') suggest('mock','Mock interview · '+(profile.role || 'technical round'),25,95,'PRACTICE');
+  const fixedMinutes = busy.reduce((s, b) => s + b.minutes, 0);
+  const autoDoneMinutes = [...doneByKind.values()].reduce((a,b) => a+b,0);
+  const {planned, overflow: overBudget} = fitDay(items,profile.mode,dailyMinutes-fixedMinutes-autoDoneMinutes);
+  const result = buildDayPlan(planned, busy, {
     dayStart: fromClock(preferences.dayStartTime),
     dayEnd: fromClock(preferences.dayEndTime),
     now,
@@ -276,8 +275,6 @@ export async function previewDayPlan(ownerId: string, tz: string, dailyMinutes: 
   });
 
   const toIso = (m: number) => new Date(dayStartAt.getTime() + m * 60_000).toISOString();
-  const fixedMinutes = busy.reduce((s, b) => s + b.minutes, 0);
-  const autoDoneMinutes = [...doneByKind.values()].reduce((a, b) => a + b, 0);
   return {
     date,
     mode: now === null ? 'full' : 'rest',
@@ -320,7 +317,7 @@ export async function applyDayPlan(ownerId: string, date: string, blocks: ApplyB
     let moved = 0;
     for (const b of blocks) {
       if (b.taskId) {
-        await tx.task.update({ where: { id: b.taskId }, data: { plannedStart: new Date(b.startAt), dueDate: dbDate } });
+        await tx.task.update({ where: { id: b.taskId, ownerId }, data: { plannedStart: new Date(b.startAt), dueDate: dbDate } });
         moved++;
       } else {
         await tx.task.create({

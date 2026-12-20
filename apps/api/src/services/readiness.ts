@@ -1,3 +1,4 @@
+import { courseView } from './course.js';
 /**
  * Mission control: exam and interview readiness, a marks estimate from your own answers,
  * and a ranked list of "next best actions" built from real records across the app.
@@ -30,11 +31,11 @@ export async function readiness(ownerId: string, tz: string, startOfToday: Date)
     prisma.speakingAttempt.findMany({ where: { ownerId, createdAt: { gte: new Date(Date.now() - 15 * 864e5) } }, select: { createdAt: true } }),
     prisma.revision.count({ where: { ownerId, completedAt: null, dueDate: { lte: toDbDate(today) } } }),
     prisma.mistake.count({ where: mistakesDueWhere(ownerId, today, startOfToday) }),
-    prisma.dsaProblem.findMany({ where: { ownerId, archivedAt: null }, select: { id: true, title: true, status: true, sheetSection: true, sheetOrder: true, difficulty: true }, orderBy: [{ sheetOrder: { sort: 'asc', nulls: 'last' } }, { createdAt: 'asc' }] }),
+    prisma.dsaProblem.findMany({ where: { ownerId, archivedAt: null }, select: { id: true, title: true, status: true, sheetSection: true, sheetOrder: true, difficulty: true, attempts: {orderBy:{attemptedAt:'desc'},take:1,select:{result:true,usedHint:true}} }, orderBy: [{ sheetOrder: { sort: 'asc', nulls: 'last' } }, { createdAt: 'asc' }] }),
     prisma.englishQuestion.findMany({ where: { ownerId, archivedAt: null }, select: { category: true, ready: true } }),
     prisma.speakingAttempt.findMany({ where: { ownerId }, orderBy: { createdAt: 'desc' }, take: 40, select: { score: true, createdAt: true, wpm: true, rating: true } }),
     prisma.topic.groupBy({ by: ['status'], where: { archivedAt: null, subject: { roadmap: { ownerId, kind: 'SYSTEM_DESIGN' } } }, _count: { _all: true } }),
-    prisma.project.count({ where: { ownerId, status: { in: ['ACTIVE', 'COMPLETED'] } } }),
+    prisma.project.findMany({ where: { ownerId, status: { in: ['ACTIVE', 'COMPLETED'] } }, select: { notesLinked: {where:{ownerId, archivedAt:null,category:'Growth lab',tags:{has:'portfolio'}},take:1,select:{id:true}} } }),
     prisma.interviewRound.findMany({
       where: { job: { ownerId, archivedAt: null }, outcome: 'PENDING', scheduledAt: { gte: new Date(), lte: new Date(Date.now() + 8 * 864e5) } },
       select: { id: true, name: true, scheduledAt: true, job: { select: { id: true, company: true, role: true } } },
@@ -94,11 +95,15 @@ export async function readiness(ownerId: string, tz: string, startOfToday: Date)
     englishCoreTotal: core.length,
     sdTopicsDone: sdDone,
     sdTopicsTotal: sdTotal,
-    projectsActiveOrDone: projects,
+    projectsActiveOrDone: projects.length,
+    documentedProjects: projects.filter(p=>p.notesLinked.length).length,
+    independentSolves: dsa.filter(p => p.attempts[0]?.result === 'SOLVED' && !p.attempts[0].usedHint).length,
   });
 
   /* ── next best actions ── */
   const actions: NextAction[] = [];
+  const growth = preferences.growth;
+  if (growth?.goal && growth.mode !== 'Exam') actions.push({key:'growth',title:'Practise '+growth.goal,why:'Your current learning goal',href:'/growth?tab=practice',minutes:25,priority:growth.mode==='Balanced'?81:94});
   for (const iv of interviews) {
     const d = daysUntil(today, toLocalDate(iv.scheduledAt!, tz));
     actions.push({ key: `iv-${iv.id}`, title: `Prepare for ${iv.job.company} — ${iv.name}`, why: d <= 0 ? 'Interview is today' : `Interview in ${d} day${d > 1 ? 's' : ''}: run a mock interview and review your STAR answers`, href: `/jobs?open=${iv.job.id}`, minutes: 45, priority: 100 - d });
@@ -119,11 +124,9 @@ export async function readiness(ownerId: string, tz: string, startOfToday: Date)
   if (coreLeft) actions.push({ key: 'english-bank', title: `Prepare ${Math.min(2, coreLeft)} intro/HR answer${coreLeft > 1 ? 's' : ''}`, why: `${coreLeft} core answers not ready yet`, href: '/english?tab=bank', minutes: 20, priority: 52 });
   const course = await prisma.roadmap.findUnique({ where: { ownerId_seedKey: { ownerId, seedKey: 'aiefs' } }, select: { id: true, status: true } });
   if (course && course.status !== 'ARCHIVED') {
-    const open = { subject: { roadmapId: course.id, archivedAt: null }, archivedAt: null };
-    const nextLesson =
-      (await prisma.topic.findFirst({ where: { ...open, status: 'LEARNING' }, orderBy: [{ subject: { order: 'asc' } }, { order: 'asc' }], select: { title: true, estimatedMinutes: true } })) ??
-      (await prisma.topic.findFirst({ where: { ...open, status: 'NOT_STARTED' }, orderBy: [{ subject: { order: 'asc' } }, { order: 'asc' }], select: { title: true, estimatedMinutes: true } }));
-    if (nextLesson) actions.push({ key: 'ai-course', title: `AI course: ${nextLesson.title}`, why: 'Next lesson in AI Engineering from Scratch', href: '/ai-course', minutes: Math.min(120, nextLesson.estimatedMinutes ?? 60), priority: 50 });
+    const view=await courseView(ownerId,tz);
+    const lesson=view.installed?view.next:null;
+    if (lesson) actions.push({ key: 'ai-course', title: 'AI course: '+lesson.title, why: 'Continue your selected AI path', href: '/ai-course?lesson='+lesson.id, minutes: Math.min(120, lesson.minutes ?? 60), priority: view.installed && ['developer','deep'].includes(view.meta.path)?83:50 });
   }
   if (phrasesDue) actions.push({ key: 'phrases', title: `${phrasesDue} English phrase card${phrasesDue > 1 ? 's' : ''}`, why: '2-minute recall', href: '/english?tab=phrases', minutes: 3, priority: 48 });
 

@@ -63,9 +63,10 @@ describe('smart daily planner', () => {
     const preview = (await c.post('/day-plan/preview', { date: t })).body.data;
     const keys = preview.blocks.map((b: { key: string }) => b.key);
     // Day 1 = diagnostic + topic concepts/examples + adaptive MCQs + mistakes + general, all from the session breakdown
-    expect(keys).toEqual(expect.arrayContaining(['revisions', 'playlist']));
+    expect(keys).toContain('revisions');
+    expect(preview.totalCommitted).toBeLessThanOrEqual(preview.studyBudget);
     for (const prefix of ['exam-diagnostic:', 'exam-concept:', 'exam-examples:', 'exam-mcq:', 'exam-general:']) expect(keys.some((k: string) => k.startsWith(prefix))).toBe(true);
-    const pl = preview.blocks.find((b: { key: string }) => b.key === 'playlist');
+    const pl = [...preview.blocks,...preview.overflow].find((b: { key: string }) => b.key === 'playlist');
     expect(pl.title).toMatch(/2 videos/); // 2×25 min fits the 60-min daily playlist budget
     await c.post('/day-plan/apply', { date: t, blocks: preview.blocks, totalCommitted: preview.totalCommitted });
 
@@ -75,6 +76,17 @@ describe('smart daily planner', () => {
     const againKeys = again.blocks.map((b: { key: string }) => b.key);
     expect(againKeys.some((k: string) => k.startsWith('exam-mcq:'))).toBe(false);
     expect(againKeys.some((k: string) => k.startsWith('exam-concept:'))).toBe(true);
+  });
+
+  it('saves a custom goal and budgets the check-in without changing tomorrow',async()=>{
+    const growth = {mode:'Explore',goal:'PostgreSQL',check:{date:today(),energy:'Minimum',minutes:90,outcome:'Explain query plans'}};
+    expect((await c.patch('/settings',{preferences:{growth}})).status).toBe(200);
+    const preview = (await c.post('/day-plan/preview',{date:today(),mode:'full'})).body.data;
+    expect(preview.studyBudget).toBe(25);
+    expect((await c.post('/day-plan/apply',{date:today(),blocks:preview.blocks,totalCommitted:26})).status).toBe(400);
+    expect(preview.blocks).toMatchObject([{title:'Explain query plans',minutes:25}]);
+    const future = (await c.post('/day-plan/preview',{date:tomorrow()})).body.data;
+    expect(future.blocks).toEqual(expect.arrayContaining([expect.objectContaining({title:'Practise · PostgreSQL'})]));
   });
 
   it('refuses dates in the past and other owners’ tasks', async () => {
@@ -154,7 +166,7 @@ describe('shutdown, distractions and time audit', () => {
 });
 
 describe('planner budget', () => {
-  it('caps generated deep work at the study budget but always plans your own tasks', async () => {
+  it('keeps oversized personal tasks intact in overflow and schedules work that fits', async () => {
     await resetDb();
     const u = await createUser();
     await prisma.user.update({ where: { id: u.id }, data: { dailyMinutes: 60 } });
@@ -163,8 +175,8 @@ describe('planner budget', () => {
     await c.post('/tasks', { title: 'My big task', dueDate: t, category: 'STUDY', estimatedMinutes: 120 });
     await c.post('/dsa-problems', { title: 'Two Sum', difficulty: 'EASY', patterns: [] });
     const preview = (await c.post('/day-plan/preview', { date: t })).body.data;
-    expect(preview.blocks.some((b: { title: string }) => b.title === 'My big task')).toBe(true);
-    expect(preview.blocks.some((b: { key: string }) => b.key.startsWith('dsa:'))).toBe(false);
-    expect(preview.overflow.some((o: { title: string }) => /DSA: Two Sum \(over daily budget\)/.test(o.title))).toBe(true);
+    expect(preview.overflow).toEqual(expect.arrayContaining([expect.objectContaining({title:'My big task',minutes:120})]));
+    expect(preview.blocks.some((b: {key:string}) => b.key.startsWith('dsa:'))).toBe(true);
+    expect(preview.totalCommitted).toBeLessThanOrEqual(60);
   });
 });

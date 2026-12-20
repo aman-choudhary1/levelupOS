@@ -74,17 +74,21 @@ export interface InterviewInput {
   sdTopicsDone: number;
   sdTopicsTotal: number;
   projectsActiveOrDone: number;
+  documentedProjects?: number;
+  independentSolves?: number;
 }
 
 export function interviewReadiness(i: InterviewInput) {
   const sectionsHalf = i.dsaSections.filter((s) => s.total && s.solved / s.total >= 0.5).length;
-  const dsa = i.dsaTotal ? 0.7 * pct(i.dsaSolved, i.dsaTotal) + 0.3 * pct(sectionsHalf, i.dsaSections.length || 1) : null;
+  const coverage = i.dsaTotal ? 0.7 * pct(i.dsaSolved, i.dsaTotal) + 0.3 * pct(sectionsHalf, i.dsaSections.length || 1) : null;
+  const dsa = coverage === null || i.independentSolves === undefined ? coverage :
+    0.55 * coverage + 0.45 * pct(i.independentSolves, i.dsaTotal);
   const english = i.englishTotal ? 0.4 * pct(i.englishCoreReady, i.englishCoreTotal || 1) + 0.25 * pct(i.englishReady, i.englishTotal) + 0.35 * (i.englishAvgScore ?? 0) : null;
   const parts: ScorePart[] = [
-    { key: 'dsa', label: 'DSA', value: dsa === null ? null : Math.round(dsa), weight: 35, detail: i.dsaTotal ? `${i.dsaSolved}/${i.dsaTotal} solved · ${sectionsHalf}/${i.dsaSections.length} patterns ≥ 50%` : 'import your DSA sheet' },
+    { key: 'dsa', label: 'DSA', value: dsa === null ? null : Math.round(dsa), weight: 35, detail: i.dsaTotal ? `${i.dsaSolved}/${i.dsaTotal} solved · ${sectionsHalf}/${i.dsaSections.length} patterns ≥ 50% · ${i.independentSolves ?? 0} latest solves without hints` : 'import your DSA sheet' },
     { key: 'english', label: 'Communication', value: english === null ? null : Math.round(english), weight: 30, detail: `${i.englishReady}/${i.englishTotal} answers ready · avg speaking score ${i.englishAvgScore ?? '—'}` },
     { key: 'sd', label: 'System design', value: i.sdTopicsTotal ? Math.round(pct(i.sdTopicsDone, i.sdTopicsTotal)) : null, weight: 20, detail: `${i.sdTopicsDone}/${i.sdTopicsTotal} topics done` },
-    { key: 'projects', label: 'Projects', value: Math.min(100, i.projectsActiveOrDone * 50), weight: 15, detail: `${i.projectsActiveOrDone} project(s) to talk about (2 is a good target)` },
+    { key: 'projects', label: 'Projects', value: Math.min(100, Math.min(2,i.projectsActiveOrDone) * 20 + Math.min(2,i.documentedProjects ?? i.projectsActiveOrDone) * 30), weight: 15, detail: `${i.projectsActiveOrDone} active or completed · ${i.documentedProjects ?? 0} with portfolio stories` },
   ];
   return { score: weighted(parts), parts };
 }

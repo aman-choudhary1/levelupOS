@@ -30,6 +30,7 @@ const Analytics = lazy(() => import('./pages/Analytics'));
 const Assistant = lazy(() => import('./pages/Assistant'));
 const Settings = lazy(() => import('./pages/Settings'));
 const Playlists = lazy(() => import('./pages/Playlists'));
+const Growth = lazy(() => import('./pages/Growth'));
 const Today = lazy(() => import('./pages/Today'));
 const TimeAudit = lazy(() => import('./pages/TimeAudit'));
 const PlaylistDetail = lazy(() => import('./pages/PlaylistDetail'));
@@ -94,6 +95,7 @@ export function App() {
             <AppShell>
               <Suspense fallback={<LoadingCards count={4} />}>
                 <Routes>
+                  <Route path="/growth" element={<Growth />} />
                   <Route path="/today" element={<Today />} />
                   <Route path="/readiness" element={<Readiness />} />
                   <Route path="/time-audit" element={<TimeAudit />} />
