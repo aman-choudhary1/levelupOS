@@ -3,10 +3,10 @@ import { Autocomplete, Button, Dialog, DialogActions, DialogContent, DialogTitle
 import { errorMessage } from '../api/base';
 import { useCreateTaskMutation, useDeleteTaskMutation, useGoalsQuery, useJobsQuery, useProjectsQuery, useRoadmapsQuery, useUpdateTaskMutation } from '../api/endpoints';
 import type { Task } from '../api/types';
-import { parseQuickTask } from '../lib/quickParse';
 import { todayIso } from '../lib/format';
 import { useConfirm, useToast } from './ui';
 import { TopicPicker } from './TopicPicker';
+import { parseQuickTask } from '@levelup/shared';
 
 const PRIORITIES = ['LOW', 'MEDIUM', 'HIGH', 'URGENT'];
 const CATEGORIES = ['STUDY', 'PRACTICE', 'CAREER', 'PROJECT', 'PERSONAL', 'HEALTH'];

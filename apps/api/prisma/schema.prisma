@@ -233,35 +233,36 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  sessions         Session[]
-  settings         Settings?
-  roadmaps         Roadmap[]
-  resources        Resource[]
-  revisions        Revision[]
-  tasks            Task[]
-  recurring        RecurringTemplate[]
-  goals            Goal[]
-  studySessions    StudySession[]
-  questions        Question[]
-  tests            Test[]
-  attempts         TestAttempt[]
-  mistakes         Mistake[]
-  dsaProblems      DsaProblem[]
-  jobs             JobApplication[]
-  projects         Project[]
-  habits           Habit[]
-  notes            Note[]
-  dailyReviews     DailyReview[]
-  weeklyReviews    WeeklyReview[]
-  checklists       Checklist[]
-  aiUsage          AiUsage[]
-  playlists        Playlist[]
-  dayPlans         DayPlan[]
-  distractions     Distraction[]
-  tutorSessions    ExamTutorSession[]
-  englishQuestions EnglishQuestion[]
-  speakingAttempts SpeakingAttempt[]
-  englishPhrases   EnglishPhrase[]
+  sessions          Session[]
+  settings          Settings?
+  roadmaps          Roadmap[]
+  resources         Resource[]
+  revisions         Revision[]
+  tasks             Task[]
+  recurring         RecurringTemplate[]
+  goals             Goal[]
+  studySessions     StudySession[]
+  questions         Question[]
+  tests             Test[]
+  attempts          TestAttempt[]
+  mistakes          Mistake[]
+  dsaProblems       DsaProblem[]
+  jobs              JobApplication[]
+  projects          Project[]
+  habits            Habit[]
+  notes             Note[]
+  dailyReviews      DailyReview[]
+  weeklyReviews     WeeklyReview[]
+  checklists        Checklist[]
+  aiUsage           AiUsage[]
+  telegramReminders TelegramReminder[]
+  playlists         Playlist[]
+  dayPlans          DayPlan[]
+  distractions      Distraction[]
+  tutorSessions     ExamTutorSession[]
+  englishQuestions  EnglishQuestion[]
+  speakingAttempts  SpeakingAttempt[]
+  englishPhrases    EnglishPhrase[]
 }
 
 model Session {
@@ -1247,4 +1248,16 @@ model EnglishPhrase {
 
   @@unique([ownerId, seedKey])
   @@index([ownerId, dueDate])
+}
+
+/**
+ * One row per Telegram reminder already sent, so a restart never repeats it. Pruned after 14 days; not exported.
+ */
+model TelegramReminder {
+  ownerId String   @db.Uuid
+  key     String
+  sentAt  DateTime @default(now())
+  owner   User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@id([ownerId, key])
 }

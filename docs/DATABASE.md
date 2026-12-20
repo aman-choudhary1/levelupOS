@@ -32,6 +32,7 @@ Use UUID primary keys, timestamps createdAt/updatedAt, ownerId FK for owner-scop
 | Note | ownerId, title, markdown, tags, topicId optional |
 | DailyReview | ownerId, date, highlights, obstacles, nextSteps, unique(ownerId,date) |
 | Settings | ownerId unique, preferences JSON, scoreWeights JSON |
+| TelegramReminder | ownerId, key, sentAt, primary key (ownerId, key). Bot reminders already sent; pruned after 14 days and not exported |
 ## Invariants
 Use explicit FKs for optional links and validate owner consistency. Index roadmap/subject order and revision due dates. Store immutable question/scoring snapshots at attempt creation (including answer keys server-only). Store score in quarter-mark integer units or Decimal to avoid rounding error. Never return correct option until submission. For full mock, choose only reviewed questions with enough unique items; validate 80/20. Seed metadata by stable keys; preserve topic status, dates and user edits. Export versioned JSON excluding auth hashes/tokens/API keys; import transactionally with schema validation and preview. Use migrations rather than destructive reset.
 

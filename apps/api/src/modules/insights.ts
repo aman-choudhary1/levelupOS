@@ -1,10 +1,11 @@
 /** Mission control (readiness + next actions), "what now?", mistake reviews and automatic backups. */
 import { Router } from 'express';
 import { z } from 'zod';
-import { addDays, nextPhraseReview, PHRASE_INTERVALS, reviewPhraseSchema, startOfLocalDay, toDbDate, toLocalDate } from '@levelup/shared';
+import { addDays, reviewPhraseSchema, startOfLocalDay, toLocalDate } from '@levelup/shared';
 import { prisma } from '../db.js';
 import { notFound, ok, param, query, body } from '../lib/http.js';
 import { ownerId, tz } from '../middleware.js';
+import { reviewMistake } from '../services/mistakes.js';
 import { mistakesDueWhere, readiness } from '../services/readiness.js';
 import { autoBackupStatus, readAutoBackup, runAutoBackup } from '../services/autobackup.js';
 
@@ -60,23 +61,7 @@ export function insightsRoutes() {
     const m = await prisma.mistake.findFirst({ where: { id: param(req), ownerId: owner } });
     if (!m) throw notFound('Mistake');
     const { grade } = body(req, reviewPhraseSchema);
-    const last = PHRASE_INTERVALS.length - 1;
-    // Fixed for good after the longest interval is recalled again.
-    const graduate = grade !== 'again' && m.reviewIndex >= last;
-    const next = nextPhraseReview(m.reviewCount === 0 && grade !== 'again' ? -1 : m.reviewIndex, grade);
-    ok(
-      res,
-      await prisma.mistake.update({
-        where: { id: m.id },
-        data: {
-          reviewIndex: next.intervalIndex,
-          nextReviewDate: toDbDate(addDays(toLocalDate(new Date(), tz(req)), next.days)),
-          reviewCount: { increment: 1 },
-          lastReviewedAt: new Date(),
-          ...(graduate ? { resolvedAt: new Date() } : {}),
-        },
-      }),
-    );
+    ok(res, await reviewMistake(m, grade, tz(req)));
   });
 
   /* ── automatic backups ── */

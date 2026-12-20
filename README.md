@@ -127,3 +127,26 @@ Open **Learn → AI from Scratch** at /ai-course. Add the course once. New insta
 - **Projects** lists all 85 capstones. Creating a project links a five-milestone plan to the lesson. Track delivery in Projects and write the story in Growth lab. Spaced revision is opt-in. Today includes the next guided lesson when capacity permits outside Exam and Interview modes.
 
 The local Markdown and quiz snapshot in data/ai-reader.json is from [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch/tree/97b75a53d682495a523a3512871be0c4fb8b2c4b), copyright 2026 Rohit Ghumare. The MIT notice accompanies the data and is visible in the reader. Original figures and external resources are links. To reproduce this snapshot from the pinned public archive, run node scripts/course-source.cjs from the root after installing development dependencies. Run the unit tests to validate the mapping. Restart the API after a refresh.
+
+## Telegram bot (optional)
+
+A personal bot inside the API process. It long-polls Telegram, so no port is opened and no webhook is needed. It works only while the API runs on your PC. Messages sent while the PC is off are handled when it starts.
+
+1. In Telegram, open @BotFather, send /newbot and copy the token into `.env` as `TELEGRAM_BOT_TOKEN`.
+2. Restart the app and send /start to your bot. It replies with your numeric id. Put it in `.env` as `TELEGRAM_USER_ID` and restart again.
+
+Until `TELEGRAM_USER_ID` is set, the bot only replies with the sender's id. Afterwards it answers that one user in a private chat and ignores everyone else.
+
+| Command | What it does |
+|---|---|
+| /today | Open tasks, due revisions and mistakes, interviews (time only) and the next AI lesson, with done buttons |
+| /plan | Previews the rest of today from the day planner. Nothing is saved until you tap Apply |
+| /add | Adds a task: `/add kal shaam 7 baje DBMS revise 45m !high #study`. Understands aaj, kal, parso, weekdays, `6:30pm`, `19:30` and the usual quick-add tags. No date means today |
+| /note | Saves a note tagged `telegram` |
+| /quiz | One MCQ from your question bank, optionally filtered by subject or topic (`/quiz dbms`). Due mistakes come first. Wrong answers go to Mistakes and correct answers count as a due mistake review. Drafts are labelled. Answers are not test attempts |
+| /habits | Tick today's scheduled habits |
+| /review | Day summary, habits, mood, then a reply with tomorrow's top 3 (saved as tasks and in the journal) |
+
+Automatic messages: the morning plan at your day start time (up to five hours late if the PC starts late), a reminder with Done and Snooze buttons when a time-blocked task starts (off when task notifications are off in Settings), one hour before an interview, and the check-in at your shutdown time unless the shutdown ritual is already done. Each is sent once, even across restarts.
+
+Telegram's servers carry these messages. Company names, recruiter details and saved notes are never sent. Your own task titles and questions are. AI chat is not part of the bot.

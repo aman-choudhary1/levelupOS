@@ -12,3 +12,5 @@ export * from './readiness.js';
 export * from './growth.js';
 
 export * from './ai-path.js';
+
+export * from './quick-parse.js';

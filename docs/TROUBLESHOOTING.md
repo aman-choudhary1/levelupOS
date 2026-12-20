@@ -18,3 +18,5 @@
 | Tests touch my real data? | No. API and E2E tests only use `TEST_DATABASE_URL` and refuse to run if it equals `DATABASE_URL`. |
 | AI assistant: *not configured* | Expected without a key. Set `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL` and restart. The app never simulates AI output. |
 | Mermaid diagram error | The diagram text is invalid; the message shows the parser error. Code blocks must start with ```` ```mermaid ````. |
+| Telegram bot does not answer | Check the API log. "rejected TELEGRAM_BOT_TOKEN": copy the token again from @BotFather. "send it /start": set `TELEGRAM_USER_ID` to the id it replied with and restart. Only one running copy of the app can poll a bot. |
+| No Telegram reminders | The app must be running. Reminders use your day start, shutdown time and task notifications from Settings, and the timezone in Settings → Profile. |

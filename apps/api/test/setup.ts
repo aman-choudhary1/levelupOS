@@ -16,4 +16,5 @@ process.env.LOGIN_RATE_LIMIT = '5';
 process.env.AI_PROVIDER = 'none';
 process.env.AUTO_LOGIN = 'false';
 process.env.AI_API_KEY = '';
+process.env.TELEGRAM_BOT_TOKEN = '';
 process.env.SESSION_SECRET ??= 'test-session-secret-that-is-at-least-32-chars';

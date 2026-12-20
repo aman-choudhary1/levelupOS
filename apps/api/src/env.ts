@@ -29,6 +29,9 @@ const envSchema = z.object({
   AUTO_BACKUP: z.enum(['true', 'false', '1', '0', '']).optional().transform((v) => v !== 'false' && v !== '0'),
   AUTO_BACKUP_DIR: z.string().optional(),
   AUTO_BACKUP_KEEP: z.coerce.number().int().min(1).max(365).default(30),
+  /** Personal Telegram bot (off without a token). Only TELEGRAM_USER_ID is ever answered with data. */
+  TELEGRAM_BOT_TOKEN: z.string().trim().optional().default(''),
+  TELEGRAM_USER_ID: z.string().trim().regex(/^\d*$/, 'must be your numeric Telegram user id').optional().default(''),
   LOGIN_RATE_LIMIT: z.coerce.number().int().min(1).max(1000).default(10),
 });
 
